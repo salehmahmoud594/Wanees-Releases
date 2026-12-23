@@ -505,6 +505,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: border-color 180ms ease-out, transform 180ms ease-out;
+    }
+    .feat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
     .feat-icon {
       width: 40px;
@@ -517,7 +522,56 @@
       justify-content: center;
     }
     .feat-card h3 { font-size: 16px; font-weight: 700; }
-    .feat-card p { font-size: 14px; color: var(--text-muted); }
+    .feat-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
+    .feat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .feat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Shortcuts Strip */
+    .shortcuts-bar {
+      margin-top: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .shortcut-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .shortcut-item kbd {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+    .shortcut-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
 
     /* Footer */
     footer {
@@ -539,10 +593,11 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
       .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shortcuts-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .hero { padding: 32px 0 24px; }
-      .downloads-grid, .features-grid { grid-template-columns: 1fr; }
+      .downloads-grid, .features-grid, .shortcuts-bar { grid-template-columns: 1fr; }
       .hero-cta-row { flex-direction: column; align-items: stretch; }
       .btn-primary, .btn-secondary { width: 100%; }
     }
@@ -614,7 +669,10 @@
           <div class="scene-tabs" role="group" aria-label="Preview modes">
             <button class="scene-tab" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
             <button class="scene-tab" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
-            <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">استراحة قهوة</button>
+            <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
+            <button class="scene-tab" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
+            <button class="scene-tab" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
+            <button class="scene-tab" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
           </div>
         </div>
       </div>
@@ -748,42 +806,85 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
             <h3 data-i18n="f1Title">مؤقّت بومودورو وغرفة تركيز</h3>
-            <p data-i18n="f1Desc">مؤقّت مرن حتى 180 دقيقة، استكمال تلقائي للجلسات، ووضع غرفة تركيز بملء الشاشة.</p>
+            <p data-i18n="f1Desc">مؤقّت مرن من دقيقة حتى 180 دقيقة، يبدأ مباشرةً من مهامك مع حفظ تلقائي لاستكمال الجلسة، ووضع غرفة تركيز بملء الشاشة.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f1Tag1">غرفة تركيز كاملة</span>
+              <span class="feat-tag" data-i18n="f1Tag2">استكمال تلقائي</span>
+            </div>
           </div>
           <div class="feat-card">
             <span class="feat-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </span>
-            <h3 data-i18n="f2Title">جدول مهام يومي مؤقّت</h3>
-            <p data-i18n="f2Desc">مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم أوقات بعد منتصف الليل.</p>
+            <h3 data-i18n="f2Title">جدول مهام يومي ذكي</h3>
+            <p data-i18n="f2Desc">مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم الفترات التي تمتد بعد منتصف الليل.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f2Tag1">سحب وإفلات</span>
+              <span class="feat-tag" data-i18n="f2Tag2">مهام متكررة</span>
+            </div>
           </div>
           <div class="feat-card">
             <span class="feat-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
             </span>
             <h3 data-i18n="f3Title">مزيج أصوات تركيز محلي</h3>
-            <p data-i18n="f3Desc">خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت ووضع عدم الإزعاج.</p>
+            <p data-i18n="f3Desc">خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت وتكامل مع وضع عدم الإزعاج.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f3Tag1">5 أصوات محلية</span>
+              <span class="feat-tag" data-i18n="f3Tag2">بدون إنترنت</span>
+            </div>
           </div>
           <div class="feat-card">
             <span class="feat-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </span>
             <h3 data-i18n="f4Title">مواقيت الصلاة والأذكار</h3>
-            <p data-i18n="f4Desc">تنبيهات الأذان بضبط مخصص لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.</p>
+            <p data-i18n="f4Desc">جلب تلقائي لمواقيت مدينتك مع حفظ محلي، تنبيه أذان بضبط لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f4Tag1">تنبيه الأذان</span>
+              <span class="feat-tag" data-i18n="f4Tag2">قراءة متتالية</span>
+            </div>
           </div>
           <div class="feat-card">
             <span class="feat-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </span>
             <h3 data-i18n="f5Title">إحصائيات وخريطة استمرارية</h3>
-            <p data-i18n="f5Desc">تابع هدفك اليومي وسجل إنجازك لآخر 7 أيام مع حفظ محلي آمن حتى 90 يوماً.</p>
+            <p data-i18n="f5Desc">تابع هدفك اليومي وخريطة الاستمرارية لآخر 7 أيام مع سجل محلي آمن محفوظ حتى 90 يوماً.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f5Tag1">الهدف اليومي</span>
+              <span class="feat-tag" data-i18n="f5Tag2">سجل 90 يوماً</span>
+            </div>
           </div>
           <div class="feat-card">
             <span class="feat-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </span>
-            <h3 data-i18n="f6Title">خصوصية وإخفاء من الشاشة</h3>
-            <p data-i18n="f6Desc">لا يرفع بياناتك لأي خادم، ويدعم خيار الإخفاء التلقائي أثناء مشاركة الشاشة أو السكرين شوت.</p>
+            <h3 data-i18n="f6Title">تخصيص كامل وخصوصية تامة</h3>
+            <p data-i18n="f6Desc">حجم قابل للتعديل (70%–160%)، تغيير لون الهودي، تجوال على الشاشة، وخيار الإخفاء التلقائي من السكرين شوت ومشاركة الشاشة.</p>
+            <div class="feat-tags">
+              <span class="feat-tag" data-i18n="f6Tag1">إخفاء من التصوير</span>
+              <span class="feat-tag" data-i18n="f6Tag2">وضع داكن وفاتح</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcuts-bar" aria-label="Keyboard shortcuts">
+          <div class="shortcut-item">
+            <kbd>Ctrl / Cmd + Alt + W</kbd>
+            <span data-i18n="scToggle">إظهار أو إخفاء ونيس من أي مكان</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Ctrl + Space</kbd>
+            <span data-i18n="scPlay">تشغيل وإيقاف المؤقت فوراً</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Ctrl + Enter</kbd>
+            <span data-i18n="scTask">إضافة مهمة جديدة بسرعة</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Esc</kbd>
+            <span data-i18n="scEsc">الخروج من وضع غرفة التركيز</span>
           </div>
         </div>
       </div>
@@ -802,6 +903,9 @@
       work: { img: 'assets/scene-work.webp', ar: 'وضع التركيز · 25:00', en: 'Focus Mode · 25:00' },
       study: { img: 'assets/scene-study.webp', ar: 'وضع المذاكرة · 45:00', en: 'Study Mode · 45:00' },
       coffee: { img: 'assets/scene-coffee.webp', ar: 'استراحة قهوة · 05:00', en: 'Coffee Break · 05:00' },
+      meeting: { img: 'assets/scene-meeting.webp', ar: 'وضع الاجتماع · 30:00', en: 'Meeting Mode · 30:00' },
+      break: { img: 'assets/scene-break.webp', ar: 'استراحة مشي · 10:00', en: 'Walking Break · 10:00' },
+      pushups: { img: 'assets/scene-pushups.webp', ar: 'نشاط وتمرين · 03:00', en: 'Quick Exercise · 03:00' },
     };
 
     const COPY = {
@@ -819,7 +923,10 @@
         metaLicense: 'مجاني (MIT)',
         tabWork: 'عمل',
         tabStudy: 'مذاكرة',
-        tabCoffee: 'استراحة قهوة',
+        tabCoffee: 'قهوة',
+        tabMeeting: 'اجتماع',
+        tabBreak: 'استراحة',
+        tabPushups: 'تمرين',
         dlHeading: 'اختر النسخة المناسبة لجهازك',
         dlSub: 'روابط تحميل مباشرة من إصدار v3.0.0 الرسمي على GitHub Releases.',
         recommendedBadge: 'مناسب لجهازك',
@@ -839,20 +946,34 @@
         featHeading: 'كل ما تحتاجه ليوم أكثر تركيزاً',
         featSub: 'مصمّم ليعمل بخفة وهدوء بجانب شغلك ومذاكرتك دون أي تشتيت.',
         f1Title: 'مؤقّت بومودورو وغرفة تركيز',
-        f1Desc: 'مؤقّت مرن حتى 180 دقيقة، استكمال تلقائي للجلسات، ووضع غرفة تركيز بملء الشاشة.',
-        f2Title: 'جدول مهام يومي مؤقّت',
-        f2Desc: 'مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم أوقات بعد منتصف الليل.',
+        f1Desc: 'مؤقّت مرن من دقيقة حتى 180 دقيقة، يبدأ مباشرةً من مهامك مع حفظ تلقائي لاستكمال الجلسة، ووضع غرفة تركيز بملء الشاشة.',
+        f1Tag1: 'غرفة تركيز كاملة',
+        f1Tag2: 'استكمال تلقائي',
+        f2Title: 'جدول مهام يومي ذكي',
+        f2Desc: 'مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم الفترات التي تمتد بعد منتصف الليل.',
+        f2Tag1: 'سحب وإفلات',
+        f2Tag2: 'مهام متكررة',
         f3Title: 'مزيج أصوات تركيز محلي',
-        f3Desc: 'خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت ووضع عدم الإزعاج.',
+        f3Desc: 'خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت وتكامل مع وضع عدم الإزعاج.',
+        f3Tag1: '5 أصوات محلية',
+        f3Tag2: 'بدون إنترنت',
         f4Title: 'مواقيت الصلاة والأذكار',
-        f4Desc: 'تنبيهات الأذان بضبط مخصص لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.',
+        f4Desc: 'جلب تلقائي لمواقيت مدينتك مع حفظ محلي، تنبيه أذان بضبط لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.',
+        f4Tag1: 'تنبيه الأذان',
+        f4Tag2: 'قراءة متتالية',
         f5Title: 'إحصائيات وخريطة استمرارية',
-        f5Desc: 'تابع هدفك اليومي وسجل إنجازك لآخر 7 أيام مع حفظ محلي آمن حتى 90 يوماً.',
-        f6Title: 'خصوصية وإخفاء من الشاشة',
-        f6Desc: 'لا يرفع بياناتك لأي خادم، ويدعم خيار الإخفاء التلقائي أثناء مشاركة الشاشة أو السكرين شوت.',
+        f5Desc: 'تابع هدفك اليومي وخريطة الاستمرارية لآخر 7 أيام مع سجل محلي آمن محفوظ حتى 90 يوماً.',
+        f5Tag1: 'الهدف اليومي',
+        f5Tag2: 'سجل 90 يوماً',
+        f6Title: 'تخصيص كامل وخصوصية تامة',
+        f6Desc: 'حجم قابل للتعديل (70%–160%)، تغيير لون الهودي، تجوال على الشاشة، وخيار الإخفاء التلقائي من السكرين شوت ومشاركة الشاشة.',
+        f6Tag1: 'إخفاء من التصوير',
+        f6Tag2: 'وضع داكن وفاتح',
+        scToggle: 'إظهار أو إخفاء ونيس من أي مكان',
+        scPlay: 'تشغيل وإيقاف المؤقت فوراً',
+        scTask: 'إضافة مهمة جديدة بسرعة',
+        scEsc: 'الخروج من وضع غرفة التركيز',
         footerCopy: '© 2026 ونيس (Wanees) — إصدار v3.0.0 · ترخيص MIT',
-        footerReleases: 'صفحة الإصدارات على GitHub',
-        footerDownload: 'التحميل',
       },
       en: {
         brandName: 'Wanees · ونيس',
@@ -868,7 +989,10 @@
         metaLicense: 'Free (MIT)',
         tabWork: 'Focus',
         tabStudy: 'Study',
-        tabCoffee: 'Coffee Break',
+        tabCoffee: 'Coffee',
+        tabMeeting: 'Meeting',
+        tabBreak: 'Break',
+        tabPushups: 'Exercise',
         dlHeading: 'Choose the build for your device',
         dlSub: 'Direct download links from the official v3.0.0 GitHub Release.',
         recommendedBadge: 'Recommended',
@@ -888,20 +1012,34 @@
         featHeading: 'Everything you need for a focused day',
         featSub: 'Crafted to stay light, quiet, and distraction-free alongside your work.',
         f1Title: 'Pomodoro Timer & Focus Room',
-        f1Desc: 'Flexible timer up to 180 min, automatic session checkpoints, and fullscreen Focus Room.',
-        f2Title: 'Timed Daily Schedule',
+        f1Desc: 'Flexible 1–180 min timer launched directly from your tasks, with automatic checkpoints and a fullscreen Focus Room.',
+        f1Tag1: 'Fullscreen Room',
+        f1Tag2: 'Auto-Resume',
+        f2Title: 'Smart Daily Schedule',
         f2Desc: 'One-off, daily, and weekly tasks with drag-and-drop slot swapping and past-midnight support.',
+        f2Tag1: 'Drag & Drop',
+        f2Tag2: 'Recurring Tasks',
         f3Title: 'Offline Ambient Sound Mixer',
-        f3Desc: '5 locally synthesized focus sounds with independent volume sliders and Do Not Disturb mode.',
+        f3Desc: '5 locally synthesized focus sounds with independent volume sliders and Do Not Disturb integration.',
+        f3Tag1: '5 Local Tracks',
+        f3Tag2: '100% Offline',
         f4Title: 'Prayer Times & Adhkar',
-        f4Desc: 'Adhan alerts with per-prayer mute controls, plus morning, evening, and tasbih adhkar.',
+        f4Desc: 'Automatic city detection with offline cache, per-prayer Adhan mute controls, and gentle morning/evening/tasbih adhkar.',
+        f4Tag1: 'Adhan Alerts',
+        f4Tag2: 'Sequential Adhkar',
         f5Title: 'Stats & Consistency Heatmap',
-        f5Desc: 'Track your daily goal and 7-day consistency with 90 days of local history.',
-        f6Title: 'Privacy & Capture Protection',
-        f6Desc: 'Zero cloud tracking, plus a toggle to hide Wanees during screen sharing or screenshots.',
+        f5Desc: 'Track your daily goal and 7-day consistency heatmap backed by 90 days of local history.',
+        f5Tag1: 'Daily Goal',
+        f5Tag2: '90-Day History',
+        f6Title: 'Full Customization & Privacy',
+        f6Desc: 'Scalable companion (70%–160%), hoodie colors, screen roaming, and automatic hide during screen sharing or screenshots.',
+        f6Tag1: 'Capture Protection',
+        f6Tag2: 'Dark & Light',
+        scToggle: 'Show or hide Wanees anywhere',
+        scPlay: 'Play or pause the timer',
+        scTask: 'Quickly add a new task',
+        scEsc: 'Exit fullscreen Focus Room',
         footerCopy: '© 2026 Wanees (ونيس) — v3.0.0 · MIT License',
-        footerReleases: 'GitHub Releases',
-        footerDownload: 'Download',
       },
     };
 
