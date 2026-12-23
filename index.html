@@ -3,30 +3,111 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ونيس · Wanees — تحميل الإصدار v3.0.0 لنظامي Windows و macOS</title>
-  <meta name="description" content="حمّل ونيس (Wanees) v3.0.0 — رفيق تركيز ومهام لسطح المكتب بأفاتار 2D متحرك، مؤقت بومودورو، جدول مهام يومي، مواقيت صلاة وأذكار، وأصوات تركيز محلية لنظامي Windows و macOS." />
+  <title>ونيس · Wanees v3.0.0 — رفيق التركيز والمهام لـ Windows و macOS</title>
+  <meta name="description" content="حمّل ونيس (Wanees) v3.0.0 — رفيق تركيز ومهام لسطح المكتب بأفاتار 2D متحرك، مؤقّت بومودورو، جدول مهام يومي، مواقيت صلاة وأذكار، وأصوات تركيز محلية لنظامي Windows و macOS." />
+  <meta name="theme-color" content="#17181c" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://salehmahmoud594.github.io/Wanees-Releases/" />
+  <meta property="og:title" content="ونيس · Wanees v3.0.0 — رفيق التركيز والمهام لسطح المكتب" />
+  <meta property="og:description" content="أفاتار 2D متحرك عائم، مؤقّت بومودورو، جدول مهام يومي، مواقيت الصلاة والأذكار، وأصوات تركيز محلية 100% لـ Windows و macOS." />
+  <meta property="og:image" content="https://salehmahmoud594.github.io/Wanees-Releases/assets/screens/home-dark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ونيس · Wanees v3.0.0" />
+  <meta name="twitter:description" content="رفيق التركيز والمهام لسطح المكتب لنظامي Windows و macOS — يعمل بدون إنترنت." />
+  <meta name="twitter:image" content="https://salehmahmoud594.github.io/Wanees-Releases/assets/screens/home-dark.png" />
+
   <link rel="icon" type="image/png" href="assets/wanees-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="assets/wanees-logo.png" />
+
   <style>
-    /* Design System Tokens — Wanees Warm Charcoal & Amber */
+    /* Self-hosted IBM Plex Sans Arabic — Zero third-party font requests */
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* Design System Tokens — Matches Wanees V3 App (WCAG AA >= 4.5:1 contrast) */
     :root {
-      --bg: #12100e;
-      --bg-elevated: #1b1815;
-      --bg-glass: rgba(29, 25, 22, 0.72);
-      --border: rgba(255, 244, 229, 0.1);
-      --border-strong: rgba(255, 244, 229, 0.18);
-      --text: #f6f2ec;
-      --text-muted: #aba399;
-      --accent: #f59e0b;
-      --accent-hover: #fbbf24;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --accent-ink: #1a1205;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.45);
+      --bg: #141518;
+      --surface: #1d1f24;
+      --surface-2: #252830;
+      --glass: rgba(29, 31, 36, 0.8);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text: #f5f3ef;
+      --text-muted: #b5b7c0;
+      --accent: #ea7845;
+      --accent-hover: #f38a5a;
+      --accent-text: #f6a076;
+      --accent-ink: #1a0f08;
+      --accent-soft: rgba(234, 120, 69, 0.14);
+      --success: #34d399;
+      --success-text: #6ee7b7;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
       --radius-sm: 12px;
       --radius-md: 18px;
       --radius-lg: 24px;
@@ -34,21 +115,24 @@
     }
 
     [data-theme="light"] {
-      --bg: #f8f5f0;
-      --bg-elevated: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.82);
-      --border: rgba(28, 22, 16, 0.1);
-      --border-strong: rgba(28, 22, 16, 0.18);
-      --text: #1c1712;
-      --text-muted: #635b52;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: rgba(217, 119, 6, 0.12);
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-2: #f1ede6;
+      --glass: rgba(255, 255, 255, 0.86);
+      --border: rgba(24, 22, 20, 0.1);
+      --border-strong: rgba(24, 22, 20, 0.18);
+      --text: #191817;
+      --text-muted: #57534e;
+      --accent: #c84e1c;
+      --accent-hover: #a83f14;
+      --accent-text: #a53d12; /* 6.4:1 contrast on white */
       --accent-ink: #ffffff;
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --shadow-sm: 0 4px 16px rgba(28, 22, 16, 0.06);
-      --shadow-lg: 0 20px 48px rgba(28, 22, 16, 0.1);
+      --accent-soft: rgba(200, 78, 28, 0.1);
+      --success: #047857;
+      --success-text: #065f46; /* 7.6:1 contrast on white */
+      --success-soft: rgba(4, 120, 87, 0.1);
+      --shadow-sm: 0 4px 16px rgba(24, 22, 20, 0.06);
+      --shadow-lg: 0 20px 50px rgba(24, 22, 20, 0.11);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,11 +140,10 @@
     body {
       font-family: var(--font);
       background:
-        radial-gradient(900px 500px at 85% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
-        radial-gradient(700px 420px at 10% 10%, rgba(16, 185, 129, 0.08), transparent 55%),
+        radial-gradient(960px 520px at 80% -12%, rgba(234, 120, 69, 0.13), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -68,7 +151,34 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      transition: top 150ms ease-out;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .container {
       width: 100%;
@@ -84,7 +194,7 @@
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: var(--bg-glass);
+      background: var(--glass);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
@@ -109,18 +219,14 @@
     }
     .version-pill {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--accent-text);
+      border: 1px solid var(--border-strong);
     }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       display: inline-flex;
       align-items: center;
@@ -131,24 +237,19 @@
       padding: 0 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--surface);
       font-size: 14px;
       font-weight: 600;
-      transition: border-color 180ms ease-out, transform 180ms ease-out, background 180ms ease-out;
+      transition: border-color 180ms ease-out, transform 180ms ease-out;
     }
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 
     /* Hero */
-    .hero {
-      padding: 56px 0 40px;
-    }
+    .hero { padding: 72px 0 68px; border-bottom: 1px solid var(--border); }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
       align-items: center;
     }
     .eyebrow {
@@ -157,449 +258,483 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--success);
+      color: var(--success-text);
       background: var(--success-soft);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
     h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.2;
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.22;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
     .hero-desc {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 28px;
-    }
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      max-width: 500px;
+      margin-bottom: 26px;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 52px;
+      min-height: 50px;
       padding: 0 24px;
       border-radius: var(--radius-sm);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28);
-      transition: background 180ms ease-out, transform 180ms ease-out, box-shadow 180ms ease-out;
+      box-shadow: 0 10px 28px rgba(234, 120, 69, 0.28);
+      transition: background 180ms ease-out, transform 180ms ease-out;
     }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.36);
-    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 52px;
-      padding: 0 20px;
+      min-height: 50px;
+      padding: 0 18px;
       border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       font-size: 15px;
       font-weight: 600;
       transition: border-color 180ms ease-out, transform 180ms ease-out;
     }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
     .hero-meta {
       font-size: 13px;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 8px;
+      gap: 12px;
+      margin-top: 16px;
     }
 
-    /* Interactive Companion Preview Card */
-    .preview-card {
-      background: var(--bg-glass);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    /* Desktop Mockup + Detached Companion Bar (Zero UI overlap) */
+    .desktop-showcase {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
+      gap: 14px;
     }
-    .preview-header {
+    .window-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+    .window-frame img.app-shot {
       width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .companion-strip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--text-muted);
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
-    .timer-badge {
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-    }
-    .avatar-stage {
-      width: 240px;
-      height: 240px;
+    .companion-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
-      background: radial-gradient(circle at 50% 60%, rgba(245, 158, 11, 0.15), transparent 68%);
+      flex-shrink: 0;
+      padding: 4px;
     }
-    .avatar-stage img {
-      width: 220px;
-      height: 220px;
+    .companion-thumb img {
+      width: 60px;
+      height: 60px;
       object-fit: contain;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
-      transition: opacity 180ms ease-out, transform 180ms ease-out;
+    }
+    .companion-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .companion-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
     .scene-tabs {
       display: flex;
-      gap: 8px;
-      width: 100%;
-      justify-content: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .scene-tab {
-      min-height: 40px;
-      padding: 0 14px;
+      min-height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--surface-2);
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
-      transition: all 180ms ease-out;
+      transition: border-color 180ms ease-out, transform 180ms ease-out;
     }
+    .scene-tab:hover { border-color: var(--border-strong); }
     .scene-tab[aria-pressed="true"] {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* Sections */
-    section { padding: 40px 0; }
-    .section-head {
-      margin-bottom: 24px;
-      max-width: 640px;
-    }
-    .section-head h2 {
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
+    section { padding: 44px 0; }
+    .section-head { margin-bottom: 24px; max-width: 640px; }
+    .section-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 8px; }
+    .section-head p { color: var(--text-muted); font-size: 15px; }
 
-    /* Download Cards */
-    .downloads-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .dl-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
+    /* Primary Download Card + Collapsible Other Builds */
+    .primary-dl-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 180ms ease-out, transform 180ms ease-out;
+      gap: 20px;
     }
-    .dl-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .dl-card.recommended {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow-sm);
-    }
-    .dl-top {
+    .primary-dl-head {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .dl-os {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
     }
+    .os-badge-row { display: flex; align-items: center; gap: 14px; }
     .os-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .dl-title {
-      font-size: 17px;
+    .primary-dl-title { font-size: 20px; font-weight: 700; }
+    .primary-dl-sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+    .rec-pill {
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.3;
-    }
-    .dl-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .rec-badge {
-      display: none;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: var(--success-soft);
-      color: var(--success);
-      white-space: nowrap;
+      color: var(--success-text);
     }
-    .dl-card.recommended .rec-badge { display: inline-block; }
-    .dl-meta {
+    .primary-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
+    }
+    .helper-line {
       font-size: 13px;
       color: var(--text-muted);
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-    .dl-filename {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      opacity: 0.9;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 46px;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      font-size: 14px;
-      font-weight: 700;
-      transition: all 180ms ease-out;
-    }
-    .dl-btn:hover {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .dl-card.recommended .dl-btn {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .dl-card.recommended .dl-btn:hover {
-      background: var(--accent-hover);
-    }
 
-    /* macOS Notice Box */
-    .mac-note {
-      margin-top: 20px;
-      background: var(--bg-elevated);
+    details.other-builds {
+      margin-top: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-inline-start: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 20px 22px;
+      overflow: hidden;
     }
-    .mac-note h3 {
-      font-size: 16px;
+    details.other-builds summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      min-height: 52px;
     }
-    .mac-note p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    details.other-builds summary::-webkit-details-marker { display: none; }
+    .other-builds-list {
+      padding: 0 22px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
-    .cmd-box {
+    .mini-dl {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: border-color 180ms ease-out;
+    }
+    .mini-dl:hover { border-color: var(--accent); }
+    .mini-dl strong { display: block; font-size: 14px; }
+    .mini-dl small { display: block; font-size: 12px; color: var(--text-muted); direction: ltr; unicode-bidi: isolate; }
+    .mini-dl-size { font-size: 12px; font-weight: 700; color: var(--accent-text); white-space: nowrap; }
+
+    /* Trust & Verification (Windows SmartScreen + macOS Gatekeeper + SHA-256) */
+    .trust-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .trust-card h3 { font-size: 15px; font-weight: 700; }
+    .trust-card p { font-size: 14px; color: var(--text-muted); }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 8px 12px;
       direction: ltr;
+      min-width: 0;
+      max-width: 100%;
     }
     .cmd-box code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+      font-size: 12px;
       overflow-x: auto;
       white-space: nowrap;
+      min-width: 0;
     }
     .copy-btn {
       min-height: 36px;
       padding: 0 12px;
       border-radius: 8px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       font-size: 12px;
       font-weight: 700;
       flex-shrink: 0;
-      transition: background 150ms ease-out;
+      transition: background 150ms ease-out, color 150ms ease-out;
     }
     .copy-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
-    /* Features Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .feat-card {
-      background: var(--bg-elevated);
+    details.sha-box {
+      margin-top: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 22px;
+    }
+    details.sha-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+    details.sha-box summary::-webkit-details-marker { display: none; }
+    .sha-list {
+      padding: 0 20px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 180ms ease-out, transform 180ms ease-out;
     }
-    .feat-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .feat-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .feat-card h3 { font-size: 16px; font-weight: 700; }
-    .feat-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
-    .feat-tags {
+    .sha-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .feat-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
       background: var(--bg);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      direction: ltr;
+    }
+    .sha-meta { min-width: 0; }
+    .sha-name { font-size: 12px; font-weight: 700; display: block; }
+    .sha-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
       color: var(--text-muted);
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Alternating Real-Screenshot Feature Rows */
+    .showcase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .showcase-row.reverse .showcase-media { order: 2; }
+    .showcase-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .showcase-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .showcase-copy h3 {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .showcase-copy p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .showcase-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .showcase-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .showcase-points svg {
+      color: var(--accent-text);
+      flex-shrink: 0;
+      margin-top: 3px;
     }
 
     /* Shortcuts Strip */
     .shortcuts-bar {
-      margin-top: 24px;
-      background: var(--bg-elevated);
+      margin-top: 40px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 20px 22px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
-    .shortcut-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .shortcut-item { display: flex; flex-direction: column; gap: 6px; }
     .shortcut-item kbd {
       display: inline-flex;
       align-self: flex-start;
       padding: 4px 10px;
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border-strong);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-text);
       direction: ltr;
     }
-    .shortcut-item span {
-      font-size: 13px;
+    .shortcut-item span { font-size: 13px; color: var(--text-muted); }
+
+    details summary svg { transition: transform 180ms ease-out; flex-shrink: 0; }
+    details[open] summary svg { transform: rotate(180deg); }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    .faq-body {
+      padding: 0 20px 18px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
-    /* Footer */
     footer {
-      margin-top: 32px;
+      margin-top: 28px;
       padding: 28px 0 44px;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 14px;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
       text-align: center;
-      gap: 12px;
     }
 
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid, .showcase-row, .trust-grid, .other-builds-list { grid-template-columns: 1fr; }
+      .showcase-row.reverse .showcase-media { order: 0; }
       .shortcuts-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .hero { padding: 32px 0 24px; }
-      .downloads-grid, .features-grid, .shortcuts-bar { grid-template-columns: 1fr; }
-      .hero-cta-row { flex-direction: column; align-items: stretch; }
-      .btn-primary, .btn-secondary { width: 100%; }
+      .container { padding: 0 16px; }
+      .brand { gap: 8px; font-size: 15px; white-space: nowrap; }
+      .version-pill { padding: 2px 7px; font-size: 11px; }
+      .icon-btn { padding: 0 10px; min-width: 40px; }
+      .hero { padding: 32px 0 36px; }
+      .shortcuts-bar { grid-template-columns: 1fr; }
+      .primary-dl-card { padding: 18px; }
+      .primary-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; padding: 0 16px; font-size: 15px; }
+      .companion-strip { flex-direction: column; align-items: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -607,72 +742,73 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">تخطّ إلى المحتوى الرئيسي</a>
+  <div id="liveStatus" class="sr-only" aria-live="polite"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#">
-        <img src="assets/wanees-logo.png" alt="Wanees Logo" />
+        <img src="assets/wanees-logo.png" alt="شعار ونيس" width="36" height="36" />
         <span data-i18n="brandName">ونيس · Wanees</span>
         <span class="version-pill">v3.0.0</span>
       </a>
       <div class="nav-actions">
-        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language" aria-pressed="false">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false"></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="eyebrow">إصدار v3.0.0 متاح الآن لـ Windows و macOS</span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="eyebrow">إصدار v3.0.0 لـ Windows و macOS</span>
           </div>
           <h1 data-i18n="heroTitle">رفيق التركيز والمهام الهادئ على سطح مكتبك</h1>
           <p class="hero-desc" data-i18n="heroDesc">
             أفاتار 2D متحرك يعيش في نافذة شفافة عائمة فوق تطبيقاتك، مع مؤقّت بومودورو، جدول مهام يومي، مواقيت الصلاة والأذكار، ومزيج أصوات تركيز يعمل بالكامل بدون إنترنت.
           </p>
-          <div class="hero-cta-row">
-            <a id="primaryDownloadBtn" class="btn-primary" href="#downloads">
+          <div>
+            <a id="heroPrimaryCta" class="btn-primary" href="#downloads">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span id="primaryDownloadLabel" data-i18n="primaryCtaDefault">تحميل ونيس v3.0.0</span>
+              <span id="heroPrimaryLabel" data-i18n="heroCtaDefault">تحميل ونيس v3.0.0</span>
             </a>
-            <a class="btn-secondary" href="#downloads" data-i18n="allVersionsCta">كل الإصدارات والأنظمة</a>
           </div>
           <div class="hero-meta">
             <span data-i18n="metaOffline">يعمل بدون إنترنت</span>
-            <span>•</span>
-            <span data-i18n="metaPrivacy">البيانات محلية 100%</span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
+            <span data-i18n="metaPrivacy">بياناتك محلية 100%</span>
+            <span aria-hidden="true">•</span>
             <span data-i18n="metaLicense">مجاني (MIT)</span>
           </div>
         </div>
 
-        <div class="preview-card" aria-label="Wanees companion preview">
-          <div class="preview-header">
-            <span id="sceneStatus" data-i18n="sceneWorkLabel">وضع التركيز · 25:00</span>
-            <span class="timer-badge">Always-on-Top</span>
+        <div class="desktop-showcase" aria-label="Wanees desktop interface preview">
+          <div class="window-frame">
+            <img id="heroAppShot" class="app-shot" src="assets/screens/home-dark.png" alt="واجهة ونيس الرئيسية" width="1080" height="675" />
           </div>
-          <div class="avatar-stage">
-            <img id="avatarPreview" src="assets/scene-work.webp" alt="Wanees animated companion" />
-          </div>
-          <div class="scene-tabs" role="group" aria-label="Preview modes">
-            <button class="scene-tab" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
-            <button class="scene-tab" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
-            <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
-            <button class="scene-tab" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
-            <button class="scene-tab" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
-            <button class="scene-tab" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
+          <div class="companion-strip">
+            <div class="companion-thumb">
+              <img id="avatarPreview" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="60" height="60" />
+            </div>
+            <div class="companion-controls">
+              <span class="companion-label" data-i18n="companionStripLabel">جرّب حركات ونيس العائمة:</span>
+              <div class="scene-tabs" role="group" aria-label="Preview companion poses">
+                <button class="scene-tab" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
+                <button class="scene-tab" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
+                <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
+                <button class="scene-tab" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
+                <button class="scene-tab" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
+                <button class="scene-tab" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -681,205 +817,185 @@
     <section id="downloads">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="dlHeading">اختر النسخة المناسبة لجهازك</h2>
-          <p data-i18n="dlSub">روابط تحميل مباشرة من إصدار v3.0.0 الرسمي على GitHub Releases.</p>
+          <h2 data-i18n="dlHeading">التحميل المباشر — الإصدار v3.0.0</h2>
+          <p data-i18n="dlSub">اختر النسخة المناسبة لجهازك، مع خطوات التشغيل لأول مرة وبصمات التحقق SHA-256.</p>
         </div>
 
-        <div class="downloads-grid">
-          <!-- Windows Installer -->
-          <article class="dl-card" data-platform="win-setup">
-            <div>
-              <div class="dl-top">
-                <div class="dl-os">
-                  <span class="os-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
-                  </span>
-                  <div>
-                    <div class="dl-title" data-i18n="winSetupTitle">Windows — مثبّت قياسي</div>
-                    <div class="dl-sub" data-i18n="winSetupSub">يثبّت التطبيق مع اختصار على سطح المكتب (بدون صلاحيات مسؤول)</div>
-                  </div>
-                </div>
-                <span class="rec-badge" data-i18n="recommendedBadge">مناسب لجهازك</span>
-              </div>
-              <div class="dl-meta">
-                <span class="dl-filename">Wanees-Setup-3.0.0.exe</span>
-                <span>119.4 MB</span>
-              </div>
-            </div>
-            <a class="dl-btn" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-Setup-3.0.0.exe" data-i18n="downloadNow">تحميل مباشر</a>
-          </article>
+        <!-- Primary OS-Aware Download Card -->
+        <div id="primaryDlCard" class="primary-dl-card"></div>
 
-          <!-- Windows Portable -->
-          <article class="dl-card" data-platform="win-portable">
-            <div>
-              <div class="dl-top">
-                <div class="dl-os">
-                  <span class="os-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-                  </span>
-                  <div>
-                    <div class="dl-title" data-i18n="winPortTitle">Windows — نسخة محمولة (Portable)</div>
-                    <div class="dl-sub" data-i18n="winPortSub">ملف واحد يعمل فوراً بدون تثبيت — مثالي للفلاشة أو التجربة السريعة</div>
-                  </div>
-                </div>
+        <!-- Collapsible Other Platforms -->
+        <details class="other-builds">
+          <summary>
+            <span data-i18n="otherBuildsSummary">نسخ وأنظمة أخرى (Windows و macOS)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="other-builds-list">
+            <a class="mini-dl" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-Setup-3.0.0.exe">
+              <div>
+                <strong data-i18n="winSetupTitle">Windows — مثبّت قياسي</strong>
+                <small>Wanees-Setup-3.0.0.exe</small>
               </div>
-              <div class="dl-meta">
-                <span class="dl-filename">Wanees-V3.exe</span>
-                <span>109.7 MB</span>
+              <span class="mini-dl-size">119.4 MB</span>
+            </a>
+            <a class="mini-dl" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3.exe">
+              <div>
+                <strong data-i18n="winPortTitle">Windows — نسخة محمولة (Portable)</strong>
+                <small>Wanees-V3.exe</small>
               </div>
-            </div>
-            <a class="dl-btn" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3.exe" data-i18n="downloadNow">تحميل مباشر</a>
-          </article>
+              <span class="mini-dl-size">109.7 MB</span>
+            </a>
+            <a class="mini-dl" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3-arm64.dmg">
+              <div>
+                <strong data-i18n="macArmTitle">macOS — Apple Silicon (M1–M4)</strong>
+                <small>Wanees-V3-arm64.dmg</small>
+              </div>
+              <span class="mini-dl-size">120.3 MB</span>
+            </a>
+            <a class="mini-dl" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3-x64.dmg">
+              <div>
+                <strong data-i18n="macIntelTitle">macOS — Intel (x64)</strong>
+                <small>Wanees-V3-x64.dmg</small>
+              </div>
+              <span class="mini-dl-size">124.2 MB</span>
+            </a>
+          </div>
+        </details>
 
-          <!-- macOS Apple Silicon -->
-          <article class="dl-card" data-platform="mac-arm64">
-            <div>
-              <div class="dl-top">
-                <div class="dl-os">
-                  <span class="os-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.02 1.1.09 2.21-.55 2.89-1.37z"/></svg>
-                  </span>
-                  <div>
-                    <div class="dl-title" data-i18n="macArmTitle">macOS — Apple Silicon (M1–M4)</div>
-                    <div class="dl-sub" data-i18n="macArmSub">نسخة أصلية (arm64) لأجهزة Mac بمعالجات Apple Silicon</div>
-                  </div>
-                </div>
-                <span class="rec-badge" data-i18n="recommendedBadge">مناسب لجهازك</span>
-              </div>
-              <div class="dl-meta">
-                <span class="dl-filename">Wanees-V3-arm64.dmg</span>
-                <span>120.3 MB</span>
-              </div>
+        <!-- First-Launch Guides for BOTH Windows & macOS -->
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3 data-i18n="winNoteTitle">التشغيل لأول مرة على Windows</h3>
+            <p data-i18n="winNoteBody">النسخة غير موقّعة بشهادة تجارية، لذا قد يعرض Windows SmartScreen تحذير «Windows protected your PC». اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> للمتابعة بأمان.</p>
+          </div>
+          <div class="trust-card">
+            <h3 data-i18n="macNoteTitle">التشغيل لأول مرة على macOS</h3>
+            <p data-i18n="macNoteBody">النسخة غير موقّعة بشهادة Apple Developer. بعد سحب Wanees إلى Applications افتحه بـ كليك يمين ← Open. وإذا منعه Gatekeeper نفّذ الأمر التالي مرة واحدة في Terminal:</p>
+            <div class="cmd-box">
+              <code id="macCmd">xattr -cr /Applications/Wanees.app</code>
+              <button class="copy-btn" type="button" data-copy="xattr -cr /Applications/Wanees.app" data-i18n="copyBtn">نسخ</button>
             </div>
-            <a class="dl-btn" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3-arm64.dmg" data-i18n="downloadNow">تحميل مباشر</a>
-          </article>
-
-          <!-- macOS Intel -->
-          <article class="dl-card" data-platform="mac-x64">
-            <div>
-              <div class="dl-top">
-                <div class="dl-os">
-                  <span class="os-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.02 1.1.09 2.21-.55 2.89-1.37z"/></svg>
-                  </span>
-                  <div>
-                    <div class="dl-title" data-i18n="macIntelTitle">macOS — Intel (x64)</div>
-                    <div class="dl-sub" data-i18n="macIntelSub">لأجهزة Mac القديمة التي تعمل بمعالجات Intel</div>
-                  </div>
-                </div>
-              </div>
-              <div class="dl-meta">
-                <span class="dl-filename">Wanees-V3-x64.dmg</span>
-                <span>124.2 MB</span>
-              </div>
-            </div>
-            <a class="dl-btn" href="https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/Wanees-V3-x64.dmg" data-i18n="downloadNow">تحميل مباشر</a>
-          </article>
-        </div>
-
-        <div class="mac-note">
-          <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span data-i18n="macNoteTitle">تنبيه التشغيل لأول مرة على macOS</span>
-          </h3>
-          <p data-i18n="macNoteBody">
-            النسخة غير موقّعة بشهادة Apple Developer. بعد سحب Wanees إلى Applications، افتحه بـ كليك يمين ← Open. وإذا ظهرت رسالة Gatekeeper نفّذ هذا الأمر مرة واحدة في Terminal:
-          </p>
-          <div class="cmd-box">
-            <code id="macCmd">xattr -cr /Applications/Wanees.app</code>
-            <button id="copyCmdBtn" class="copy-btn" type="button" data-i18n="copyCmd">نسخ الأمر</button>
           </div>
         </div>
+
+        <!-- SHA-256 Checksums -->
+        <details class="sha-box">
+          <summary>
+            <span data-i18n="shaTitle">التحقق من سلامة الملفات (SHA-256)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="sha-list">
+            <div class="sha-row">
+              <div class="sha-meta">
+                <span class="sha-name">Wanees-Setup-3.0.0.exe</span>
+                <span class="sha-hash">fc1933e3cbbd3db9eef3866a9f425ff530f5a6d8aa51fff229054cd71fd75f20</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="fc1933e3cbbd3db9eef3866a9f425ff530f5a6d8aa51fff229054cd71fd75f20" data-i18n="copyBtn">نسخ</button>
+            </div>
+            <div class="sha-row">
+              <div class="sha-meta">
+                <span class="sha-name">Wanees-V3.exe</span>
+                <span class="sha-hash">6f2c317e40eace2bcad3572a727c1bafafb46f33f6e6b493bc50c4b2eb3b3ae2</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="6f2c317e40eace2bcad3572a727c1bafafb46f33f6e6b493bc50c4b2eb3b3ae2" data-i18n="copyBtn">نسخ</button>
+            </div>
+            <div class="sha-row">
+              <div class="sha-meta">
+                <span class="sha-name">Wanees-V3-arm64.dmg</span>
+                <span class="sha-hash">fadd02c4456e8433906f30d6c1ba4ea02cc9fe014fc417774de2e949a59b4a89</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="fadd02c4456e8433906f30d6c1ba4ea02cc9fe014fc417774de2e949a59b4a89" data-i18n="copyBtn">نسخ</button>
+            </div>
+            <div class="sha-row">
+              <div class="sha-meta">
+                <span class="sha-name">Wanees-V3-x64.dmg</span>
+                <span class="sha-hash">034e998dbbf2f04faf19e037026ac741516642800942e42dcf31ad252271e035</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="034e998dbbf2f04faf19e037026ac741516642800942e42dcf31ad252271e035" data-i18n="copyBtn">نسخ</button>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
+    <!-- Visual Feature Showcase with Real App Screenshots -->
     <section>
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="featHeading">كل ما تحتاجه ليوم أكثر تركيزاً</h2>
-          <p data-i18n="featSub">مصمّم ليعمل بخفة وهدوء بجانب شغلك ومذاكرتك دون أي تشتيت.</p>
+          <h2 data-i18n="featHeading">لقطات حقيقية من داخل ونيس V3</h2>
+          <p data-i18n="featSub">واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح، مصمّمة لتساعدك على الإنجاز دون تشتيت.</p>
         </div>
 
-        <div class="features-grid">
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </span>
-            <h3 data-i18n="f1Title">مؤقّت بومودورو وغرفة تركيز</h3>
-            <p data-i18n="f1Desc">مؤقّت مرن من دقيقة حتى 180 دقيقة، يبدأ مباشرةً من مهامك مع حفظ تلقائي لاستكمال الجلسة، ووضع غرفة تركيز بملء الشاشة.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f1Tag1">غرفة تركيز كاملة</span>
-              <span class="feat-tag" data-i18n="f1Tag2">استكمال تلقائي</span>
+        <div class="showcase-list">
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="assets/screens/home-dark.png" alt="الشاشة الرئيسية وغرفة التركيز في ونيس" loading="lazy" width="1080" height="675" />
+            </div>
+            <div class="showcase-copy">
+              <h3 data-i18n="s1Title">مؤقّت تركيز مرن وغرفة كاملة بلا مشتتات</h3>
+              <p data-i18n="s1Desc">ابدأ جلستك مباشرةً من الرئيسية أو من قائمة ونيس العائمة بمدة من دقيقة إلى 180 دقيقة، مع حفظ تلقائي لحالة المؤقت لاستكمالها عند إعادة فتح التطبيق.</p>
+              <ul class="showcase-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P1">خمسة أصوات تركيز محلية بدون إنترنت مع وضع عدم الإزعاج.</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P2">خيار الإخفاء التلقائي من مشاركة الشاشة والـ Screenshots.</span></li>
+              </ul>
             </div>
           </div>
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </span>
-            <h3 data-i18n="f2Title">جدول مهام يومي ذكي</h3>
-            <p data-i18n="f2Desc">مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم الفترات التي تمتد بعد منتصف الليل.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f2Tag1">سحب وإفلات</span>
-              <span class="feat-tag" data-i18n="f2Tag2">مهام متكررة</span>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-media">
+              <img src="assets/screens/stats-demo.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" width="1080" height="675" />
+            </div>
+            <div class="showcase-copy">
+              <h3 data-i18n="s2Title">إحصائيات يومية وخريطة استمرارية محلية</h3>
+              <p data-i18n="s2Desc">راقب تقدّمك نحو هدفك اليومي، سلسلة الالتزام، ومقارنة أسبوعك الحالي بالأسبوع الماضي — كل ذلك محفوظ محلياً على جهازك حتى 90 يوماً.</p>
+              <ul class="showcase-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s2P1">تبديل فوري بين الوضع الداكن والفاتح أو اتباع النظام.</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s2P2">لا يرفع أي بيانات أو إحصائيات إلى أي خادم خارجي.</span></li>
+              </ul>
             </div>
           </div>
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            </span>
-            <h3 data-i18n="f3Title">مزيج أصوات تركيز محلي</h3>
-            <p data-i18n="f3Desc">خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت وتكامل مع وضع عدم الإزعاج.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f3Tag1">5 أصوات محلية</span>
-              <span class="feat-tag" data-i18n="f3Tag2">بدون إنترنت</span>
+
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" width="1080" height="675" />
+            </div>
+            <div class="showcase-copy">
+              <h3 data-i18n="s3Title">جدول مهام يومي ذكي بالسحب والإفلات</h3>
+              <p data-i18n="s3Desc">رتّب يومك بمهام لمرة واحدة أو يومية أو أسبوعية، واسحب أي مهمة فوق أخرى لتبديل مواعيدهما فوراً — مع دعم الفترات التي تمتد بعد منتصف الليل.</p>
+              <ul class="showcase-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s3P1">عرض مواقيت الصلاة داخل جدول يومك للتخطيط حولها بسهولة.</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s3P2">تشغيل مؤقت أي مهمة بضغطة واحدة من الجدول.</span></li>
+              </ul>
             </div>
           </div>
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </span>
-            <h3 data-i18n="f4Title">مواقيت الصلاة والأذكار</h3>
-            <p data-i18n="f4Desc">جلب تلقائي لمواقيت مدينتك مع حفظ محلي، تنبيه أذان بضبط لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f4Tag1">تنبيه الأذان</span>
-              <span class="feat-tag" data-i18n="f4Tag2">قراءة متتالية</span>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-media">
+              <img src="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" width="1080" height="675" />
             </div>
-          </div>
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </span>
-            <h3 data-i18n="f5Title">إحصائيات وخريطة استمرارية</h3>
-            <p data-i18n="f5Desc">تابع هدفك اليومي وخريطة الاستمرارية لآخر 7 أيام مع سجل محلي آمن محفوظ حتى 90 يوماً.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f5Tag1">الهدف اليومي</span>
-              <span class="feat-tag" data-i18n="f5Tag2">سجل 90 يوماً</span>
-            </div>
-          </div>
-          <div class="feat-card">
-            <span class="feat-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <h3 data-i18n="f6Title">تخصيص كامل وخصوصية تامة</h3>
-            <p data-i18n="f6Desc">حجم قابل للتعديل (70%–160%)، تغيير لون الهودي، تجوال على الشاشة، وخيار الإخفاء التلقائي من السكرين شوت ومشاركة الشاشة.</p>
-            <div class="feat-tags">
-              <span class="feat-tag" data-i18n="f6Tag1">إخفاء من التصوير</span>
-              <span class="feat-tag" data-i18n="f6Tag2">وضع داكن وفاتح</span>
+            <div class="showcase-copy">
+              <h3 data-i18n="s4Title">مواقيت الصلاة، الأذان، والأذكار بهدوء</h3>
+              <p data-i18n="s4Desc">تحديد تلقائي أو يدوي لمدينتك مع حفظ يومي للمواقيت للعمل عند انقطاع الاتصال، وإمكانية كتم تنبيه أي صلاة بمفردها أو قراءة الأذكار بالتسلسل.</p>
+              <ul class="showcase-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s4P1">مسبحة تفاعلية وأذكار الصباح والمساء بفقاعات هادئة.</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s4P2">تحكم كامل في فترات الظهور والمدة وتكامل مع عدم الإزعاج.</span></li>
+              </ul>
             </div>
           </div>
         </div>
 
+        <!-- OS-Aware Keyboard Shortcuts -->
         <div class="shortcuts-bar" aria-label="Keyboard shortcuts">
           <div class="shortcut-item">
-            <kbd>Ctrl / Cmd + Alt + W</kbd>
+            <kbd id="kbdToggle">Ctrl + Alt + W</kbd>
             <span data-i18n="scToggle">إظهار أو إخفاء ونيس من أي مكان</span>
           </div>
           <div class="shortcut-item">
-            <kbd>Ctrl + Space</kbd>
+            <kbd id="kbdPlay">Ctrl + Space</kbd>
             <span data-i18n="scPlay">تشغيل وإيقاف المؤقت فوراً</span>
           </div>
           <div class="shortcut-item">
-            <kbd>Ctrl + Enter</kbd>
+            <kbd id="kbdTask">Ctrl + Enter</kbd>
             <span data-i18n="scTask">إضافة مهمة جديدة بسرعة</span>
           </div>
           <div class="shortcut-item">
@@ -889,226 +1005,418 @@
         </div>
       </div>
     </section>
+
+    <!-- Short Trust FAQ -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faqHeading">أسئلة شائعة</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq1Q">لماذا قد يظهر تحذير أمان عند أول تشغيل على Windows أو macOS؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body" data-i18n="faq1A">لأن التطبيق مجاني ومستقل ولم يُوقَّع بشهادات توقيع تجارية مدفوعة (Microsoft EV / Apple Developer). يمكنك التحقق من سلامة الملف عبر بصمة SHA-256 في الأعلى ثم السماح بتشغيله مرة واحدة.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq2Q">هل يحتاج ونيس إلى اتصال بالإنترنت؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body" data-i18n="faq2A">لا — يعمل بالكامل دون إنترنت (المؤقت، الجدول، الأصوات، الإحصائيات، والخطوط كلها محلية). الاتصال اختياري فقط لتحديث مواقيت الصلاة اليومية لمدينتك، ويُحفظ محلياً بعد أول جلب.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq3Q">ما متطلبات التشغيل المدعومة؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body" data-i18n="faq3A">يدعم Windows 10 و Windows 11 (64-bit) بدون صلاحيات مسؤول، و macOS 12 أو أحدث على معالجات Apple Silicon (M1–M4) و Intel.</div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span data-i18n="footerCopy">© 2026 ونيس (Wanees) — إصدار v3.0.0 · ترخيص MIT</span>
+    <div class="container">
+      <span data-i18n="footerCopy">© 2026 ونيس (Wanees) — الإصدار v3.0.0 · ترخيص MIT</span>
     </div>
   </footer>
 
   <script>
-    const RELEASES_BASE = 'https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/';
+    const RELEASE_BASE = 'https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.0.0/';
+    const PAGE_URL = 'https://salehmahmoud594.github.io/Wanees-Releases/';
     const SCENES = {
-      work: { img: 'assets/scene-work.webp', ar: 'وضع التركيز · 25:00', en: 'Focus Mode · 25:00' },
-      study: { img: 'assets/scene-study.webp', ar: 'وضع المذاكرة · 45:00', en: 'Study Mode · 45:00' },
-      coffee: { img: 'assets/scene-coffee.webp', ar: 'استراحة قهوة · 05:00', en: 'Coffee Break · 05:00' },
-      meeting: { img: 'assets/scene-meeting.webp', ar: 'وضع الاجتماع · 30:00', en: 'Meeting Mode · 30:00' },
-      break: { img: 'assets/scene-break.webp', ar: 'استراحة مشي · 10:00', en: 'Walking Break · 10:00' },
-      pushups: { img: 'assets/scene-pushups.webp', ar: 'نشاط وتمرين · 03:00', en: 'Quick Exercise · 03:00' },
+      work: 'assets/scene-work.webp',
+      study: 'assets/scene-study.webp',
+      coffee: 'assets/scene-coffee.webp',
+      meeting: 'assets/scene-meeting.webp',
+      break: 'assets/scene-break.webp',
+      pushups: 'assets/scene-pushups.webp',
     };
 
     const COPY = {
       ar: {
+        skipToMain: 'تخطّ إلى المحتوى الرئيسي',
         brandName: 'ونيس · Wanees',
-        eyebrow: 'إصدار v3.0.0 متاح الآن لـ Windows و macOS',
+        eyebrow: 'إصدار v3.0.0 لـ Windows و macOS',
         heroTitle: 'رفيق التركيز والمهام الهادئ على سطح مكتبك',
         heroDesc: 'أفاتار 2D متحرك يعيش في نافذة شفافة عائمة فوق تطبيقاتك، مع مؤقّت بومودورو، جدول مهام يومي، مواقيت الصلاة والأذكار، ومزيج أصوات تركيز يعمل بالكامل بدون إنترنت.',
-        primaryCtaDefault: 'تحميل ونيس v3.0.0',
-        primaryCtaWin: 'تحميل لـ Windows (119 MB)',
-        primaryCtaMac: 'تحميل لـ macOS Apple Silicon',
-        allVersionsCta: 'كل الإصدارات والأنظمة',
+        heroCtaDefault: 'تحميل ونيس <bdi>v3.0.0</bdi>',
+        heroCtaWin: 'تحميل لـ <bdi>Windows</bdi> (<bdi>119.4 MB</bdi>)',
+        heroCtaMac: 'تحميل لـ <bdi>macOS</bdi>',
+        heroCtaMobile: 'نسخ رابط التحميل للكمبيوتر',
         metaOffline: 'يعمل بدون إنترنت',
-        metaPrivacy: 'البيانات محلية 100%',
+        metaPrivacy: 'بياناتك محلية 100%',
         metaLicense: 'مجاني (MIT)',
+        companionStripLabel: 'جرّب حركات ونيس العائمة:',
         tabWork: 'عمل',
         tabStudy: 'مذاكرة',
         tabCoffee: 'قهوة',
         tabMeeting: 'اجتماع',
         tabBreak: 'استراحة',
         tabPushups: 'تمرين',
-        dlHeading: 'اختر النسخة المناسبة لجهازك',
-        dlSub: 'روابط تحميل مباشرة من إصدار v3.0.0 الرسمي على GitHub Releases.',
-        recommendedBadge: 'مناسب لجهازك',
+        dlHeading: 'التحميل المباشر — الإصدار v3.0.0 (23 ديسمبر 2026)',
+        dlSub: 'اختر النسخة المناسبة لجهازك، مع خطوات التشغيل لأول مرة وبصمات التحقق SHA-256.',
+        otherBuildsSummary: 'نسخ وأنظمة أخرى (Windows و macOS)',
         winSetupTitle: 'Windows — مثبّت قياسي',
-        winSetupSub: 'يثبّت التطبيق مع اختصار على سطح المكتب (بدون صلاحيات مسؤول)',
         winPortTitle: 'Windows — نسخة محمولة (Portable)',
-        winPortSub: 'ملف واحد يعمل فوراً بدون تثبيت — مثالي للفلاشة أو التجربة السريعة',
         macArmTitle: 'macOS — Apple Silicon (M1–M4)',
-        macArmSub: 'نسخة أصلية (arm64) لأجهزة Mac بمعالجات Apple Silicon',
         macIntelTitle: 'macOS — Intel (x64)',
-        macIntelSub: 'لأجهزة Mac القديمة التي تعمل بمعالجات Intel',
-        downloadNow: 'تحميل مباشر',
-        macNoteTitle: 'تنبيه التشغيل لأول مرة على macOS',
-        macNoteBody: 'النسخة غير موقّعة بشهادة Apple Developer. بعد سحب Wanees إلى Applications، افتحه بـ كليك يمين ← Open. وإذا ظهرت رسالة Gatekeeper نفّذ هذا الأمر مرة واحدة في Terminal:',
-        copyCmd: 'نسخ الأمر',
-        copiedCmd: 'تم النسخ ✓',
-        featHeading: 'كل ما تحتاجه ليوم أكثر تركيزاً',
-        featSub: 'مصمّم ليعمل بخفة وهدوء بجانب شغلك ومذاكرتك دون أي تشتيت.',
-        f1Title: 'مؤقّت بومودورو وغرفة تركيز',
-        f1Desc: 'مؤقّت مرن من دقيقة حتى 180 دقيقة، يبدأ مباشرةً من مهامك مع حفظ تلقائي لاستكمال الجلسة، ووضع غرفة تركيز بملء الشاشة.',
-        f1Tag1: 'غرفة تركيز كاملة',
-        f1Tag2: 'استكمال تلقائي',
-        f2Title: 'جدول مهام يومي ذكي',
-        f2Desc: 'مهام يومية وأسبوعية ولمرة واحدة مع سحب وإفلات لتبديل الفترات، ودعم الفترات التي تمتد بعد منتصف الليل.',
-        f2Tag1: 'سحب وإفلات',
-        f2Tag2: 'مهام متكررة',
-        f3Title: 'مزيج أصوات تركيز محلي',
-        f3Desc: 'خمسة أصوات تركيز مولّدة محلياً بدون إنترنت مع تحكم مستقل في كل صوت وتكامل مع وضع عدم الإزعاج.',
-        f3Tag1: '5 أصوات محلية',
-        f3Tag2: 'بدون إنترنت',
-        f4Title: 'مواقيت الصلاة والأذكار',
-        f4Desc: 'جلب تلقائي لمواقيت مدينتك مع حفظ محلي، تنبيه أذان بضبط لكل صلاة، وأذكار الصباح والمساء والتسابيح بفقاعات هادئة.',
-        f4Tag1: 'تنبيه الأذان',
-        f4Tag2: 'قراءة متتالية',
-        f5Title: 'إحصائيات وخريطة استمرارية',
-        f5Desc: 'تابع هدفك اليومي وخريطة الاستمرارية لآخر 7 أيام مع سجل محلي آمن محفوظ حتى 90 يوماً.',
-        f5Tag1: 'الهدف اليومي',
-        f5Tag2: 'سجل 90 يوماً',
-        f6Title: 'تخصيص كامل وخصوصية تامة',
-        f6Desc: 'حجم قابل للتعديل (70%–160%)، تغيير لون الهودي، تجوال على الشاشة، وخيار الإخفاء التلقائي من السكرين شوت ومشاركة الشاشة.',
-        f6Tag1: 'إخفاء من التصوير',
-        f6Tag2: 'وضع داكن وفاتح',
+        winCardTitle: 'ونيس لنظام Windows',
+        winCardSub: 'يدعم Windows 10 و Windows 11 (64-bit) — بدون صلاحيات مسؤول.',
+        winCardRec: 'مناسب لجهازك',
+        winCardBtn1: '<span>تحميل المثبّت (<bdi>119.4 MB</bdi>)</span>',
+        winCardBtn2: '<span>النسخة المحمولة (<bdi>109.7 MB</bdi>)</span>',
+        winCardHelper: 'تفضّل تجربة سريعة بدون تثبيت؟ اختر النسخة المحمولة Wanees-V3.exe.',
+        macCardTitle: 'ونيس لنظام macOS (.dmg)',
+        macCardSub: 'اختر النسخة المطابقة لمعالج جهازك Mac.',
+        macCardRec: 'مناسب لجهازك',
+        macCardBtn1: '<span><bdi>Apple Silicon (M1–M4)</bdi> · <bdi>120.3 MB</bdi></span>',
+        macCardBtn2: '<span><bdi>Intel (x64)</bdi> · <bdi>124.2 MB</bdi></span>',
+        macCardHelper: 'لمعرفة نوع معالجك: قائمة Apple  ← About This Mac (ابحث عن Chip: Apple M… أو Processor: Intel).',
+        mobCardTitle: 'التطبيق مخصّص لأجهزة سطح المكتب فقط',
+        mobCardSub: 'ونيس يعمل على Windows و macOS. انسخ الرابط أو أرسله لبريدك لفتحه من الكمبيوتر.',
+        mobCardRec: 'تصفّح من الموبايل',
+        mobCardBtn1: 'نسخ رابط التحميل',
+        mobCardBtn2: 'إرسال الرابط بالبريد',
+        mobCardHelper: 'بمجرد فتح الرابط على Windows أو Mac سيظهر لك ملف التحميل المناسب مباشرةً.',
+        winNoteTitle: 'التشغيل لأول مرة على Windows',
+        winNoteBody: 'النسخة غير موقّعة بشهادة تجارية، لذا قد يعرض Windows SmartScreen تحذير «Windows protected your PC». اضغط More info ثم Run anyway للمتابعة بأمان.',
+        macNoteTitle: 'التشغيل لأول مرة على macOS',
+        macNoteBody: 'النسخة غير موقّعة بشهادة Apple Developer. بعد سحب Wanees إلى Applications افتحه بـ كليك يمين ← Open. وإذا منعه Gatekeeper نفّذ الأمر التالي مرة واحدة في Terminal:',
+        shaTitle: 'التحقق من سلامة الملفات (SHA-256)',
+        copyBtn: 'نسخ',
+        copiedBtn: 'تم النسخ ✓',
+        featHeading: 'لقطات حقيقية من داخل ونيس V3',
+        featSub: 'واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح، مصمّمة لتساعدك على الإنجاز دون تشتيت.',
+        s1Title: 'مؤقّت تركيز مرن وغرفة كاملة بلا مشتتات',
+        s1Desc: 'ابدأ جلستك مباشرةً من الرئيسية أو من قائمة ونيس العائمة بمدة من دقيقة إلى 180 دقيقة، مع حفظ تلقائي لحالة المؤقت لاستكمالها عند إعادة فتح التطبيق.',
+        s1P1: 'خمسة أصوات تركيز محلية بدون إنترنت مع وضع عدم الإزعاج.',
+        s1P2: 'خيار الإخفاء التلقائي من مشاركة الشاشة والـ Screenshots.',
+        s2Title: 'إحصائيات يومية وخريطة استمرارية محلية',
+        s2Desc: 'راقب تقدّمك نحو هدفك اليومي، سلسلة الالتزام، ومقارنة أسبوعك الحالي بالأسبوع الماضي — كل ذلك محفوظ محلياً على جهازك حتى 90 يوماً.',
+        s2P1: 'تبديل فوري بين الوضع الداكن والفاتح أو اتباع النظام.',
+        s2P2: 'لا يرفع أي بيانات أو إحصائيات إلى أي خادم خارجي.',
+        s3Title: 'جدول مهام يومي ذكي بالسحب والإفلات',
+        s3Desc: 'رتّب يومك بمهام لمرة واحدة أو يومية أو أسبوعية، واسحب أي مهمة فوق أخرى لتبديل مواعيدهما فوراً — مع دعم الفترات التي تمتد بعد منتصف الليل.',
+        s3P1: 'عرض مواقيت الصلاة داخل جدول يومك للتخطيط حولها بسهولة.',
+        s3P2: 'تشغيل مؤقت أي مهمة بضغطة واحدة من الجدول.',
+        s4Title: 'مواقيت الصلاة، الأذان، والأذكار بهدوء',
+        s4Desc: 'تحديد تلقائي أو يدوي لمدينتك مع حفظ يومي للمواقيت للعمل عند انقطاع الاتصال، وإمكانية كتم تنبيه أي صلاة بمفردها أو قراءة الأذكار بالتسلسل.',
+        s4P1: 'مسبحة تفاعلية وأذكار الصباح والمساء بفقاعات هادئة.',
+        s4P2: 'تحكم كامل في فترات الظهور والمدة وتكامل مع عدم الإزعاج.',
         scToggle: 'إظهار أو إخفاء ونيس من أي مكان',
         scPlay: 'تشغيل وإيقاف المؤقت فوراً',
         scTask: 'إضافة مهمة جديدة بسرعة',
         scEsc: 'الخروج من وضع غرفة التركيز',
-        footerCopy: '© 2026 ونيس (Wanees) — إصدار v3.0.0 · ترخيص MIT',
+        faqHeading: 'أسئلة شائعة',
+        faq1Q: 'لماذا قد يظهر تحذير أمان عند أول تشغيل على Windows أو macOS؟',
+        faq1A: 'لأن التطبيق مجاني ومستقل ولم يُوقَّع بشهادات توقيع تجارية مدفوعة (Microsoft EV / Apple Developer). يمكنك التحقق من سلامة الملف عبر بصمة SHA-256 في الأعلى ثم السماح بتشغيله مرة واحدة.',
+        faq2Q: 'هل يحتاج ونيس إلى اتصال بالإنترنت؟',
+        faq2A: 'لا — يعمل بالكامل دون إنترنت (المؤقت، الجدول، الأصوات، الإحصائيات، والخطوط كلها محلية). الاتصال اختياري فقط لتحديث مواقيت الصلاة اليومية لمدينتك، ويُحفظ محلياً بعد أول جلب.',
+        faq3Q: 'ما متطلبات التشغيل المدعومة؟',
+        faq3A: 'يدعم Windows 10 و Windows 11 (64-bit) بدون صلاحيات مسؤول، و macOS 12 أو أحدث على معالجات Apple Silicon (M1–M4) و Intel.',
+        footerCopy: '© 2026 ونيس (Wanees) — الإصدار v3.0.0 · ترخيص MIT',
       },
       en: {
+        skipToMain: 'Skip to main content',
         brandName: 'Wanees · ونيس',
-        eyebrow: 'v3.0.0 is now available for Windows & macOS',
+        eyebrow: 'v3.0.0 for Windows & macOS',
         heroTitle: 'Your calm desktop companion for focus & daily tasks',
-        heroDesc: 'An animated 2D companion living in a transparent Always-on-Top window — paired with a Pomodoro timer, timed daily schedule, prayer times & adhkar, and an offline ambient sound mixer.',
-        primaryCtaDefault: 'Download Wanees v3.0.0',
-        primaryCtaWin: 'Download for Windows (119 MB)',
-        primaryCtaMac: 'Download for macOS (Apple Silicon)',
-        allVersionsCta: 'All platforms & builds',
+        heroDesc: 'An animated 2D companion in a transparent Always-on-Top window — paired with a Pomodoro timer, timed daily schedule, prayer times & adhkar, and an offline ambient sound mixer.',
+        heroCtaDefault: 'Download Wanees v3.0.0',
+        heroCtaWin: 'Download for Windows (119.4 MB)',
+        heroCtaMac: 'Download for macOS',
+        heroCtaMobile: 'Copy link for your computer',
         metaOffline: 'Works offline',
         metaPrivacy: '100% local data',
         metaLicense: 'Free (MIT)',
+        companionStripLabel: 'Try Wanees floating poses:',
         tabWork: 'Focus',
         tabStudy: 'Study',
         tabCoffee: 'Coffee',
         tabMeeting: 'Meeting',
         tabBreak: 'Break',
         tabPushups: 'Exercise',
-        dlHeading: 'Choose the build for your device',
-        dlSub: 'Direct download links from the official v3.0.0 GitHub Release.',
-        recommendedBadge: 'Recommended',
+        dlHeading: 'Direct Downloads — v3.0.0 (Dec 23, 2026)',
+        dlSub: 'Pick the build for your device, with first-launch guides and SHA-256 verification hashes.',
+        otherBuildsSummary: 'Other platforms & builds (Windows & macOS)',
         winSetupTitle: 'Windows — Standard Installer',
-        winSetupSub: 'Per-user NSIS installer with Desktop shortcut (no admin required)',
         winPortTitle: 'Windows — Portable Executable',
-        winPortSub: 'Single executable with zero installation — ideal for USB or quick launch',
         macArmTitle: 'macOS — Apple Silicon (M1–M4)',
-        macArmSub: 'Native arm64 build for modern Apple Silicon Macs',
         macIntelTitle: 'macOS — Intel (x64)',
-        macIntelSub: 'Native build for Intel-based Mac computers',
-        downloadNow: 'Direct Download',
+        winCardTitle: 'Wanees for Windows',
+        winCardSub: 'Supports Windows 10 & Windows 11 (64-bit) — no admin rights required.',
+        winCardRec: 'Recommended for your PC',
+        winCardBtn1: 'Download Installer (119.4 MB)',
+        winCardBtn2: 'Portable Executable (109.7 MB)',
+        winCardHelper: 'Prefer zero installation? Grab the standalone portable build Wanees-V3.exe.',
+        macCardTitle: 'Wanees for macOS (.dmg)',
+        macCardSub: 'Choose the build matching your Mac processor.',
+        macCardRec: 'Recommended for your Mac',
+        macCardBtn1: 'Apple Silicon (M1–M4) · 120.3 MB',
+        macCardBtn2: 'Intel (x64) · 124.2 MB',
+        macCardHelper: 'Not sure which Mac you have? Open Apple menu  → About This Mac (look for Chip: Apple M… or Processor: Intel).',
+        mobCardTitle: 'Desktop App Only (Windows & macOS)',
+        mobCardSub: 'Wanees runs on desktop computers. Copy this link or email it to yourself to download on your PC or Mac.',
+        mobCardRec: 'Mobile browser detected',
+        mobCardBtn1: 'Copy Download Link',
+        mobCardBtn2: 'Email Link to Myself',
+        mobCardHelper: 'Opening this link on Windows or macOS will highlight the right installer automatically.',
+        winNoteTitle: 'First-Time Launch on Windows',
+        winNoteBody: 'This build is unsigned, so Windows SmartScreen may show "Windows protected your PC". Click More info → Run anyway to proceed safely.',
         macNoteTitle: 'First-Time Launch on macOS',
-        macNoteBody: 'This build is unsigned (not Apple-notarized). Drag Wanees to Applications, then right-click → Open. If Gatekeeper blocks it, run this once in Terminal:',
-        copyCmd: 'Copy Command',
-        copiedCmd: 'Copied ✓',
-        featHeading: 'Everything you need for a focused day',
-        featSub: 'Crafted to stay light, quiet, and distraction-free alongside your work.',
-        f1Title: 'Pomodoro Timer & Focus Room',
-        f1Desc: 'Flexible 1–180 min timer launched directly from your tasks, with automatic checkpoints and a fullscreen Focus Room.',
-        f1Tag1: 'Fullscreen Room',
-        f1Tag2: 'Auto-Resume',
-        f2Title: 'Smart Daily Schedule',
-        f2Desc: 'One-off, daily, and weekly tasks with drag-and-drop slot swapping and past-midnight support.',
-        f2Tag1: 'Drag & Drop',
-        f2Tag2: 'Recurring Tasks',
-        f3Title: 'Offline Ambient Sound Mixer',
-        f3Desc: '5 locally synthesized focus sounds with independent volume sliders and Do Not Disturb integration.',
-        f3Tag1: '5 Local Tracks',
-        f3Tag2: '100% Offline',
-        f4Title: 'Prayer Times & Adhkar',
-        f4Desc: 'Automatic city detection with offline cache, per-prayer Adhan mute controls, and gentle morning/evening/tasbih adhkar.',
-        f4Tag1: 'Adhan Alerts',
-        f4Tag2: 'Sequential Adhkar',
-        f5Title: 'Stats & Consistency Heatmap',
-        f5Desc: 'Track your daily goal and 7-day consistency heatmap backed by 90 days of local history.',
-        f5Tag1: 'Daily Goal',
-        f5Tag2: '90-Day History',
-        f6Title: 'Full Customization & Privacy',
-        f6Desc: 'Scalable companion (70%–160%), hoodie colors, screen roaming, and automatic hide during screen sharing or screenshots.',
-        f6Tag1: 'Capture Protection',
-        f6Tag2: 'Dark & Light',
-        scToggle: 'Show or hide Wanees anywhere',
+        macNoteBody: 'This build is not Apple-notarized. Drag Wanees to Applications, then right-click → Open. If Gatekeeper blocks it, run this once in Terminal:',
+        shaTitle: 'Verify File Integrity (SHA-256)',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied ✓',
+        featHeading: 'Real Screenshots Inside Wanees V3',
+        featSub: 'A calm offline-first interface in Dark and Light themes, crafted to keep you focused without clutter.',
+        s1Title: 'Flexible Pomodoro Timer & Fullscreen Focus Room',
+        s1Desc: 'Start sessions from 1 to 180 minutes directly from Home or the floating quick menu, with automatic checkpoints to resume after reopening.',
+        s1P1: '5 locally synthesized focus sounds with zero internet and Do Not Disturb mode.',
+        s1P2: 'Toggle capture protection to hide Wanees during screen sharing or screenshots.',
+        s2Title: 'Daily Goals & Local Consistency Stats',
+        s2Desc: 'Track your daily goal progress, streak, and week-over-week rhythm — stored strictly locally on your machine for up to 90 days.',
+        s2P1: 'Instant switching between Dark, Light, or System themes.',
+        s2P2: 'Zero analytics or cloud uploads — your history stays private.',
+        s3Title: 'Smart Daily Schedule with Drag & Drop',
+        s3Desc: 'Plan one-off, daily, or weekly tasks and drag any task onto another to swap time slots — including intervals crossing midnight.',
+        s3P1: 'Optional prayer time markers directly inside your daily schedule.',
+        s3P2: 'Launch any scheduled task timer in a single click.',
+        s4Title: 'Prayer Times, Adhan & Gentle Adhkar',
+        s4Desc: 'Automatic or manual city selection with daily offline caching, per-prayer mute controls, and sequential morning, evening, and tasbih adhkar.',
+        s4P1: 'Interactive tasbih counter and gentle floating dhikr bubbles.',
+        s4P2: 'Full control over timing, duration, and Do Not Disturb silence.',
+        scToggle: 'Show or hide Wanees from anywhere',
         scPlay: 'Play or pause the timer',
         scTask: 'Quickly add a new task',
         scEsc: 'Exit fullscreen Focus Room',
+        faqHeading: 'Frequently Asked Questions',
+        faq1Q: 'Why does Windows or macOS show a security warning on first launch?',
+        faq1A: 'Wanees is a free indie app and is not signed with paid Microsoft EV or Apple Developer certificates. You can verify the installer using the SHA-256 checksum above, then allow it once.',
+        faq2Q: 'Does Wanees require an internet connection?',
+        faq2A: 'No — it works fully offline (timer, schedule, ambient sounds, stats, and bundled fonts). Internet is only optional to fetch daily prayer times for your city, which are then cached locally.',
+        faq3Q: 'What operating systems are supported?',
+        faq3A: 'Windows 10 & Windows 11 (64-bit, no admin rights required) and macOS 12+ on both Apple Silicon (M1–M4) and Intel Macs.',
         footerCopy: '© 2026 Wanees (ونيس) — v3.0.0 · MIT License',
       },
     };
 
-    let currentLang = 'ar';
+    const SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const WIN_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>';
+    const MAC_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.02 1.1.09 2.21-.55 2.89-1.37z"/></svg>';
+    const MOB_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      const isMobile =
+        (navigator.userAgentData && navigator.userAgentData.mobile) ||
+        /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isMobile) return 'mobile';
+      if (/Mac/i.test(navigator.platform || ua)) return 'mac';
+      return 'win';
+    }
+
+    const platform = detectPlatform();
     let currentScene = 'work';
-    const detectedPlatform = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win';
+    let currentLang = (() => {
+      try {
+        const saved = localStorage.getItem('wanees_lang');
+        if (saved === 'ar' || saved === 'en') return saved;
+      } catch {}
+      return (navigator.language || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar';
+    })();
 
-    function applyPlatformHighlight() {
-      const btn = document.getElementById('primaryDownloadBtn');
-      const label = document.getElementById('primaryDownloadLabel');
-      const dict = COPY[currentLang];
-      document.querySelectorAll('.dl-card').forEach((card) => card.classList.remove('recommended'));
+    let currentTheme = (() => {
+      try {
+        const saved = localStorage.getItem('wanees_theme');
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {}
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    })();
 
-      if (detectedPlatform === 'mac') {
-        btn.href = RELEASES_BASE + 'Wanees-V3-arm64.dmg';
-        label.textContent = dict.primaryCtaMac;
-        document.querySelector('[data-platform="mac-arm64"]')?.classList.add('recommended');
+    function announce(msg) {
+      const el = document.getElementById('liveStatus');
+      if (el) el.textContent = msg;
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = COPY[currentLang].copiedBtn;
+        announce(COPY[currentLang].copiedBtn);
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {}
+    }
+
+    function renderPrimaryDownloadCard() {
+      const d = COPY[currentLang];
+      const card = document.getElementById('primaryDlCard');
+      const heroCta = document.getElementById('heroPrimaryCta');
+      const heroLabel = document.getElementById('heroPrimaryLabel');
+
+      if (platform === 'mobile') {
+        heroCta.href = '#downloads';
+        heroLabel.innerHTML = d.heroCtaMobile;
+        const mailSubject = encodeURIComponent('Wanees v3.0.0 Desktop Download');
+        const mailBody = encodeURIComponent(PAGE_URL);
+        card.innerHTML = `
+          <div class="primary-dl-head">
+            <div class="os-badge-row">
+              <span class="os-icon">${MOB_ICON}</span>
+              <div>
+                <div class="primary-dl-title">${d.mobCardTitle}</div>
+                <div class="primary-dl-sub">${d.mobCardSub}</div>
+              </div>
+            </div>
+            <span class="rec-pill">${d.mobCardRec}</span>
+          </div>
+          <div class="primary-actions">
+            <button id="mobCopyLinkBtn" class="btn-primary" type="button">${d.mobCardBtn1}</button>
+            <a class="btn-secondary" href="mailto:?subject=${mailSubject}&body=${mailBody}">${d.mobCardBtn2}</a>
+          </div>
+          <div class="helper-line">${d.mobCardHelper}</div>
+        `;
+        document.getElementById('mobCopyLinkBtn').addEventListener('click', (e) => copyText(PAGE_URL, e.currentTarget));
+      } else if (platform === 'mac') {
+        heroCta.href = '#downloads';
+        heroLabel.innerHTML = d.heroCtaMac;
+        card.innerHTML = `
+          <div class="primary-dl-head">
+            <div class="os-badge-row">
+              <span class="os-icon">${MAC_ICON}</span>
+              <div>
+                <div class="primary-dl-title">${d.macCardTitle}</div>
+                <div class="primary-dl-sub">${d.macCardSub}</div>
+              </div>
+            </div>
+            <span class="rec-pill">${d.macCardRec}</span>
+          </div>
+          <div class="primary-actions">
+            <a class="btn-primary" href="${RELEASE_BASE}Wanees-V3-arm64.dmg">${d.macCardBtn1}</a>
+            <a class="btn-secondary" href="${RELEASE_BASE}Wanees-V3-x64.dmg">${d.macCardBtn2}</a>
+          </div>
+          <div class="helper-line">${d.macCardHelper}</div>
+        `;
       } else {
-        btn.href = RELEASES_BASE + 'Wanees-Setup-3.0.0.exe';
-        label.textContent = dict.primaryCtaWin;
-        document.querySelector('[data-platform="win-setup"]')?.classList.add('recommended');
+        heroCta.href = RELEASE_BASE + 'Wanees-Setup-3.0.0.exe';
+        heroLabel.innerHTML = d.heroCtaWin;
+        card.innerHTML = `
+          <div class="primary-dl-head">
+            <div class="os-badge-row">
+              <span class="os-icon">${WIN_ICON}</span>
+              <div>
+                <div class="primary-dl-title">${d.winCardTitle}</div>
+                <div class="primary-dl-sub">${d.winCardSub}</div>
+              </div>
+            </div>
+            <span class="rec-pill">${d.winCardRec}</span>
+          </div>
+          <div class="primary-actions">
+            <a class="btn-primary" href="${RELEASE_BASE}Wanees-Setup-3.0.0.exe">${d.winCardBtn1}</a>
+            <a class="btn-secondary" href="${RELEASE_BASE}Wanees-V3.exe">${d.winCardBtn2}</a>
+          </div>
+          <div class="helper-line">${d.winCardHelper}</div>
+        `;
       }
+    }
+
+    function applyShortcutsForOS() {
+      const isMac = platform === 'mac';
+      document.getElementById('kbdToggle').textContent = isMac ? '⌘ + ⌥ + W' : 'Ctrl + Alt + W';
+      document.getElementById('kbdPlay').textContent = isMac ? '⌘ + Space' : 'Ctrl + Space';
+      document.getElementById('kbdTask').textContent = isMac ? '⌘ + Return' : 'Ctrl + Enter';
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-pressed', String(theme === 'light'));
+      const heroShot = document.getElementById('heroAppShot');
+      if (heroShot) heroShot.src = theme === 'light' ? 'assets/screens/home-light.png' : 'assets/screens/home-dark.png';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#17181c' : '#f8f6f2');
+      try { localStorage.setItem('wanees_theme', theme); } catch {}
     }
 
     function applyLanguage(lang) {
       currentLang = lang;
-      const dict = COPY[lang];
+      const d = COPY[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      const langBtn = document.getElementById('langToggle');
+      langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      langBtn.setAttribute('aria-pressed', String(lang === 'en'));
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+        if (d[key]) el.textContent = d[key];
       });
-      document.getElementById('sceneStatus').textContent = SCENES[currentScene][lang];
-      applyPlatformHighlight();
+      renderPrimaryDownloadCard();
+      try { localStorage.setItem('wanees_lang', lang); } catch {}
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
-      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      const next = currentLang === 'ar' ? 'en' : 'ar';
+      applyLanguage(next);
+      announce(next === 'ar' ? 'تم التحويل إلى العربية' : 'Switched to English');
     });
 
     document.getElementById('themeToggle').addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     });
 
     document.querySelectorAll('.scene-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         currentScene = tab.getAttribute('data-scene');
         document.querySelectorAll('.scene-tab').forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-        document.getElementById('avatarPreview').src = SCENES[currentScene].img;
-        document.getElementById('sceneStatus').textContent = SCENES[currentScene][currentLang];
+        document.getElementById('avatarPreview').src = SCENES[currentScene];
       });
     });
 
-    document.getElementById('copyCmdBtn').addEventListener('click', async () => {
-      const cmd = document.getElementById('macCmd').textContent;
-      const btn = document.getElementById('copyCmdBtn');
-      try {
-        await navigator.clipboard.writeText(cmd);
-        btn.textContent = COPY[currentLang].copiedCmd;
-        setTimeout(() => { btn.textContent = COPY[currentLang].copyCmd; }, 1800);
-      } catch {
-        // fallback ignored
-      }
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), btn));
     });
 
-    applyLanguage('ar');
+    // Preload remaining WebP scenes after initial page load to avoid flicker
+    window.addEventListener('load', () => {
+      Object.values(SCENES).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+
+    applyTheme(currentTheme);
+    applyShortcutsForOS();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
