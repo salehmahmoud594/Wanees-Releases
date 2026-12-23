@@ -531,15 +531,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       gap: 12px;
     }
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .footer-links a:hover { color: var(--accent); }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
@@ -798,10 +793,6 @@
   <footer>
     <div class="container footer-inner">
       <span data-i18n="footerCopy">© 2026 ونيس (Wanees) — إصدار v3.0.0 · ترخيص MIT</span>
-      <div class="footer-links">
-        <a href="https://github.com/salehmahmoud594/Wanees-Releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">صفحة الإصدارات على GitHub</a>
-        <a href="#downloads" data-i18n="footerDownload">التحميل</a>
-      </div>
     </div>
   </footer>
 
