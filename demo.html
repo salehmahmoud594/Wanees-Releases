@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>جرّب ونيس تفاعلياً · Wanees Live Demo</title>
+  <meta name="description" content="جرّب ويدجت ونيس العائمة تفاعلياً في المتصفح: اسحب الأفاتار، شغّل مؤقت البومودورو، بدّل المشاهد الـ 6، جرّب فقاعات الأذكار وأصوات التركيز." />
+  <meta name="theme-color" content="#f8f6f2" />
+  <link rel="icon" type="image/png" href="assets/wanees-logo.png" />
+  <link rel="apple-touch-icon" href="assets/wanees-logo.png" />
+
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-2: #f1ede6;
+      --glass: rgba(255, 255, 255, 0.88);
+      --border: rgba(24, 22, 20, 0.1);
+      --border-strong: rgba(24, 22, 20, 0.18);
+      --text: #191817;
+      --text-muted: #57534e;
+      --accent: #c84e1c;
+      --accent-hover: #a83f14;
+      --accent-text: #a53d12;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(200, 78, 28, 0.1);
+      --success: #047857;
+      --success-text: #065f46;
+      --success-soft: rgba(4, 120, 87, 0.1);
+      --desktop-bg: radial-gradient(circle at 20% 20%, rgba(200, 78, 28, 0.08), transparent 48%), radial-gradient(circle at 80% 80%, rgba(4, 120, 87, 0.07), transparent 50%), #efeae2;
+      --desktop-grid: rgba(24, 22, 20, 0.045);
+      --widget-bg: rgba(255, 255, 255, 0.86);
+      --shadow-sm: 0 4px 16px rgba(24, 22, 20, 0.07);
+      --shadow-lg: 0 18px 44px rgba(24, 22, 20, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --font: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141518;
+      --surface: #1d1f24;
+      --surface-2: #252830;
+      --glass: rgba(29, 31, 36, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f3ef;
+      --text-muted: #b5b7c0;
+      --accent: #ea7845;
+      --accent-hover: #f38a5a;
+      --accent-text: #f6a076;
+      --accent-ink: #1a0f08;
+      --accent-soft: rgba(234, 120, 69, 0.14);
+      --success: #34d399;
+      --success-text: #6ee7b7;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --desktop-bg: radial-gradient(circle at 20% 20%, rgba(234, 120, 69, 0.12), transparent 50%), radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.08), transparent 50%), #101114;
+      --desktop-grid: rgba(255, 255, 255, 0.035);
+      --widget-bg: rgba(29, 31, 36, 0.84);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 66px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: border-color 150ms ease-out;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent-text); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Desktop-only notice banner */
+    .notice-strip {
+      margin: 18px 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .notice-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .notice-cta:hover { background: var(--accent-hover); }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      padding-bottom: 40px;
+      align-items: start;
+    }
+
+    /* Mini Desktop Canvas */
+    .desktop-stage {
+      position: relative;
+      height: 580px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background:
+        linear-gradient(var(--desktop-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--desktop-grid) 1px, transparent 1px),
+        var(--desktop-bg);
+      background-size: 32px 32px, 32px 32px, cover;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      user-select: none;
+    }
+    .stage-hint {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .mock-taskbar {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 40px;
+      background: var(--glass);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      z-index: 3;
+    }
+    .mock-dots { display: inline-flex; gap: 8px; align-items: center; }
+    .mock-dots span { width: 10px; height: 10px; border-radius: 3px; background: var(--border-strong); display: block; }
+    .mock-dots span.active { background: var(--accent); }
+
+    /* Draggable Wanees Widget */
+    .wanees-widget {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+      touch-action: none;
+      transform-origin: top left;
+    }
+    .wanees-widget.dragging { cursor: grabbing; }
+
+    .dhikr-bubble {
+      max-width: 250px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: popIn 180ms ease-out;
+    }
+    .dhikr-bubble[hidden] { display: none; }
+    .dhikr-done {
+      align-self: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .widget-avatar-wrap {
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .widget-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.25));
+    }
+
+    .widget-hud {
+      background: var(--widget-bg);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 184px;
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+    }
+    .hud-mode { font-size: 12px; font-weight: 700; color: var(--accent-text); }
+    .hud-time {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .hud-btns { display: flex; gap: 6px; width: 100%; }
+    .hud-btn {
+      flex: 1;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hud-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* Compact View Mode */
+    .wanees-widget.compact .widget-avatar-wrap { width: 92px; height: 92px; }
+    .wanees-widget.compact .widget-hud {
+      flex-direction: row;
+      padding: 6px 12px;
+      min-width: 0;
+      border-radius: 999px;
+    }
+    .wanees-widget.compact .hud-top { width: auto; gap: 8px; }
+    .wanees-widget.compact .hud-time { font-size: 15px; }
+    .wanees-widget.compact .hud-btns { width: auto; }
+    .wanees-widget.compact .hud-btn.reset-btn { display: none; }
+
+    /* Control Panel */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 10px; }
+    .ctrl-label {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ctrl-val { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+    .chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: border-color 150ms ease-out;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .chip.full { flex: 1; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .action-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 150ms ease-out, color 150ms ease-out;
+    }
+    .action-btn:hover { background: var(--accent); color: var(--accent-ink); }
+
+    .mixer-box {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mixer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sound-toggle {
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sound-toggle[aria-pressed="true"] {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .desktop-stage { height: 460px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .brand span { display: none; }
+      .desktop-stage { height: 470px; }
+      .widget-avatar-wrap { width: 132px; height: 132px; }
+      .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="index.html" data-i18n="backLink">→ صفحة التحميل</a>
+        <div class="brand">
+          <img src="assets/wanees-logo.png" alt="شعار ونيس" width="32" height="32" />
+          <span data-i18n="brandTitle">ونيس · محاكاة تفاعلية</span>
+          <span class="demo-badge" data-i18n="demoBadge">تجربة حية</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-strip">
+      <span data-i18n="desktopNotice">محاكاة تفاعلية في المتصفح — ميزات Always-on-Top وأيقونة شريط النظام (System Tray) والإخفاء من لقطات الشاشة متوفرة في نسخة سطح المكتب (Windows و macOS).</span>
+      <a class="notice-cta" href="index.html#downloads" data-i18n="getDesktop">حمّل نسخة سطح المكتب</a>
+    </div>
+
+    <div class="workspace">
+      <!-- Mini Desktop Stage -->
+      <section class="desktop-stage" id="desktopStage" aria-label="Mini desktop workspace">
+        <div class="stage-hint" data-i18n="dragHint">اسحب ونيس بحرية داخل مساحة سطح المكتب</div>
+
+        <div id="waneesWidget" class="wanees-widget" role="application" aria-label="Draggable Wanees widget">
+          <div id="dhikrBubble" class="dhikr-bubble" hidden>
+            <span id="dhikrText">سبحان الله وبحمده، سبحان الله العظيم</span>
+            <button id="dhikrDoneBtn" class="dhikr-done" type="button" data-i18n="dhikrDone">سبّحت ✓</button>
+          </div>
+          <div class="widget-avatar-wrap">
+            <img id="widgetImg" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="170" height="170" />
+          </div>
+          <div class="widget-hud">
+            <div class="hud-top">
+              <span id="hudModeLabel" class="hud-mode" data-i18n="tabWork">عمل</span>
+              <span id="hudTime" class="hud-time">25:00</span>
+            </div>
+            <div class="hud-btns">
+              <button id="hudPlayBtn" class="hud-btn primary" type="button" data-i18n="btnStart">تشغيل</button>
+              <button id="hudResetBtn" class="hud-btn reset-btn" type="button" data-i18n="btnReset">إعادة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock-taskbar" aria-hidden="true">
+          <div class="mock-dots"><span class="active"></span><span></span><span></span></div>
+          <span id="mockClock">12:00</span>
+        </div>
+      </section>
+
+      <!-- Interactive Controls -->
+      <aside class="controls-panel" aria-label="Wanees demo controls">
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="lblScene">المشهد المتحرك</span></div>
+          <div class="chip-grid" id="sceneGrid">
+            <button class="chip" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
+            <button class="chip" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
+            <button class="chip" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
+            <button class="chip" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
+            <button class="chip" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
+            <button class="chip" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="lblDuration">مدة المؤقّت</span></div>
+          <div class="chip-row" id="durationRow">
+            <button class="chip full" type="button" data-min="5" aria-pressed="false">5m</button>
+            <button class="chip full" type="button" data-min="15" aria-pressed="false">15m</button>
+            <button class="chip full" type="button" data-min="25" aria-pressed="true">25m</button>
+            <button class="chip full" type="button" data-min="45" aria-pressed="false">45m</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblScale">حجم ونيس</span>
+            <span id="scaleVal" class="ctrl-val">100%</span>
+          </div>
+          <input id="scaleRange" type="range" min="70" max="160" step="5" value="100" aria-label="Widget scale" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="lblView">وضع العرض</span></div>
+          <div class="chip-row">
+            <button id="viewStandardBtn" class="chip full" type="button" aria-pressed="true" data-i18n="viewStandard">عادي</button>
+            <button id="viewCompactBtn" class="chip full" type="button" aria-pressed="false" data-i18n="viewCompact">مصغّر</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <button id="tryDhikrBtn" class="action-btn" type="button" data-i18n="tryDhikr">جرّب ذكر دلوقتي</button>
+        </div>
+
+        <div class="mixer-box">
+          <div class="mixer-head">
+            <strong style="font-size:13px" data-i18n="lblMixer">أصوات التركيز (Web Audio)</strong>
+            <button id="soundMasterBtn" class="sound-toggle" type="button" aria-pressed="false" data-i18n="soundOff">مكتوم</button>
+          </div>
+          <div class="slider-row">
+            <span data-i18n="lblRain">مطر هادئ</span>
+            <input id="rainSlider" type="range" min="0" max="100" value="40" aria-label="Rain volume" />
+          </div>
+          <div class="slider-row">
+            <span data-i18n="lblWhite">ضوضاء بيضاء</span>
+            <input id="whiteSlider" type="range" min="0" max="100" value="25" aria-label="White noise volume" />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const SCENES = {
+      work: 'assets/scene-work.webp',
+      study: 'assets/scene-study.webp',
+      coffee: 'assets/scene-coffee.webp',
+      meeting: 'assets/scene-meeting.webp',
+      break: 'assets/scene-break.webp',
+      pushups: 'assets/scene-pushups.webp',
+    };
+    const ADHKAR = [
+      'سبحان الله وبحمده، سبحان الله العظيم',
+      'أستغفر الله العظيم وأتوب إليه',
+      'اللهم صلّ وسلّم على نبينا محمد',
+      'لا حول ولا قوة إلا بالله العلي العظيم',
+      'الحمد لله حمداً كثيراً طيباً مباركاً فيه',
+    ];
+    const COPY = {
+      ar: {
+        backLink: '→ صفحة التحميل',
+        brandTitle: 'ونيس · محاكاة تفاعلية',
+        demoBadge: 'تجربة حية',
+        desktopNotice: 'محاكاة تفاعلية في المتصفح — ميزات Always-on-Top وأيقونة شريط النظام (System Tray) والإخفاء من لقطات الشاشة متوفرة في نسخة سطح المكتب (Windows و macOS).',
+        getDesktop: 'حمّل نسخة سطح المكتب',
+        dragHint: 'اسحب ونيس بحرية داخل مساحة سطح المكتب',
+        dhikrDone: 'سبّحت ✓',
+        tabWork: 'عمل', tabStudy: 'مذاكرة', tabCoffee: 'قهوة', tabMeeting: 'اجتماع', tabBreak: 'استراحة', tabPushups: 'تمرين',
+        btnStart: 'تشغيل', btnPause: 'إيقاف', btnReset: 'إعادة',
+        lblScene: 'المشهد المتحرك', lblDuration: 'مدة المؤقّت', lblScale: 'حجم ونيس', lblView: 'وضع العرض',
+        viewStandard: 'عادي', viewCompact: 'مصغّر',
+        tryDhikr: 'جرّب ذكر دلوقتي',
+        lblMixer: 'أصوات التركيز (Web Audio)', soundOff: 'مكتوم', soundOn: 'شغّال',
+        lblRain: 'مطر هادئ', lblWhite: 'ضوضاء بيضاء',
+      },
+      en: {
+        backLink: '← Download Page',
+        brandTitle: 'Wanees · Live Sandbox',
+        demoBadge: 'Interactive',
+        desktopNotice: 'Browser sandbox — Always-on-Top, System Tray, and Screen Capture Protection are available in the native Windows & macOS desktop app.',
+        getDesktop: 'Get Desktop App',
+        dragHint: 'Drag Wanees freely anywhere on the mini desktop',
+        dhikrDone: 'Done ✓',
+        tabWork: 'Focus', tabStudy: 'Study', tabCoffee: 'Coffee', tabMeeting: 'Meeting', tabBreak: 'Break', tabPushups: 'Exercise',
+        btnStart: 'Start', btnPause: 'Pause', btnReset: 'Reset',
+        lblScene: 'Animated Scene', lblDuration: 'Timer Duration', lblScale: 'Widget Scale', lblView: 'Display Mode',
+        viewStandard: 'Standard', viewCompact: 'Compact',
+        tryDhikr: 'Show Dhikr Bubble',
+        lblMixer: 'Ambient Sounds (Web Audio)', soundOff: 'Muted', soundOn: 'Playing',
+        lblRain: 'Soft Rain', lblWhite: 'White Noise',
+      },
+    };
+
+    const SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    let lang = (() => { try { return localStorage.getItem('wanees_lang') === 'en' ? 'en' : 'ar'; } catch { return 'ar'; } })();
+    let theme = (() => { try { return localStorage.getItem('wanees_theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } })();
+    let scene = 'work';
+    let durationMin = 25;
+    let remainingSec = 25 * 60;
+    let timerId = null;
+    let dhikrIdx = 0;
+    let dhikrHideTimer = null;
+
+    // Draggable state
+    const stage = document.getElementById('desktopStage');
+    const widget = document.getElementById('waneesWidget');
+    let posX = 0, posY = 0, scale = 1;
+    let dragOffset = null;
+
+    function centerWidget() {
+      const sr = stage.getBoundingClientRect();
+      const scaledW = widget.offsetWidth * scale;
+      const scaledH = widget.offsetHeight * scale;
+      posX = Math.max(8, Math.round((sr.width - scaledW) / 2));
+      posY = Math.max(48, Math.round((sr.height - 44 - scaledH) / 2));
+      applyWidgetTransform();
+    }
+
+    function applyWidgetTransform() {
+      const sr = stage.getBoundingClientRect();
+      const scaledW = widget.offsetWidth * scale;
+      const scaledH = widget.offsetHeight * scale;
+      const maxX = Math.max(8, sr.width - scaledW - 8);
+      const maxY = Math.max(46, sr.height - 44 - scaledH - 8);
+      posX = Math.min(maxX, Math.max(8, posX));
+      posY = Math.min(maxY, Math.max(46, posY));
+      widget.style.transform = `translate3d(${posX}px, ${posY}px, 0) scale(${scale})`;
+    }
+
+    widget.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      widget.classList.add('dragging');
+      widget.setPointerCapture(e.pointerId);
+      dragOffset = { x: e.clientX - posX, y: e.clientY - posY };
+    });
+    widget.addEventListener('pointermove', (e) => {
+      if (!dragOffset) return;
+      posX = e.clientX - dragOffset.x;
+      posY = e.clientY - dragOffset.y;
+      applyWidgetTransform();
+    });
+    widget.addEventListener('pointerup', () => { dragOffset = null; widget.classList.remove('dragging'); });
+    widget.addEventListener('pointercancel', () => { dragOffset = null; widget.classList.remove('dragging'); });
+
+    // Pomodoro timer
+    function renderTimer() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const s = String(remainingSec % 60).padStart(2, '0');
+      document.getElementById('hudTime').textContent = `${m}:${s}`;
+      const playBtn = document.getElementById('hudPlayBtn');
+      playBtn.textContent = timerId ? COPY[lang].btnPause : COPY[lang].btnStart;
+    }
+    function toggleTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      else {
+        if (remainingSec <= 0) remainingSec = durationMin * 60;
+        timerId = setInterval(() => {
+          remainingSec = Math.max(0, remainingSec - 1);
+          renderTimer();
+          if (remainingSec === 0) { clearInterval(timerId); timerId = null; renderTimer(); }
+        }, 1000);
+      }
+      renderTimer();
+    }
+    document.getElementById('hudPlayBtn').addEventListener('click', toggleTimer);
+    document.getElementById('hudResetBtn').addEventListener('click', () => {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      remainingSec = durationMin * 60;
+      renderTimer();
+    });
+
+    document.querySelectorAll('#durationRow .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        durationMin = Number(btn.getAttribute('data-min'));
+        document.querySelectorAll('#durationRow .chip').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        remainingSec = durationMin * 60;
+        renderTimer();
+      });
+    });
+
+    // Scenes
+    document.querySelectorAll('#sceneGrid .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scene = btn.getAttribute('data-scene');
+        document.querySelectorAll('#sceneGrid .chip').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        document.getElementById('widgetImg').src = SCENES[scene];
+        const key = 'tab' + scene.charAt(0).toUpperCase() + scene.slice(1);
+        document.getElementById('hudModeLabel').textContent = COPY[lang][key];
+      });
+    });
+
+    // Scale & View
+    document.getElementById('scaleRange').addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      scale = pct / 100;
+      document.getElementById('scaleVal').textContent = `${pct}%`;
+      applyWidgetTransform();
+    });
+    document.getElementById('viewStandardBtn').addEventListener('click', () => {
+      widget.classList.remove('compact');
+      document.getElementById('viewStandardBtn').setAttribute('aria-pressed', 'true');
+      document.getElementById('viewCompactBtn').setAttribute('aria-pressed', 'false');
+    });
+    document.getElementById('viewCompactBtn').addEventListener('click', () => {
+      widget.classList.add('compact');
+      document.getElementById('viewStandardBtn').setAttribute('aria-pressed', 'false');
+      document.getElementById('viewCompactBtn').setAttribute('aria-pressed', 'true');
+    });
+
+    // Dhikr Bubble
+    const bubble = document.getElementById('dhikrBubble');
+    function showDhikr() {
+      document.getElementById('dhikrText').textContent = ADHKAR[dhikrIdx % ADHKAR.length];
+      dhikrIdx++;
+      bubble.hidden = false;
+      clearTimeout(dhikrHideTimer);
+      dhikrHideTimer = setTimeout(() => { bubble.hidden = true; }, 7000);
+    }
+    document.getElementById('tryDhikrBtn').addEventListener('click', showDhikr);
+    document.getElementById('dhikrDoneBtn').addEventListener('click', () => { bubble.hidden = true; });
+
+    // Web Audio API Sound Mixer (Muted by default)
+    let audioCtx = null, rainGain = null, whiteGain = null, soundEnabled = false;
+    function initAudio() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      const bufSize = audioCtx.sampleRate * 2;
+      const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const rainSrc = audioCtx.createBufferSource();
+      rainSrc.buffer = noiseBuf; rainSrc.loop = true;
+      const rainFilter = audioCtx.createBiquadFilter();
+      rainFilter.type = 'lowpass'; rainFilter.frequency.value = 650;
+      rainGain = audioCtx.createGain(); rainGain.gain.value = 0;
+      rainSrc.connect(rainFilter).connect(rainGain).connect(audioCtx.destination);
+      rainSrc.start();
+
+      const whiteSrc = audioCtx.createBufferSource();
+      whiteSrc.buffer = noiseBuf; whiteSrc.loop = true;
+      const whiteFilter = audioCtx.createBiquadFilter();
+      whiteFilter.type = 'bandpass'; whiteFilter.frequency.value = 1400; whiteFilter.Q.value = 0.5;
+      whiteGain = audioCtx.createGain(); whiteGain.gain.value = 0;
+      whiteSrc.connect(whiteFilter).connect(whiteGain).connect(audioCtx.destination);
+      whiteSrc.start();
+    }
+    function syncAudioGains() {
+      if (!audioCtx || !rainGain || !whiteGain) return;
+      const r = Number(document.getElementById('rainSlider').value) / 100;
+      const w = Number(document.getElementById('whiteSlider').value) / 100;
+      rainGain.gain.setTargetAtTime(soundEnabled ? r * 0.25 : 0, audioCtx.currentTime, 0.08);
+      whiteGain.gain.setTargetAtTime(soundEnabled ? w * 0.12 : 0, audioCtx.currentTime, 0.08);
+    }
+    document.getElementById('soundMasterBtn').addEventListener('click', async () => {
+      initAudio();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundMasterBtn');
+      btn.setAttribute('aria-pressed', String(soundEnabled));
+      btn.textContent = soundEnabled ? COPY[lang].soundOn : COPY[lang].soundOff;
+      syncAudioGains();
+    });
+    document.getElementById('rainSlider').addEventListener('input', syncAudioGains);
+    document.getElementById('whiteSlider').addEventListener('input', syncAudioGains);
+
+    // Theme & Language
+    function applyTheme(next) {
+      theme = next;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeToggle').innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#141518' : '#f8f6f2');
+      try { localStorage.setItem('wanees_theme', theme); } catch {}
+    }
+    function applyLanguage(next) {
+      lang = next;
+      const d = COPY[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.textContent = d[key];
+      });
+      const modeKey = 'tab' + scene.charAt(0).toUpperCase() + scene.slice(1);
+      document.getElementById('hudModeLabel').textContent = d[modeKey];
+      document.getElementById('soundMasterBtn').textContent = soundEnabled ? d.soundOn : d.soundOff;
+      renderTimer();
+      try { localStorage.setItem('wanees_lang', lang); } catch {}
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => applyLanguage(lang === 'ar' ? 'en' : 'ar'));
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('mockClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    applyTheme(theme);
+    applyLanguage(lang);
+    updateClock();
+    setInterval(updateClock, 30000);
+    window.addEventListener('load', () => {
+      centerWidget();
+      Object.values(SCENES).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+    window.addEventListener('resize', applyWidgetTransform);
+  </script>
+</body>
+</html>

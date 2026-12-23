@@ -93,6 +93,7 @@
       --bg: #141518;
       --surface: #1d1f24;
       --surface-2: #252830;
+      --surface-band: rgba(255, 255, 255, 0.02);
       --glass: rgba(29, 31, 36, 0.8);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.17);
@@ -118,6 +119,7 @@
       --bg: #f8f6f2;
       --surface: #ffffff;
       --surface-2: #f1ede6;
+      --surface-band: rgba(24, 22, 20, 0.025);
       --glass: rgba(255, 255, 255, 0.86);
       --border: rgba(24, 22, 20, 0.1);
       --border-strong: rgba(24, 22, 20, 0.18);
@@ -226,6 +228,19 @@
       color: var(--accent-text);
       border: 1px solid var(--border-strong);
     }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .topbar-nav a {
+      padding: 6px 4px;
+      transition: color 150ms ease-out;
+    }
+    .topbar-nav a:hover { color: var(--accent-text); }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       display: inline-flex;
@@ -331,36 +346,65 @@
       background: var(--surface);
       box-shadow: var(--shadow-lg);
     }
+    .window-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      direction: ltr;
+    }
+    .window-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .window-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: block;
+    }
+    .window-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
     .window-frame img.app-shot {
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
+      display: block;
     }
+    .zoomable {
+      cursor: zoom-in;
+      transition: transform 200ms ease-out;
+    }
+    .zoomable:hover { transform: scale(1.01); }
     .companion-strip {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 16px;
+      gap: 16px;
+      padding: 14px 18px;
       border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
     .companion-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
+      width: 104px;
+      height: 104px;
+      border-radius: 16px;
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      padding: 4px;
+      padding: 6px;
     }
     .companion-thumb img {
-      width: 60px;
-      height: 60px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
     }
     .companion-controls {
@@ -399,7 +443,12 @@
     }
 
     /* Sections */
-    section { padding: 44px 0; }
+    section { padding: 56px 0; }
+    section.band-alt {
+      background: var(--surface-band);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
     .section-head { margin-bottom: 24px; max-width: 640px; }
     .section-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 8px; }
     .section-head p { color: var(--text-muted); font-size: 15px; }
@@ -605,9 +654,12 @@
     }
     .showcase-row {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 36px;
       align-items: center;
+    }
+    .showcase-row.reverse {
+      grid-template-columns: 0.9fr 1.1fr;
     }
     .showcase-row.reverse .showcase-media { order: 2; }
     .showcase-media {
@@ -651,8 +703,14 @@
     }
 
     /* Shortcuts Strip */
+    .shortcuts-wrap { margin-top: 48px; }
+    .shortcuts-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
     .shortcuts-bar {
-      margin-top: 40px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -710,6 +768,66 @@
       color: var(--text-muted);
     }
 
+    /* Bottom CTA */
+    .bottom-cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .bottom-cta-card img { width: 56px; height: 56px; border-radius: 14px; }
+    .bottom-cta-card h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
+    .bottom-cta-card p { font-size: 15px; color: var(--text-muted); max-width: 480px; margin-bottom: 6px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 11, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox-inner {
+      position: relative;
+      max-width: min(1060px, 95vw);
+      max-height: 90vh;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      inset-inline-end: -16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
     footer {
       margin-top: 28px;
       padding: 28px 0 44px;
@@ -720,9 +838,12 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .showcase-row, .trust-grid, .other-builds-list { grid-template-columns: 1fr; }
+      .hero-grid, .showcase-row, .showcase-row.reverse, .trust-grid, .other-builds-list { grid-template-columns: 1fr; }
       .showcase-row.reverse .showcase-media { order: 0; }
       .shortcuts-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .topbar-nav { display: none; }
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
@@ -752,6 +873,12 @@
         <span data-i18n="brandName">ونيس · Wanees</span>
         <span class="version-pill">v3.0.0</span>
       </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#downloads" data-i18n="navDownloads">التحميل</a>
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+        <a href="demo.html" data-i18n="navDemo">جرّب ونيس</a>
+      </nav>
       <div class="nav-actions">
         <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language" aria-pressed="false">EN</button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false"></button>
@@ -771,7 +898,7 @@
           <p class="hero-desc" data-i18n="heroDesc">
             أفاتار 2D متحرك يعيش في نافذة شفافة عائمة فوق تطبيقاتك، مع مؤقّت بومودورو، جدول مهام يومي، مواقيت الصلاة والأذكار، ومزيج أصوات تركيز يعمل بالكامل بدون إنترنت.
           </p>
-          <div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <a id="heroPrimaryCta" class="btn-primary" href="#downloads">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -780,6 +907,7 @@
               </svg>
               <span id="heroPrimaryLabel" data-i18n="heroCtaDefault">تحميل ونيس v3.0.0</span>
             </a>
+            <a class="btn-secondary" href="demo.html" data-i18n="tryDemoCta">جرّب ونيس تفاعلياً</a>
           </div>
           <div class="hero-meta">
             <span data-i18n="metaOffline">يعمل بدون إنترنت</span>
@@ -792,11 +920,15 @@
 
         <div class="desktop-showcase" aria-label="Wanees desktop interface preview">
           <div class="window-frame">
-            <img id="heroAppShot" class="app-shot" src="assets/screens/home-light.png" data-light="assets/screens/home-light.png" data-dark="assets/screens/home-dark.png" alt="واجهة ونيس الرئيسية" width="1080" height="675" />
+            <div class="window-chrome" aria-hidden="true">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">Wanees — v3.0.0</span>
+            </div>
+            <img id="heroAppShot" class="app-shot zoomable" src="assets/screens/home-light.png" data-light="assets/screens/home-light.png" data-dark="assets/screens/home-dark.png" alt="واجهة ونيس الرئيسية" width="1064" height="721" tabindex="0" role="button" />
           </div>
           <div class="companion-strip">
             <div class="companion-thumb">
-              <img id="avatarPreview" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="60" height="60" />
+              <img id="avatarPreview" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="92" height="92" />
             </div>
             <div class="companion-controls">
               <span class="companion-label" data-i18n="companionStripLabel">جرّب حركات ونيس العائمة:</span>
@@ -919,31 +1051,33 @@
     </section>
 
     <!-- Visual Feature Showcase with Real App Screenshots -->
-    <section>
+    <section id="features" class="band-alt">
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="featHeading">لقطات حقيقية من داخل ونيس V3</h2>
-          <p data-i18n="featSub">واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح، مصمّمة لتساعدك على الإنجاز دون تشتيت.</p>
+          <p data-i18n="featSub">واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح — اضغط على أي لقطة لتكبيرها.</p>
         </div>
 
         <div class="showcase-list">
           <div class="showcase-row">
             <div class="showcase-media">
-              <img src="assets/screens/home-light.png" data-light="assets/screens/home-light.png" data-dark="assets/screens/home-dark.png" alt="الشاشة الرئيسية وغرفة التركيز في ونيس" loading="lazy" width="1080" height="675" />
+              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Focus Modes</span></div>
+              <img class="zoomable" src="assets/screens/modes-light.png" data-light="assets/screens/modes-light.png" data-dark="assets/screens/modes-dark.png" alt="شاشة جلسات التركيز والحالات في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
             </div>
             <div class="showcase-copy">
-              <h3 data-i18n="s1Title">مؤقّت تركيز مرن وغرفة كاملة بلا مشتتات</h3>
-              <p data-i18n="s1Desc">ابدأ جلستك مباشرةً من الرئيسية أو من قائمة ونيس العائمة بمدة من دقيقة إلى 180 دقيقة، مع حفظ تلقائي لحالة المؤقت لاستكمالها عند إعادة فتح التطبيق.</p>
+              <h3 data-i18n="s1Title">جلسات تركيز مخصّصة وغرفة كاملة بلا مشتتات</h3>
+              <p data-i18n="s1Desc">اختر نشاطك (عمل، مذاكرة، قهوة، اجتماع، استراحة، أو تمرين) أو صمّم جلستك الخاصة من دقيقة إلى 180 دقيقة مع استكمال تلقائي عند إعادة فتح التطبيق.</p>
               <ul class="showcase-points">
                 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P1">خمسة أصوات تركيز محلية بدون إنترنت مع وضع عدم الإزعاج.</span></li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P2">خيار الإخفاء التلقائي من مشاركة الشاشة والـ Screenshots.</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P2">خيار الإخفاء التلقائي من مشاركة الشاشة ولقطات الشاشة.</span></li>
               </ul>
             </div>
           </div>
 
           <div class="showcase-row reverse">
             <div class="showcase-media">
-              <img src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" width="1080" height="675" />
+              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Stats</span></div>
+              <img class="zoomable" src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
             </div>
             <div class="showcase-copy">
               <h3 data-i18n="s2Title">إحصائيات يومية وخريطة استمرارية محلية</h3>
@@ -957,7 +1091,8 @@
 
           <div class="showcase-row">
             <div class="showcase-media">
-              <img src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" width="1080" height="675" />
+              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Schedule</span></div>
+              <img class="zoomable" src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
             </div>
             <div class="showcase-copy">
               <h3 data-i18n="s3Title">جدول مهام يومي ذكي بالسحب والإفلات</h3>
@@ -971,7 +1106,8 @@
 
           <div class="showcase-row reverse">
             <div class="showcase-media">
-              <img src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" width="1080" height="675" />
+              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Prayer &amp; Adhkar</span></div>
+              <img class="zoomable" src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
             </div>
             <div class="showcase-copy">
               <h3 data-i18n="s4Title">مواقيت الصلاة، الأذان، والأذكار بهدوء</h3>
@@ -985,29 +1121,32 @@
         </div>
 
         <!-- OS-Aware Keyboard Shortcuts -->
-        <div class="shortcuts-bar" aria-label="Keyboard shortcuts">
-          <div class="shortcut-item">
-            <kbd id="kbdToggle">Ctrl + Alt + W</kbd>
-            <span data-i18n="scToggle">إظهار أو إخفاء ونيس من أي مكان</span>
-          </div>
-          <div class="shortcut-item">
-            <kbd id="kbdPlay">Ctrl + Space</kbd>
-            <span data-i18n="scPlay">تشغيل وإيقاف المؤقت فوراً</span>
-          </div>
-          <div class="shortcut-item">
-            <kbd id="kbdTask">Ctrl + Enter</kbd>
-            <span data-i18n="scTask">إضافة مهمة جديدة بسرعة</span>
-          </div>
-          <div class="shortcut-item">
-            <kbd>Esc</kbd>
-            <span data-i18n="scEsc">الخروج من وضع غرفة التركيز</span>
+        <div class="shortcuts-wrap">
+          <h3 class="shortcuts-heading" data-i18n="shortcutsHeading">اختصارات سريعة للتحكم بدون ماوس</h3>
+          <div class="shortcuts-bar" aria-label="Keyboard shortcuts">
+            <div class="shortcut-item">
+              <kbd id="kbdToggle">Ctrl + Alt + W</kbd>
+              <span data-i18n="scToggle">إظهار أو إخفاء ونيس من أي مكان</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd id="kbdPlay">Ctrl + Space</kbd>
+              <span data-i18n="scPlay">تشغيل وإيقاف المؤقت فوراً</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd id="kbdTask">Ctrl + Enter</kbd>
+              <span data-i18n="scTask">إضافة مهمة جديدة بسرعة</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Esc</kbd>
+              <span data-i18n="scEsc">الخروج من وضع غرفة التركيز</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Short Trust FAQ -->
-    <section>
+    <section id="faq">
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="faqHeading">أسئلة شائعة</h2>
@@ -1037,7 +1176,26 @@
         </div>
       </div>
     </section>
+
+    <!-- Bottom CTA -->
+    <section class="band-alt">
+      <div class="container">
+        <div class="bottom-cta-card">
+          <img src="assets/wanees-logo.png" alt="شعار ونيس" width="56" height="56" />
+          <h2 data-i18n="bottomCtaTitle">جاهز تبدأ جلسة تركيز أهدأ؟</h2>
+          <p data-i18n="bottomCtaSub">حمّل ونيس v3.0.0 مجاناً على Windows أو macOS وابدأ يومك برفيق هادئ لا يشتّتك.</p>
+          <a class="btn-primary" href="#downloads" data-i18n="bottomCtaBtn">انتقل إلى التحميل المباشر</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
 
   <footer>
     <div class="container">
@@ -1061,6 +1219,11 @@
       ar: {
         skipToMain: 'تخطّ إلى المحتوى الرئيسي',
         brandName: 'ونيس · Wanees',
+        navDownloads: 'التحميل',
+        navFeatures: 'المميزات',
+        navFaq: 'الأسئلة الشائعة',
+        navDemo: 'جرّب ونيس',
+        tryDemoCta: 'جرّب ونيس تفاعلياً',
         eyebrow: 'إصدار v3.0.0 لـ Windows و macOS',
         heroTitle: 'رفيق التركيز والمهام الهادئ على سطح مكتبك',
         heroDesc: 'أفاتار 2D متحرك يعيش في نافذة شفافة عائمة فوق تطبيقاتك، مع مؤقّت بومودورو، جدول مهام يومي، مواقيت الصلاة والأذكار، ومزيج أصوات تركيز يعمل بالكامل بدون إنترنت.',
@@ -1111,11 +1274,11 @@
         copyBtn: 'نسخ',
         copiedBtn: 'تم النسخ ✓',
         featHeading: 'لقطات حقيقية من داخل ونيس V3',
-        featSub: 'واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح، مصمّمة لتساعدك على الإنجاز دون تشتيت.',
-        s1Title: 'مؤقّت تركيز مرن وغرفة كاملة بلا مشتتات',
-        s1Desc: 'ابدأ جلستك مباشرةً من الرئيسية أو من قائمة ونيس العائمة بمدة من دقيقة إلى 180 دقيقة، مع حفظ تلقائي لحالة المؤقت لاستكمالها عند إعادة فتح التطبيق.',
+        featSub: 'واجهة هادئة تعمل بدون إنترنت، بالوضعين الداكن والفاتح — اضغط على أي لقطة لتكبيرها.',
+        s1Title: 'جلسات تركيز مخصّصة وغرفة كاملة بلا مشتتات',
+        s1Desc: 'اختر نشاطك (عمل، مذاكرة، قهوة، اجتماع، استراحة، أو تمرين) أو صمّم جلستك الخاصة من دقيقة إلى 180 دقيقة مع استكمال تلقائي عند إعادة فتح التطبيق.',
         s1P1: 'خمسة أصوات تركيز محلية بدون إنترنت مع وضع عدم الإزعاج.',
-        s1P2: 'خيار الإخفاء التلقائي من مشاركة الشاشة والـ Screenshots.',
+        s1P2: 'خيار الإخفاء التلقائي من مشاركة الشاشة ولقطات الشاشة.',
         s2Title: 'إحصائيات يومية وخريطة استمرارية محلية',
         s2Desc: 'راقب تقدّمك نحو هدفك اليومي، سلسلة الالتزام، ومقارنة أسبوعك الحالي بالأسبوع الماضي — كل ذلك محفوظ محلياً على جهازك حتى 90 يوماً.',
         s2P1: 'تبديل فوري بين الوضع الداكن والفاتح أو اتباع النظام.',
@@ -1128,6 +1291,7 @@
         s4Desc: 'تحديد تلقائي أو يدوي لمدينتك مع حفظ يومي للمواقيت للعمل عند انقطاع الاتصال، وإمكانية كتم تنبيه أي صلاة بمفردها أو قراءة الأذكار بالتسلسل.',
         s4P1: 'مسبحة تفاعلية وأذكار الصباح والمساء بفقاعات هادئة.',
         s4P2: 'تحكم كامل في فترات الظهور والمدة وتكامل مع عدم الإزعاج.',
+        shortcutsHeading: 'اختصارات سريعة للتحكم بدون ماوس',
         scToggle: 'إظهار أو إخفاء ونيس من أي مكان',
         scPlay: 'تشغيل وإيقاف المؤقت فوراً',
         scTask: 'إضافة مهمة جديدة بسرعة',
@@ -1139,11 +1303,19 @@
         faq2A: 'لا — يعمل بالكامل دون إنترنت (المؤقت، الجدول، الأصوات، الإحصائيات، والخطوط كلها محلية). الاتصال اختياري فقط لتحديث مواقيت الصلاة اليومية لمدينتك، ويُحفظ محلياً بعد أول جلب.',
         faq3Q: 'ما متطلبات التشغيل المدعومة؟',
         faq3A: 'يدعم Windows 10 و Windows 11 (64-bit) بدون صلاحيات مسؤول، و macOS 12 أو أحدث على معالجات Apple Silicon (M1–M4) و Intel.',
+        bottomCtaTitle: 'جاهز تبدأ جلسة تركيز أهدأ؟',
+        bottomCtaSub: 'حمّل ونيس v3.0.0 مجاناً على Windows أو macOS وابدأ يومك برفيق هادئ لا يشتّتك.',
+        bottomCtaBtn: 'انتقل إلى التحميل المباشر',
         footerCopy: '© 2026 ونيس (Wanees) — الإصدار v3.0.0 · ترخيص MIT',
       },
       en: {
         skipToMain: 'Skip to main content',
         brandName: 'Wanees · ونيس',
+        navDownloads: 'Download',
+        navFeatures: 'Features',
+        navFaq: 'FAQ',
+        navDemo: 'Live Demo',
+        tryDemoCta: 'Try Wanees Interactive Demo',
         eyebrow: 'v3.0.0 for Windows & macOS',
         heroTitle: 'Your calm desktop companion for focus & daily tasks',
         heroDesc: 'An animated 2D companion in a transparent Always-on-Top window — paired with a Pomodoro timer, timed daily schedule, prayer times & adhkar, and an offline ambient sound mixer.',
@@ -1194,9 +1366,9 @@
         copyBtn: 'Copy',
         copiedBtn: 'Copied ✓',
         featHeading: 'Real Screenshots Inside Wanees V3',
-        featSub: 'A calm offline-first interface in Dark and Light themes, crafted to keep you focused without clutter.',
-        s1Title: 'Flexible Pomodoro Timer & Fullscreen Focus Room',
-        s1Desc: 'Start sessions from 1 to 180 minutes directly from Home or the floating quick menu, with automatic checkpoints to resume after reopening.',
+        featSub: 'A calm offline-first interface in Dark and Light themes — click any screenshot to zoom.',
+        s1Title: 'Custom Focus Modes & Fullscreen Focus Room',
+        s1Desc: 'Pick your activity (Focus, Study, Coffee, Meeting, Break, or Exercise) or create custom 1–180 min timers with automatic session checkpoints.',
         s1P1: '5 locally synthesized focus sounds with zero internet and Do Not Disturb mode.',
         s1P2: 'Toggle capture protection to hide Wanees during screen sharing or screenshots.',
         s2Title: 'Daily Goals & Local Consistency Stats',
@@ -1211,6 +1383,7 @@
         s4Desc: 'Automatic or manual city selection with daily offline caching, per-prayer mute controls, and sequential morning, evening, and tasbih adhkar.',
         s4P1: 'Interactive tasbih counter and gentle floating dhikr bubbles.',
         s4P2: 'Full control over timing, duration, and Do Not Disturb silence.',
+        shortcutsHeading: 'Quick Keyboard Shortcuts',
         scToggle: 'Show or hide Wanees from anywhere',
         scPlay: 'Play or pause the timer',
         scTask: 'Quickly add a new task',
@@ -1222,6 +1395,9 @@
         faq2A: 'No — it works fully offline (timer, schedule, ambient sounds, stats, and bundled fonts). Internet is only optional to fetch daily prayer times for your city, which are then cached locally.',
         faq3Q: 'What operating systems are supported?',
         faq3A: 'Windows 10 & Windows 11 (64-bit, no admin rights required) and macOS 12+ on both Apple Silicon (M1–M4) and Intel Macs.',
+        bottomCtaTitle: 'Ready for a calmer focus session?',
+        bottomCtaSub: 'Download Wanees v3.0.0 free for Windows or macOS and stay focused without clutter.',
+        bottomCtaBtn: 'Go to Direct Downloads',
         footerCopy: '© 2026 Wanees (ونيس) — v3.0.0 · MIT License',
       },
     };
@@ -1406,6 +1582,30 @@
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), btn));
     });
+
+    // Click-to-zoom Lightbox for all screenshots
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    function openLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+      lightboxClose.focus();
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+    }
+    document.querySelectorAll('img.zoomable').forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); }
+      });
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
 
     // Preload remaining WebP scenes after initial page load to avoid flicker
     window.addEventListener('load', () => {
