@@ -530,6 +530,47 @@
       .hero-actions .btn-ghost { padding: 0 20px; white-space: nowrap; }
       .hero-meta { margin-top: 18px; }
     }
+
+    /* ===== Experience leap: story scroll, living hero, numbers ===== */
+    ::selection { background: rgba(240,138,75,.45); }
+    ::-webkit-scrollbar { width: 11px; } ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#f08a4b,#17573f); border-radius: 99px; border: 2px solid var(--bg); }
+    .hero { --mx: 50%; --my: 30%; }
+    .hero::before { background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px), radial-gradient(560px 380px at var(--mx) var(--my), rgba(255,190,130,.16), transparent 65%); background-size: 26px 26px, 100% 100%; }
+    .hero[data-scene="coffee"] .hero-aurora { filter: hue-rotate(-24deg) saturate(1.15); }
+    .hero[data-scene="study"] .hero-aurora { filter: hue-rotate(28deg); }
+    .hero[data-scene="meeting"] .hero-aurora { filter: hue-rotate(52deg) saturate(.9); }
+    .hero[data-scene="break"] .hero-aurora { filter: hue-rotate(-46deg) saturate(1.2); }
+    .hero[data-scene="pushups"] .hero-aurora { filter: hue-rotate(-70deg) saturate(1.3); }
+    .hero-aurora { transition: filter 1.1s ease; }
+    .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; padding-top: 64px; }
+    .stat { text-align: center; padding: 26px 14px; border-radius: 26px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .stat strong { display: block; font-size: clamp(34px,4vw,50px); line-height: 1.1; font-weight: 700; background: linear-gradient(92deg,var(--accent),var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .story { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: 56px; align-items: start; }
+    .story-media { position: sticky; top: 118px; }
+    .story-frame { border-radius: 28px; overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-lg); }
+    .story-frame .window-chrome { background: var(--surface-2); border-bottom: 1px solid var(--border); color: var(--muted); }
+    .story-shots { position: relative; aspect-ratio: 1064/721; background: #f4f6f8; }
+    .story-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.035); transition: opacity .65s ease, transform .65s ease; pointer-events: none; }
+    .story-shot.active { opacity: 1; transform: none; pointer-events: auto; }
+    .story-progress { display: flex; gap: 7px; padding: 15px 18px; background: var(--surface-2); }
+    .story-progress i { flex: 1; height: 5px; border-radius: 99px; background: var(--border-strong); transition: background .4s; display: block; }
+    .story-progress i.on { background: linear-gradient(90deg,#f08a4b,#e9b44c); }
+    .story-panel { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; opacity: .32; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; padding: 30px 0; }
+    .story-panel.active { opacity: 1; transform: none; }
+    .story-panel .num { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 36px; padding: 0 15px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--accent-text); background: var(--accent-soft); margin-bottom: 20px; align-self: flex-start; }
+    .story-panel h3 { font-size: clamp(27px,3.4vw,40px); line-height: 1.35; font-weight: 700; margin-bottom: 15px; text-wrap: balance; }
+    .story-panel > p { color: var(--muted); font-size: 16.5px; line-height: 1.95; margin-bottom: 24px; }
+    .story-panel-shot { display: none; }
+    .footer-wordmark { font-size: clamp(64px,13vw,176px); font-weight: 800; letter-spacing: .06em; line-height: .95; text-align: center; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.16); margin-bottom: 30px; user-select: none; }
+    @media (max-width: 1020px) {
+      .story { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .story-media { display: none; }
+      .story-panel { min-height: auto; opacity: 1; transform: none; padding: 34px 0; border-bottom: 1px solid var(--border); }
+      .story-panel-shot { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); margin-top: 24px; }
+      .stats-strip { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 48px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       html.js-anim .reveal { opacity: 1; transform: none; }
@@ -630,6 +671,14 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+
+    <div class="stats-strip container reveal" aria-label="Wanees in numbers">
+      <div class="stat"><strong><span data-count="6">0</span></strong><span data-i18n="stat1">أوضاع أفاتار حية</span></div>
+      <div class="stat"><strong><span data-count="5">0</span></strong><span data-i18n="stat2">أصوات تركيز محلية</span></div>
+      <div class="stat"><strong><span data-count="180">0</span></strong><span data-i18n="stat3">دقيقة أقصى جلسة</span></div>
+      <div class="stat"><strong><span data-count="90">0</span></strong><span data-i18n="stat4">يوم إحصائيات محلية</span></div>
     </div>
 
     <section id="whats-new">
@@ -791,13 +840,22 @@
           <p data-i18n="featSub">لقطات حقيقية من التطبيق، بالوضعين الفاتح والداكن — دوس على أي لقطة عشان تكبّرها.</p>
         </div>
 
-        <div class="showcase-list">
-          <div class="showcase-row tint-a reveal">
-            <div class="showcase-media">
-              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Focus Modes</span></div>
-              <img class="zoomable" src="assets/screens/modes-light.png" data-light="assets/screens/modes-light.png" data-dark="assets/screens/modes-dark.png" alt="شاشة جلسات التركيز والحالات في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
+        <div class="story">
+          <div class="story-media" aria-hidden="false">
+            <div class="story-frame">
+              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title" id="storyTitle">Wanees</span></div>
+              <div class="story-shots">
+                <img class="story-shot zoomable active" data-story-shot="0" src="assets/screens/modes-light.png" data-light="assets/screens/modes-light.png" data-dark="assets/screens/modes-dark.png" alt="شاشة جلسات التركيز والحالات في ونيس" loading="lazy" tabindex="0" role="button" />
+                <img class="story-shot zoomable" data-story-shot="1" src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" tabindex="0" role="button" />
+                <img class="story-shot zoomable" data-story-shot="2" src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" tabindex="0" role="button" />
+                <img class="story-shot zoomable" data-story-shot="3" src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" tabindex="0" role="button" />
+              </div>
+              <div class="story-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="showcase-copy">
+          </div>
+
+          <div class="story-panels">
+            <article class="story-panel active" data-story-panel="0">
               <span class="num">01</span>
               <h3 data-i18n="s1Title">جلسات تركيز مخصّصة وغرفة كاملة بلا مشتتات</h3>
               <p data-i18n="s1Desc">اختر نشاطك (عمل، مذاكرة، قهوة، اجتماع، استراحة، أو تمرين) أو صمّم جلستك الخاصة من دقيقة إلى 180 دقيقة مع استكمال تلقائي عند إعادة فتح التطبيق.</p>
@@ -805,15 +863,9 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P1">خمسة أصوات تركيز محلية بدون إنترنت مع وضع عدم الإزعاج.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s1P2">خيار الإخفاء التلقائي من مشاركة الشاشة ولقطات الشاشة.</span></li>
               </ul>
-            </div>
-          </div>
-
-          <div class="showcase-row reverse tint-b reveal">
-            <div class="showcase-media">
-              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Schedule</span></div>
-              <img class="zoomable" src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
-            </div>
-            <div class="showcase-copy">
+              <img class="story-panel-shot zoomable" src="assets/screens/modes-light.png" data-light="assets/screens/modes-light.png" data-dark="assets/screens/modes-dark.png" alt="شاشة جلسات التركيز والحالات في ونيس" loading="lazy" tabindex="0" role="button" />
+            </article>
+            <article class="story-panel" data-story-panel="1">
               <span class="num">02</span>
               <h3 data-i18n="s3Title">جدول مهام يومي ذكي بالسحب والإفلات</h3>
               <p data-i18n="s3Desc">رتّب يومك بمهام لمرة واحدة أو يومية أو أسبوعية، واسحب أي مهمة فوق أخرى لتبديل مواعيدهما فوراً — مع دعم الفترات التي تمتد بعد منتصف الليل.</p>
@@ -821,15 +873,9 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s3P1">عرض مواقيت الصلاة داخل جدول يومك للتخطيط حولها بسهولة.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s3P2">تشغيل مؤقت أي مهمة بضغطة واحدة من الجدول.</span></li>
               </ul>
-            </div>
-          </div>
-
-          <div class="showcase-row tint-c reveal">
-            <div class="showcase-media">
-              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Prayer &amp; Adhkar</span></div>
-              <img class="zoomable" src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
-            </div>
-            <div class="showcase-copy">
+              <img class="story-panel-shot zoomable" src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" tabindex="0" role="button" />
+            </article>
+            <article class="story-panel" data-story-panel="2">
               <span class="num">03</span>
               <h3 data-i18n="s4Title">مواقيت الصلاة، الأذان، والأذكار بهدوء</h3>
               <p data-i18n="s4Desc">تحديد تلقائي أو يدوي لمدينتك مع حفظ يومي للمواقيت للعمل عند انقطاع الاتصال، وإمكانية كتم تنبيه أي صلاة بمفردها أو قراءة الأذكار بالتسلسل.</p>
@@ -837,15 +883,9 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s4P1">مسبحة تفاعلية وأذكار الصباح والمساء بفقاعات هادئة.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s4P2">تحكم كامل في فترات الظهور والمدة وتكامل مع عدم الإزعاج.</span></li>
               </ul>
-            </div>
-          </div>
-
-          <div class="showcase-row reverse tint-a reveal">
-            <div class="showcase-media">
-              <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Stats</span></div>
-              <img class="zoomable" src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
-            </div>
-            <div class="showcase-copy">
+              <img class="story-panel-shot zoomable" src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" tabindex="0" role="button" />
+            </article>
+            <article class="story-panel" data-story-panel="3">
               <span class="num">04</span>
               <h3 data-i18n="s2Title">إحصائيات يومية وخريطة استمرارية محلية</h3>
               <p data-i18n="s2Desc">راقب تقدّمك نحو هدفك اليومي، سلسلة الالتزام، ومقارنة أسبوعك الحالي بالأسبوع الماضي — كل ذلك محفوظ محلياً على جهازك حتى 90 يوماً.</p>
@@ -853,7 +893,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s2P1">تبديل فوري بين الوضع الداكن والفاتح أو اتباع النظام.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="s2P2">لا يرفع أي بيانات أو إحصائيات إلى أي خادم خارجي.</span></li>
               </ul>
-            </div>
+              <img class="story-panel-shot zoomable" src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" tabindex="0" role="button" />
+            </article>
           </div>
         </div>
 
@@ -923,6 +964,7 @@
 
   <footer>
     <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">WANEES</div>
       <div class="footer-inner">
         <span class="footer-brand"><img src="assets/wanees-logo.png" alt="" width="32" height="32" /><span data-i18n="brandName">ونيس · Wanees</span></span>
         <nav class="footer-links" aria-label="Footer">
@@ -954,6 +996,7 @@
         brandName: 'ونيس · Wanees',
         navWhatsNew: 'إيه الجديد؟',
         navCta: 'حمّل مجانًا',
+        stat1: 'أوضاع أفاتار حية', stat2: 'أصوات تركيز محلية', stat3: 'دقيقة أقصى جلسة', stat4: 'يوم إحصائيات محلية',
         heroTitleA: 'ونيس جنبك… عشان ',
         heroTitleB: 'تركيزك يفضل هادي',
         heroTitleC: ' ويومك ماشي',
@@ -1092,6 +1135,7 @@
         brandName: 'Wanees · ونيس',
         navWhatsNew: "What's new?",
         navCta: 'Download free',
+        stat1: 'Live avatar poses', stat2: 'Local focus sounds', stat3: 'Minutes, longest session', stat4: 'Days of local stats',
         heroTitleA: 'Wanees by your side — ',
         heroTitleB: 'calmer focus',
         heroTitleC: ', a day that flows',
@@ -1502,6 +1546,57 @@
         });
       }, { passive: true });
     }
+
+
+    // Story scroll: sticky screenshot follows the panel in view
+    const storyTitles = ['Wanees · Focus Modes','Wanees · Schedule','Wanees · Prayer & Adhkar','Wanees · Stats'];
+    function setStory(i) {
+      document.querySelectorAll('.story-shot').forEach((s,j)=>s.classList.toggle('active', j===i));
+      document.querySelectorAll('.story-panel').forEach((s,j)=>s.classList.toggle('active', j===i));
+      document.querySelectorAll('.story-progress i').forEach((s,j)=>s.classList.toggle('on', j<=i));
+      const st = document.getElementById('storyTitle'); if (st) st.textContent = storyTitles[i];
+    }
+    const storyIO = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if (e.isIntersecting) setStory(Number(e.target.getAttribute('data-story-panel'))); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    document.querySelectorAll('.story-panel').forEach((p)=>storyIO.observe(p));
+    setStory(0);
+
+    // Count-up numbers
+    const countIO = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{
+        if (!e.isIntersecting) return; countIO.unobserve(e.target);
+        const target = Number(e.target.getAttribute('data-count')); const t0 = performance.now();
+        const tick = (now)=>{ const p = Math.min((now-t0)/1300,1); e.target.textContent = Math.round(target * (1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('[data-count]').forEach((el)=>countIO.observe(el));
+
+    // Living hero: cursor glow + stage tilt + scene ambience
+    const heroEl = document.querySelector('.hero');
+    if (heroEl && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      heroEl.addEventListener('mousemove', (e)=>{
+        const r = heroEl.getBoundingClientRect();
+        const x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+        heroEl.style.setProperty('--mx', (x*100)+'%');
+        heroEl.style.setProperty('--my', (y*100)+'%');
+        const frame = heroEl.querySelector('.window-frame');
+        if (frame) frame.style.transform = `rotateX(${4-(y-.5)*5}deg) rotateY(${(x-.5)*5}deg)`;
+      });
+      heroEl.addEventListener('mouseleave', ()=>{
+        const frame = heroEl.querySelector('.window-frame');
+        if (frame) frame.style.transform = '';
+      });
+    }
+    document.querySelectorAll('.scene-tab').forEach((tab)=>{
+      tab.addEventListener('click', ()=>{ if (heroEl) heroEl.setAttribute('data-scene', tab.getAttribute('data-scene')); });
+    });
+
+    // Day timeline auto-advances until the visitor takes over
+    let dayAuto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.day-card').forEach((c)=>c.addEventListener('click', ()=>{ dayAuto = false; }));
+    setInterval(()=>{ if (dayAuto && !document.hidden) paintDay((activeDay+1)%5); }, 4600);
 
     // Scroll reveal
     document.documentElement.classList.add('js-anim');
