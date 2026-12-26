@@ -348,6 +348,21 @@
       .showcase-list { gap: 52px; }
       .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
     }
+
+    /* Overflow guards (RTL mobile) */
+    .hero-grid > *, .showcase-row > *, .whatsnew-grid > *, .how-grid > *,
+    .trust-grid > *, .faq-list > *, .other-builds-list > *, .bottom-cta-card > * { min-width: 0; }
+    .marquee { width: 100%; max-width: 100vw; }
+    .desktop-showcase, .companion-strip, .window-frame { max-width: 100%; }
+    .brand { min-width: 0; overflow: hidden; }
+    .nav-actions { flex-shrink: 0; }
+    @media (max-width: 1020px) {
+      .hero-grid, .showcase-row, .showcase-row.reverse { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .whatsnew-grid, .how-grid, .trust-grid, .other-builds-list, .faq-list { grid-template-columns: minmax(0, 1fr); }
+      .hero-desc, .section-head p { overflow-wrap: break-word; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
