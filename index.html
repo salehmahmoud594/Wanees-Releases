@@ -615,6 +615,13 @@
 
     html[data-theme="light"] .hero-meta li, html[data-theme="light"] .hero-meta li * { color: #4c5a52 !important; }
     @media (min-width: 1021px) and (max-height: 980px) { .hero-meta { display: none; } }
+
+    /* Floating badges are back, calm glass style */
+    .float-badge { display: flex !important; background: rgba(255,255,255,.92) !important; border: 1px solid #e3dac8 !important; color: #14352a !important; box-shadow: 0 18px 40px rgba(60,50,20,.16) !important; backdrop-filter: blur(8px); }
+    .float-badge small { color: #6b7a70 !important; }
+    .fb-prayer { top: -26px; inset-inline-end: 30px; }
+    .fb-timer { bottom: 158px; inset-inline-start: -18px; }
+    @media (max-width: 1020px) { .fb-timer { display: none !important; } .fb-prayer { inset-inline-end: 10px; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       html.js-anim .reveal { opacity: 1; transform: none; }
