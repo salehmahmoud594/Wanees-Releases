@@ -4,7 +4,8 @@
 
 # Wanees · ونيس — Official Downloads
 
-**Download the latest desktop builds of Wanees (`v3.2.0`) for Windows and macOS.**
+**ونيس جنبك… عشان تركيزك يفضل هادي ويومك ماشي.**
+A friendly desktop companion for calmer focus and a day that flows — now at **`v3.2.0`** for Windows and macOS.
 
 ### 🌐 [Open Interactive Download Page →](https://salehmahmoud594.github.io/Wanees-Releases/)
 
@@ -15,6 +16,15 @@
 
 ---
 
+## What's new in `v3.2.0` · إيه الجديد؟
+
+- 🕌 **بطاقة أذان المسجد** — calm, time-of-day mosque adhan card (Fajr → Isha).
+- ⏰ **المهام المتأخرة ما بتضيعش** — overdue filter, section above Today, silent daily reminder, defer with 7-second undo.
+- 🌦️ **بيئة وطقس على مزاجك** — environment & weather (off / clock / manual / live via Open-Meteo, opt-in location only).
+- 🎨 **ونيس على ذوقك** — multiple avatar profiles with live preview; accessories pause during prayer & exercise.
+- ☕ **استراحات أذكى** — rotating break activities with no boring repeats.
+- 📖 **قارئ أذكار عائم** — floating adhkar reader that resumes where you left off.
+
 ## Direct Downloads (`v3.2.0`)
 
 | Platform | File | Size |
@@ -24,4 +34,4 @@
 | **macOS (Apple Silicon M1–M4)** | [`Wanees-V3-arm64.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.2.0/Wanees-V3-arm64.dmg) | 118.9 MB |
 | **macOS (Intel x64)** | [`Wanees-V3-x64.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.2.0/Wanees-V3-x64.dmg) | 125.7 MB |
 
-> **macOS First Launch:** Drag **Wanees** to **Applications**, then right-click → **Open** (or run `xattr -cr /Applications/Wanees.app` in Terminal if Gatekeeper prompts).
+> **First launch:** Windows may show a SmartScreen prompt (unsigned build) — choose **More info → Run anyway**. On macOS, drag **Wanees** to **Applications**, then right-click → **Open** (or run `xattr -cr /Applications/Wanees.app` in Terminal if Gatekeeper prompts). SHA-256 hashes are on the [download page](https://salehmahmoud594.github.io/Wanees-Releases/) and in the release notes.
