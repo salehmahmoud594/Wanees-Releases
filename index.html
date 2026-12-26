@@ -88,38 +88,31 @@
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
-    /* Wanees v3.2.0 — friendly redesign */
+    /* Wanees v3.2.0 — friendly redesign, cinematic edition */
     :root {
-      --bg: #121613; --surface: #1b211d; --surface-2: #232b25; --band: rgba(255,255,255,.025);
-      --glass: rgba(27,33,29,.82); --border: rgba(255,255,255,.09); --border-strong: rgba(255,255,255,.18);
+      --bg: #101613; --surface: #1a211c; --surface-2: #222b24; --band: rgba(255,255,255,.025);
+      --glass: rgba(26,33,28,.85); --border: rgba(255,255,255,.09); --border-strong: rgba(255,255,255,.18);
       --text: #f4f0e8; --muted: #aeb9af; --accent: #f08a4b; --accent-hover: #f59d66; --accent-text: #f6a97c;
       --accent-ink: #241105; --accent-soft: rgba(240,138,75,.15);
       --green: #3ecf97; --green-text: #7fe3bb; --green-soft: rgba(62,207,151,.14);
       --gold: #e9b44c; --gold-soft: rgba(233,180,76,.15);
-      --deep: #14342a; --shadow-sm: 0 8px 24px rgba(0,0,0,.28); --shadow-lg: 0 28px 64px rgba(0,0,0,.42);
+      --deep: #0e2e23; --deep-2: #17573f;
+      --shadow-sm: 0 8px 24px rgba(0,0,0,.28); --shadow-lg: 0 32px 70px rgba(0,0,0,.45);
       --r-lg: 28px; --r-md: 20px; --r-sm: 14px;
       --font: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     [data-theme="light"] {
       --bg: #fbf7f0; --surface: #ffffff; --surface-2: #f4eee3; --band: rgba(28,59,43,.035);
-      --glass: rgba(255,253,249,.86); --border: rgba(30,42,36,.1); --border-strong: rgba(30,42,36,.2);
+      --glass: rgba(255,253,249,.88); --border: rgba(30,42,36,.1); --border-strong: rgba(30,42,36,.2);
       --text: #1e2a24; --muted: #5c6b62; --accent: #d95d26; --accent-hover: #bf4d1c; --accent-text: #b34a1a;
       --accent-ink: #ffffff; --accent-soft: rgba(217,93,38,.1);
       --green: #177e5a; --green-text: #0f6a4a; --green-soft: rgba(23,126,90,.1);
       --gold: #b9821e; --gold-soft: rgba(233,180,76,.18);
-      --shadow-sm: 0 8px 24px rgba(80,55,25,.07); --shadow-lg: 0 28px 60px rgba(80,55,25,.14);
+      --shadow-sm: 0 8px 24px rgba(80,55,25,.07); --shadow-lg: 0 32px 64px rgba(80,55,25,.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-    body {
-      font-family: var(--font); color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      background:
-        radial-gradient(900px 520px at 88% -8%, rgba(240,138,75,.18), transparent 62%),
-        radial-gradient(820px 520px at 4% 4%, rgba(62,207,151,.13), transparent 60%),
-        radial-gradient(700px 500px at 50% 108%, rgba(233,180,76,.1), transparent 62%),
-        var(--bg);
-    }
+    body { font-family: var(--font); color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; background: var(--bg); }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     img { display: block; max-width: 100%; }
@@ -127,244 +120,275 @@
     .skip-link { position: absolute; inset-inline-start: 16px; top: -70px; z-index: 100; padding: 10px 18px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; transition: top .15s; }
     .skip-link:focus { top: 14px; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    .reveal { }
+    html.js-anim .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+    html.js-anim .reveal.in { opacity: 1; transform: none; }
+    html.js-anim .reveal.d1 { transition-delay: .08s; } html.js-anim .reveal.d2 { transition-delay: .16s; } html.js-anim .reveal.d3 { transition-delay: .24s; }
 
     /* Floating nav */
-    .topbar { position: sticky; top: 14px; z-index: 50; }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 66px;
-      padding: 10px 14px 10px 20px; border-radius: 999px; background: var(--glass);
-      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
+    .topbar { position: sticky; top: 14px; z-index: 60; margin-bottom: -94px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 66px; padding: 10px 14px 10px 20px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     [dir="rtl"] .topbar-inner { padding: 10px 20px 10px 14px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 18px; white-space: nowrap; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 18px; white-space: nowrap; min-width: 0; overflow: hidden; }
     .brand img { width: 40px; height: 40px; border-radius: 13px; object-fit: contain; box-shadow: 0 8px 18px rgba(217,93,38,.3); }
     .version-pill { font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px; color: var(--accent-text); border: 1px solid var(--border-strong); background: linear-gradient(135deg, var(--accent-soft), var(--green-soft)); }
-    .topbar-nav { display: flex; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+    .topbar-nav { display: flex; gap: 4px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
     .topbar-nav a { padding: 8px 13px; border-radius: 999px; transition: background .15s, color .15s; }
     .topbar-nav a:hover { background: var(--accent-soft); color: var(--accent-text); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 700; transition: transform .15s, border-color .15s; }
     .icon-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-    .nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); color: var(--accent-ink); font-weight: 700; font-size: 14.5px; box-shadow: 0 10px 24px rgba(217,93,38,.3); transition: transform .15s; }
+    .nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(135deg, #f08a4b, #e86a33); color: #241105; font-weight: 700; font-size: 14.5px; box-shadow: 0 10px 24px rgba(217,93,38,.35); transition: transform .15s; }
     .nav-cta:hover { transform: translateY(-1px); }
 
-    /* Hero */
-    .hero { padding: 72px 0 54px; }
-    .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 52px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--green-text); background: var(--green-soft); border: 1px solid var(--border); padding: 7px 16px; border-radius: 999px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+    /* Cinematic dark hero */
+    .hero { position: relative; overflow: hidden; color: #f4f7f2; padding: 168px 0 0; background:
+      radial-gradient(900px 520px at 82% -6%, rgba(240,138,75,.34), transparent 60%),
+      radial-gradient(820px 560px at 8% 12%, rgba(62,207,151,.26), transparent 60%),
+      radial-gradient(700px 460px at 50% 115%, rgba(233,180,76,.18), transparent 62%),
+      linear-gradient(165deg, #0a241b 0%, var(--deep) 46%, var(--deep-2) 115%); }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px); background-size: 26px 26px; mask-image: linear-gradient(180deg, #000 0%, transparent 62%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: #a9ecc9; background: rgba(62,207,151,.14); border: 1px solid rgba(255,255,255,.16); padding: 8px 18px; border-radius: 999px; margin-bottom: 26px; backdrop-filter: blur(8px); }
     .eyebrow-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: pulse 2.2s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(62,207,151,.45);} 50% { box-shadow: 0 0 0 7px rgba(62,207,151,0);} }
-    h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.16; font-weight: 700; letter-spacing: -.015em; margin-bottom: 20px; }
-    .hero-desc { font-size: 17.5px; line-height: 1.85; color: var(--muted); max-width: 560px; margin-bottom: 30px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); color: var(--accent-ink); font-size: 16px; font-weight: 700; box-shadow: 0 16px 34px rgba(217,93,38,.32); transition: transform .18s, box-shadow .18s; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(217,93,38,.38); }
-    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border-strong); font-size: 15.5px; font-weight: 700; transition: transform .18s, border-color .18s; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(62,207,151,.5);} 50% { box-shadow: 0 0 0 7px rgba(62,207,151,0);} }
+    h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.14; font-weight: 700; letter-spacing: -.015em; max-width: 920px; margin: 0 auto 24px; text-wrap: balance; }
+    h1 .hl { background: linear-gradient(92deg, #ffb27a, #f08a4b 45%, #ffd9a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-desc { font-size: clamp(16.5px, 2vw, 19px); line-height: 1.9; color: rgba(244,247,242,.82); max-width: 760px; margin: 0 auto 36px; text-wrap: balance; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 17px; background: linear-gradient(135deg, #f59d66, #e86a33); color: #241105; font-size: 16.5px; font-weight: 700; box-shadow: 0 18px 38px rgba(232,106,51,.42); transition: transform .18s, box-shadow .18s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 44px rgba(232,106,51,.5); }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 58px; padding: 0 26px; border-radius: 17px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.24); color: #f4f7f2; font-size: 15.5px; font-weight: 700; backdrop-filter: blur(8px); transition: transform .18s, background .18s; }
+    .btn-ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border-strong); font-size: 15.5px; font-weight: 700; color: var(--text); transition: transform .18s, border-color .18s; }
     .btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font-size: 13px; }
-    .hero-meta span:not([aria-hidden="true"]) { padding: 6px 14px; border-radius: 999px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .hero-meta span[aria-hidden="true"] { display: none; }
-    .desktop-showcase { position: relative; }
-    .window-frame { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-lg); transform: rotate(-1.2deg); transition: transform .25s; }
-    .window-frame:hover { transform: rotate(0); }
-    .window-chrome { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); direction: ltr; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; justify-content: center; font-size: 13px; }
+    .hero-meta span { padding: 7px 15px; border-radius: 999px; font-weight: 600; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: rgba(244,247,242,.92); backdrop-filter: blur(8px); }
+    .hero-stage { position: relative; max-width: 960px; margin: 58px auto 0; padding: 0 22px; }
+    .hero-glow { position: absolute; inset: 12% 6% -8%; background: radial-gradient(50% 55% at 50% 45%, rgba(240,138,75,.42), transparent 70%); filter: blur(28px); pointer-events: none; }
+    .window-frame { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid rgba(255,255,255,.22); background: #fff; box-shadow: 0 44px 90px rgba(0,0,0,.5); }
+    .window-chrome { display: flex; align-items: center; justify-content: space-between; padding: 11px 17px; background: rgba(20,32,26,.06); border-bottom: 1px solid rgba(20,32,26,.09); direction: ltr; color: #44554b; }
     .window-dots { display: inline-flex; gap: 7px; }
-    .window-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-    .window-dots i:nth-child(1) { background: #f0766a; } .window-dots i:nth-child(2) { background: var(--gold); } .window-dots i:nth-child(3) { background: var(--green); }
-    .window-title { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .window-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .window-dots i:nth-child(1) { background: #f0766a; } .window-dots i:nth-child(2) { background: #e9b44c; } .window-dots i:nth-child(3) { background: #2fae7d; }
+    .window-title { font-size: 12px; font-weight: 600; }
     .window-frame img.app-shot { width: 100%; height: auto; }
     .zoomable { cursor: zoom-in; }
-    .float-badge { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 18px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow-lg); backdrop-filter: blur(14px); font-size: 13.5px; font-weight: 700; }
-    .float-badge small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .float-badge .fb-icon { width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .fb-prayer { top: -22px; inset-inline-end: -8px; animation: floaty 5s ease-in-out infinite; }
-    .fb-prayer .fb-icon { background: var(--green-soft); color: var(--green-text); }
-    .fb-focus { bottom: 108px; inset-inline-start: -18px; animation: floaty 6s ease-in-out infinite reverse; }
-    .fb-focus .fb-icon { background: var(--accent-soft); color: var(--accent-text); }
-    @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-9px);} }
-    .companion-strip { margin-top: 22px; display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--surface), var(--accent-soft)); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .companion-thumb { width: 108px; height: 108px; border-radius: 20px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px; }
-    .companion-thumb img { width: 96px; height: 96px; object-fit: contain; }
-    .companion-controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; }
+    .hero-avatar { position: absolute; z-index: 4; width: clamp(120px, 17vw, 190px); height: auto; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(0,0,0,.42)); pointer-events: none; }
+    .hero-avatar.start { inset-inline-start: 4px; bottom: 96px; animation: floaty 6s ease-in-out infinite; }
+    .hero-avatar.end { inset-inline-end: 2px; top: 58px; width: clamp(104px, 14vw, 158px); animation: floaty 7s ease-in-out infinite reverse; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-1deg);} 50% { transform: translateY(-13px) rotate(1.5deg);} }
+    .float-badge { position: absolute; z-index: 5; display: flex; align-items: center; gap: 11px; padding: 12px 17px; border-radius: 19px; background: rgba(255,253,249,.94); color: #1e2a24; border: 1px solid rgba(255,255,255,.5); box-shadow: 0 24px 48px rgba(0,0,0,.34); font-size: 13.5px; font-weight: 700; text-align: start; }
+    .float-badge small { display: block; font-size: 11.5px; font-weight: 600; color: #64736a; }
+    .float-badge .fb-icon { width: 40px; height: 40px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fb-prayer { top: -26px; inset-inline-end: 168px; animation: floaty 5.5s ease-in-out infinite; }
+    .fb-prayer .fb-icon { background: rgba(23,126,90,.13); color: #0f6a4a; }
+    .fb-timer { bottom: 132px; inset-inline-start: 10px; animation: floaty 6.5s ease-in-out infinite reverse; transition: transform .15s; }
+    .fb-timer:hover { transform: scale(1.04); }
+    .fb-timer .fb-icon { background: rgba(217,93,38,.13); color: #b34a1a; }
+    .fb-timer .timer-time { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .companion-bar { position: relative; z-index: 6; max-width: 860px; margin: -34px auto 0; display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: 24px; background: var(--glass); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .companion-thumb { width: 92px; height: 92px; border-radius: 18px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 5px; overflow: hidden; }
+    .companion-thumb img { width: 82px; height: 82px; object-fit: contain; }
+    .companion-controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; text-align: start; }
     .companion-label { font-size: 13px; font-weight: 700; color: var(--muted); }
     .scene-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
     .scene-tab { min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 600; color: var(--muted); transition: all .15s; }
     .scene-tab:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .scene-tab[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 700; box-shadow: 0 8px 18px rgba(217,93,38,.2); }
+    .hero-wave { display: block; width: 100%; height: 74px; margin-top: 54px; }
 
     /* Marquee */
-    .marquee { margin: 26px 0 6px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee { position: relative; z-index: 3; margin: -30px 0 0; padding: 15px 0; overflow: hidden; background: linear-gradient(92deg, #e86a33, #f08a4b 55%, #e9a44c); color: #fff7ee; transform: rotate(-1.1deg) scale(1.02); box-shadow: 0 22px 44px rgba(217,93,38,.3); }
+    .marquee-track { display: flex; gap: 38px; width: max-content; animation: marquee 28s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
     @keyframes marquee { to { transform: translateX(-50%); } }
     [dir="rtl"] .marquee-track { animation-name: marquee-rtl; }
     @keyframes marquee-rtl { to { transform: translateX(50%); } }
-    .mq-item { display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-sm); }
-    .mq-item i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: block; }
-    .mq-item:nth-child(even) i { background: var(--green); }
+    .mq-item { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .mq-item i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.85); display: block; }
 
     /* Sections */
-    section { padding: 72px 0; }
+    section { padding: 84px 0; }
     section.band-alt { background: var(--band); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { margin-bottom: 36px; max-width: 680px; }
+    .section-head { margin-bottom: 42px; max-width: 720px; }
     .section-head.center { margin-inline: auto; text-align: center; }
-    .section-kicker { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--accent-text); background: var(--accent-soft); padding: 5px 14px; border-radius: 999px; margin-bottom: 14px; }
-    .section-head h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.28; font-weight: 700; margin-bottom: 12px; }
-    .section-head p { color: var(--muted); font-size: 16.5px; line-height: 1.8; }
+    .section-kicker { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--accent-text); background: var(--accent-soft); padding: 6px 15px; border-radius: 999px; margin-bottom: 16px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.26; font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
+    .section-head p { color: var(--muted); font-size: 16.5px; line-height: 1.85; }
 
-    /* What's new bento */
+    /* What's new bento with art */
     .whatsnew-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-    .wn-card { position: relative; padding: 28px 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s; }
-    .wn-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow-lg); }
-    .wn-card.wide { grid-column: span 2; background: linear-gradient(135deg, var(--deep), #1d5c46); color: #f2f7f2; border: none; }
-    .wn-card.wide p { color: rgba(242,247,242,.82); }
+    .wn-card { position: relative; padding: 30px 28px; border-radius: 30px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform .22s, border-color .22s, box-shadow .22s; }
+    .wn-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow-lg); }
+    .wn-card.wide { grid-column: span 2; background: linear-gradient(135deg, var(--deep), var(--deep-2)); color: #f2f7f2; border: none; min-height: 300px; }
+    .wn-card.wide p { color: rgba(242,247,242,.84); }
     .wn-card.wide .wn-icon { background: rgba(255,255,255,.14); color: #ffd9a8; }
     .wn-card.wide .wn-badge { background: rgba(255,255,255,.16); color: #ffe2b8; }
-    .wn-card.warm { background: linear-gradient(150deg, var(--surface) 40%, var(--gold-soft)); }
-    .wn-icon { width: 54px; height: 54px; border-radius: 18px; margin-bottom: 18px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-soft), var(--green-soft)); color: var(--accent-text); }
-    .wn-badge { position: absolute; top: 20px; inset-inline-end: 20px; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--green-soft); color: var(--green-text); }
-    .wn-card h3 { font-size: 18.5px; font-weight: 700; margin-bottom: 9px; }
-    .wn-card p { font-size: 14.5px; color: var(--muted); line-height: 1.8; max-width: 520px; }
+    .wn-card.warm { background: linear-gradient(155deg, var(--surface) 38%, var(--gold-soft)); }
+    .wn-card.mint { background: linear-gradient(155deg, var(--surface) 38%, var(--green-soft)); }
+    .wn-icon { width: 56px; height: 56px; border-radius: 19px; margin-bottom: 18px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-soft), var(--green-soft)); color: var(--accent-text); position: relative; z-index: 2; }
+    .wn-badge { position: absolute; top: 22px; inset-inline-end: 22px; z-index: 2; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--green-soft); color: var(--green-text); }
+    .wn-card h3 { font-size: 19.5px; font-weight: 700; margin-bottom: 9px; position: relative; z-index: 2; }
+    .wn-card p { font-size: 14.5px; color: var(--muted); line-height: 1.85; max-width: 500px; position: relative; z-index: 2; }
+    .wn-art { position: absolute; inset-inline-end: -8px; bottom: -14px; width: 146px; height: auto; object-fit: contain; opacity: .96; filter: drop-shadow(0 18px 24px rgba(0,0,0,.28)); pointer-events: none; }
+    .wn-card.has-art { padding-bottom: 142px; }
+    .wn-card.wide p { max-width: 52%; }
+    .wn-shot { position: absolute; inset-inline-end: -24px; bottom: -46px; width: 292px; border-radius: 18px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 28px 50px rgba(0,0,0,.4); transform: rotate(-3deg); pointer-events: none; }
 
-    /* How it works */
-    .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-bottom: 30px; }
-    .how-card { position: relative; padding: 26px 24px; border-radius: var(--r-lg); background: var(--surface); border: 1.5px dashed var(--border-strong); text-align: center; }
-    .how-num { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--gold)); box-shadow: 0 10px 22px rgba(217,93,38,.3); }
-    .how-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
-    .how-card p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+    /* A day with Wanees */
+    .day-track { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; position: relative; }
+    .day-track::before { content: ""; position: absolute; top: 64px; inset-inline: 6% 6%; border-top: 2.5px dashed var(--border-strong); }
+    .day-card { position: relative; text-align: center; padding: 0 8px; }
+    .day-art { width: 128px; height: 128px; margin: 0 auto 18px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--accent-soft), var(--surface-2) 72%); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .22s; }
+    .day-card:hover .day-art { transform: translateY(-6px) scale(1.04); }
+    .day-art img { width: 104px; height: 104px; object-fit: contain; }
+    .day-time { display: inline-block; font-size: 12px; font-weight: 700; color: var(--green-text); background: var(--green-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .day-card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 7px; }
+    .day-card p { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
 
     /* Downloads */
-    .primary-dl-card { background: linear-gradient(160deg, var(--surface) 52%, var(--accent-soft)); border: 2px solid var(--accent); border-radius: 32px; padding: 36px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 22px; }
-    .primary-dl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-bottom: 30px; }
+    .how-card { padding: 28px 24px; border-radius: 26px; background: var(--surface); border: 1.5px dashed var(--border-strong); text-align: center; transition: transform .2s, border-color .2s; }
+    .how-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .how-num { width: 48px; height: 48px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #241105; background: linear-gradient(135deg, #f59d66, var(--gold)); box-shadow: 0 12px 24px rgba(217,93,38,.32); }
+    .how-card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 7px; }
+    .how-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .primary-dl-card { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--deep) 8%, var(--deep-2) 88%); color: #f2f7f2; border: none; border-radius: 34px; padding: 40px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 24px; }
+    .primary-dl-card::before { content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(240,138,75,.38), transparent 65%); top: -230px; inset-inline-end: -120px; pointer-events: none; }
+    .primary-dl-head { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .os-badge-row { display: flex; align-items: center; gap: 16px; }
-    .os-icon { width: 56px; height: 56px; border-radius: 18px; background: var(--accent-soft); color: var(--accent-text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .primary-dl-title { font-size: 22px; font-weight: 700; }
-    .primary-dl-sub { font-size: 14.5px; color: var(--muted); margin-top: 3px; }
-    .rec-pill { font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: var(--green-soft); color: var(--green-text); }
-    .primary-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .helper-line { font-size: 13.5px; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--border); }
+    .os-icon { width: 58px; height: 58px; border-radius: 19px; background: rgba(255,255,255,.13); color: #ffd9a8; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .primary-dl-title { font-size: 23px; font-weight: 700; }
+    .primary-dl-sub { font-size: 14.5px; color: rgba(242,247,242,.8); margin-top: 3px; }
+    .rec-pill { font-size: 12.5px; font-weight: 700; padding: 7px 15px; border-radius: 999px; background: rgba(62,207,151,.2); color: #a9ecc9; }
+    .primary-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .primary-dl-card .btn-secondary { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); color: #f2f7f2; backdrop-filter: blur(8px); }
+    .primary-dl-card .btn-secondary:hover { border-color: #ffd9a8; }
+    .helper-line { position: relative; z-index: 2; font-size: 13.5px; color: rgba(242,247,242,.78); padding-top: 15px; border-top: 1px solid rgba(255,255,255,.16); }
     details.other-builds, details.sha-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-    details.other-builds summary, details.sha-box summary { list-style: none; cursor: pointer; padding: 18px 24px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+    details.other-builds summary, details.sha-box summary { list-style: none; cursor: pointer; padding: 19px 25px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
     details summary::-webkit-details-marker { display: none; }
-    .other-builds-list { padding: 0 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-    .mini-dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: var(--r-sm); background: var(--surface-2); border: 1.5px solid var(--border); transition: all .18s; }
+    .other-builds-list { padding: 0 25px 25px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .mini-dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px; border-radius: var(--r-sm); background: var(--surface-2); border: 1.5px solid var(--border); transition: all .18s; }
     .mini-dl:hover { border-color: var(--accent); transform: translateY(-2px); }
     .mini-dl strong { display: block; font-size: 14.5px; }
     .mini-dl small { display: block; font-size: 12px; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
     .mini-dl-size { font-size: 12.5px; font-weight: 700; color: var(--accent-text); white-space: nowrap; background: var(--accent-soft); padding: 4px 11px; border-radius: 999px; }
     .trust-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .trust-card { background: var(--surface); border: 1px solid var(--border); border-inline-start: 5px solid var(--accent); border-radius: var(--r-lg); padding: 26px; box-shadow: var(--shadow-sm); }
+    .trust-card { background: var(--surface); border: 1px solid var(--border); border-inline-start: 5px solid var(--accent); border-radius: var(--r-lg); padding: 27px; box-shadow: var(--shadow-sm); }
     .trust-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 9px; }
-    .trust-card p { font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+    .trust-card p { font-size: 14.5px; color: var(--muted); line-height: 1.85; }
     .cmd-box { margin-top: 14px; display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 14px; direction: ltr; }
     .cmd-box code { flex: 1; font-size: 13px; overflow-x: auto; white-space: nowrap; }
     .copy-btn { flex-shrink: 0; min-height: 38px; padding: 0 16px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: 13px; transition: transform .15s; }
     .copy-btn:hover { transform: translateY(-1px); }
-    .sha-list { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sha-list { padding: 0 25px 25px; display: flex; flex-direction: column; gap: 10px; }
     .sha-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--border); }
     .sha-meta { min-width: 0; }
     .sha-name { font-size: 13px; font-weight: 700; display: block; }
     .sha-hash { font-size: 11.5px; color: var(--muted); word-break: break-all; direction: ltr; unicode-bidi: isolate; display: block; margin-top: 3px; }
 
-    /* Showcase */
-    .showcase-list { display: flex; flex-direction: column; gap: 72px; }
-    .showcase-row { display: grid; grid-template-columns: 1.12fr 1fr; gap: 52px; align-items: center; }
+    /* Showcase panels */
+    .showcase-list { display: flex; flex-direction: column; gap: 26px; }
+    .showcase-row { display: grid; grid-template-columns: 1.12fr 1fr; gap: 52px; align-items: center; padding: 44px; border-radius: 36px; border: 1px solid var(--border); }
+    .showcase-row.tint-a { background: linear-gradient(140deg, var(--surface) 30%, var(--accent-soft)); }
+    .showcase-row.tint-b { background: linear-gradient(140deg, var(--surface) 30%, var(--green-soft)); }
+    .showcase-row.tint-c { background: linear-gradient(140deg, var(--surface) 30%, var(--gold-soft)); }
     .showcase-row.reverse { grid-template-columns: 1fr 1.12fr; }
     .showcase-row.reverse .showcase-media { order: 2; }
-    .showcase-media { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-lg); transition: transform .25s; }
-    .showcase-media:hover { transform: translateY(-4px) rotate(-.4deg); }
+    .showcase-media { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-lg); transition: transform .25s; }
+    .showcase-media:hover { transform: translateY(-5px) rotate(-.5deg); }
+    .showcase-media .window-chrome { background: var(--surface-2); border-bottom: 1px solid var(--border); color: var(--muted); }
     .showcase-media img { width: 100%; height: auto; }
-    .showcase-copy .num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; font-weight: 700; font-size: 15px; color: var(--accent-text); background: var(--accent-soft); margin-bottom: 18px; }
-    .showcase-copy h3 { font-size: clamp(23px, 2.8vw, 30px); line-height: 1.4; font-weight: 700; margin-bottom: 12px; }
-    .showcase-copy > p { color: var(--muted); font-size: 16px; line-height: 1.85; margin-bottom: 20px; }
-    .showcase-points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .showcase-copy .num { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13.5px; color: var(--accent-text); background: var(--accent-soft); margin-bottom: 18px; }
+    .showcase-copy h3 { font-size: clamp(24px, 3vw, 33px); line-height: 1.38; font-weight: 700; margin-bottom: 13px; text-wrap: balance; }
+    .showcase-copy > p { color: var(--muted); font-size: 16px; line-height: 1.9; margin-bottom: 22px; }
+    .showcase-points { list-style: none; display: flex; flex-direction: column; gap: 13px; }
     .showcase-points li { display: flex; gap: 11px; align-items: flex-start; font-size: 15px; font-weight: 600; }
-    .showcase-points svg { flex-shrink: 0; margin-top: 5px; color: var(--green); background: var(--green-soft); border-radius: 50%; padding: 3px; width: 22px; height: 22px; }
-    .shortcuts-wrap { margin-top: 72px; padding: 36px; border-radius: 32px; background: linear-gradient(140deg, var(--deep), #1d5c46); color: #f2f7f2; box-shadow: var(--shadow-lg); }
-    .shortcuts-heading { font-size: clamp(21px, 2.6vw, 27px); font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .showcase-points svg { flex-shrink: 0; margin-top: 4px; color: var(--green); background: var(--green-soft); border-radius: 50%; padding: 4px; width: 23px; height: 23px; }
+    .shortcuts-wrap { margin-top: 34px; padding: 40px; border-radius: 34px; background: linear-gradient(140deg, var(--deep), var(--deep-2)); color: #f2f7f2; box-shadow: var(--shadow-lg); }
+    .shortcuts-heading { font-size: clamp(22px, 2.8vw, 29px); font-weight: 700; margin-bottom: 26px; text-align: center; }
     .shortcuts-bar { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
-    .shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 20px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 13.5px; font-weight: 600; color: rgba(242,247,242,.88); }
-    kbd { font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 10px; background: rgba(255,255,255,.95); color: #173b2e; box-shadow: 0 3px 0 rgba(0,0,0,.25); direction: ltr; white-space: nowrap; }
+    .shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center; padding: 22px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 13.5px; font-weight: 600; color: rgba(242,247,242,.9); transition: transform .18s, background .18s; }
+    .shortcut-item:hover { transform: translateY(-3px); background: rgba(255,255,255,.11); }
+    kbd { font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 11px; background: rgba(255,255,255,.96); color: #173b2e; box-shadow: 0 3px 0 rgba(0,0,0,.28); direction: ltr; white-space: nowrap; }
 
     /* FAQ + CTA + footer */
     .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; align-items: start; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-sm); overflow: hidden; transition: border-color .18s; }
-    .faq-item:hover { border-color: var(--border-strong); }
-    .faq-item summary { list-style: none; cursor: pointer; padding: 20px 22px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow-sm); overflow: hidden; transition: border-color .18s, transform .18s; }
+    .faq-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 21px 23px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; }
     .faq-item summary svg { flex-shrink: 0; color: var(--accent-text); }
-    .faq-body { padding: 0 22px 22px; font-size: 14.5px; color: var(--muted); line-height: 1.85; }
-    .bottom-cta-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; padding: 52px; border-radius: 36px; background: linear-gradient(140deg, var(--deep) 20%, #1d5c46 70%, #256b4e); color: #f2f7f2; box-shadow: var(--shadow-lg); }
-    .bottom-cta-card::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(240,138,75,.35), transparent 65%); top: -180px; inset-inline-end: -100px; }
+    .faq-body { padding: 0 23px 23px; font-size: 14.5px; color: var(--muted); line-height: 1.9; }
+    .bottom-cta-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; padding: 58px; border-radius: 40px; background: radial-gradient(560px 360px at 88% -10%, rgba(240,138,75,.42), transparent 62%), linear-gradient(140deg, var(--deep) 15%, var(--deep-2) 92%); color: #f2f7f2; box-shadow: var(--shadow-lg); }
     .bottom-cta-copy { position: relative; z-index: 2; }
-    .bottom-cta-copy img { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 20px; filter: drop-shadow(0 12px 22px rgba(0,0,0,.3)); }
-    .bottom-cta-card h2 { font-size: clamp(27px, 3.6vw, 40px); line-height: 1.3; font-weight: 700; margin-bottom: 14px; }
-    .bottom-cta-card p { color: rgba(242,247,242,.85); font-size: 16.5px; line-height: 1.85; margin-bottom: 28px; max-width: 520px; }
-    .bottom-cta-card .btn-primary { background: linear-gradient(135deg, #f08a4b, #e86a33); color: #241105; }
+    .bottom-cta-copy img { width: 66px; height: 66px; border-radius: 19px; margin-bottom: 22px; filter: drop-shadow(0 12px 22px rgba(0,0,0,.3)); }
+    .bottom-cta-card h2 { font-size: clamp(29px, 4vw, 44px); line-height: 1.3; font-weight: 700; margin-bottom: 15px; text-wrap: balance; }
+    .bottom-cta-card p { color: rgba(242,247,242,.86); font-size: 16.5px; line-height: 1.9; margin-bottom: 30px; max-width: 540px; }
     .bottom-cta-art { position: relative; z-index: 2; display: flex; justify-content: center; }
-    .bottom-cta-art img { width: min(280px, 80%); height: auto; object-fit: contain; filter: drop-shadow(0 24px 34px rgba(0,0,0,.35)); animation: floaty 6s ease-in-out infinite; }
-    footer { padding: 36px 0 44px; }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
-    .footer-brand img { width: 32px; height: 32px; border-radius: 10px; }
-    .footer-links { display: flex; gap: 22px; font-weight: 600; }
-    .footer-links a:hover { color: var(--accent-text); }
+    .bottom-cta-art img { width: min(300px, 84%); height: auto; object-fit: contain; filter: drop-shadow(0 28px 36px rgba(0,0,0,.38)); animation: floaty 6s ease-in-out infinite; }
+    footer { background: var(--deep); color: rgba(242,247,242,.82); padding: 44px 0 48px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; color: #f2f7f2; font-size: 16px; }
+    .footer-brand img { width: 36px; height: 36px; border-radius: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-weight: 600; }
+    .footer-links a:hover { color: #ffd9a8; }
 
-    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(10,14,12,.88); display: flex; align-items: center; justify-content: center; padding: 28px; backdrop-filter: blur(8px); }
+    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(8,14,11,.9); display: flex; align-items: center; justify-content: center; padding: 28px; backdrop-filter: blur(10px); }
     .lightbox[hidden] { display: none; }
     .lightbox-inner { position: relative; max-width: 1080px; width: 100%; }
     .lightbox-inner img { width: 100%; height: auto; border-radius: var(--r-md); box-shadow: var(--shadow-lg); }
     .lightbox-close { position: absolute; top: -18px; inset-inline-end: -8px; width: 46px; height: 46px; border-radius: 50%; background: var(--surface); color: var(--text); font-size: 24px; font-weight: 700; box-shadow: var(--shadow-lg); z-index: 2; }
 
+    .hero-grid > *, .showcase-row > *, .whatsnew-grid > *, .how-grid > *, .day-track > *,
+    .trust-grid > *, .faq-list > *, .other-builds-list > *, .bottom-cta-card > * { min-width: 0; }
+    .marquee { max-width: 100vw; }
+    .desktop-showcase, .companion-bar, .window-frame, .hero-stage { max-width: 100%; }
+
+    @media (max-width: 1080px) {
+      .hero-avatar.start { inset-inline-start: -18px; } .hero-avatar.end { inset-inline-end: -14px; }
+      .fb-timer { inset-inline-start: 0; }
+    }
     @media (max-width: 1020px) {
       .topbar-nav { display: none; }
-      .hero-grid, .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; }
+      .showcase-row, .showcase-row.reverse { grid-template-columns: minmax(0,1fr); padding: 32px 26px; gap: 34px; }
       .showcase-row.reverse .showcase-media { order: 0; }
-      .hero { padding-top: 48px; }
-      .fb-focus { inset-inline-start: 2px; }
       .whatsnew-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .day-track { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 38px; }
+      .day-track::before { display: none; }
       .shortcuts-bar { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .bottom-cta-card { grid-template-columns: 1fr; text-align: center; padding: 42px 30px; }
-      .bottom-cta-copy img { margin-inline: auto; }
-      .bottom-cta-card p { margin-inline: auto; }
+      .bottom-cta-card { grid-template-columns: 1fr; text-align: center; padding: 46px 32px; }
+      .bottom-cta-copy img { margin-inline: auto; } .bottom-cta-card p { margin-inline: auto; }
     }
     @media (max-width: 680px) {
       .container { padding: 0 16px; }
       .brand { font-size: 15px; gap: 8px; } .brand img { width: 34px; height: 34px; }
-      .version-pill { display: none; } .nav-cta { display: none; }
-      .topbar { top: 10px; } .topbar-inner { min-height: 58px; }
-      section { padding: 52px 0; }
-      .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; }
-      .fb-prayer { top: -16px; inset-inline-end: 4px; } .fb-focus { display: none; }
-      .companion-strip { flex-direction: column; align-items: flex-start; }
-      .whatsnew-grid, .how-grid, .trust-grid, .other-builds-list, .faq-list { grid-template-columns: 1fr; }
-      .wn-card.wide { grid-column: span 1; }
-      .primary-dl-card { padding: 24px 20px; border-radius: 26px; }
+      .version-pill, .nav-cta { display: none; }
+      .topbar { top: 10px; margin-bottom: -84px; } .topbar-inner { min-height: 58px; }
+      .hero { padding-top: 142px; }
+      section { padding: 58px 0; }
+      .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; }
+      .hero-avatar.end { display: none; }
+      .hero-avatar.start { width: 104px; inset-inline-start: -6px; bottom: 150px; }
+      .fb-prayer { top: -20px; inset-inline-end: 6px; } .fb-timer { display: none; }
+      .companion-bar { flex-direction: column; align-items: flex-start; margin-top: -22px; }
+      .whatsnew-grid, .how-grid, .trust-grid, .other-builds-list, .faq-list { grid-template-columns: minmax(0,1fr); }
+      .wn-card.wide { grid-column: span 1; min-height: 340px; }
+      .wn-shot { width: 260px; }
+      .day-track { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .primary-dl-card { padding: 28px 22px; border-radius: 28px; }
       .primary-actions { flex-direction: column; align-items: stretch; }
       .primary-actions .btn-primary, .primary-actions .btn-secondary { width: 100%; }
-      .shortcuts-wrap { padding: 28px 20px; }
+      .shortcuts-wrap { padding: 30px 20px; }
       .shortcuts-bar { grid-template-columns: 1fr; }
-      .showcase-list { gap: 52px; }
       .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
-    }
-
-    /* Overflow guards (RTL mobile) */
-    .hero-grid > *, .showcase-row > *, .whatsnew-grid > *, .how-grid > *,
-    .trust-grid > *, .faq-list > *, .other-builds-list > *, .bottom-cta-card > * { min-width: 0; }
-    .marquee { width: 100%; max-width: 100vw; }
-    .desktop-showcase, .companion-strip, .window-frame { max-width: 100%; }
-    .brand { min-width: 0; overflow: hidden; }
-    .nav-actions { flex-shrink: 0; }
-    @media (max-width: 1020px) {
-      .hero-grid, .showcase-row, .showcase-row.reverse { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (max-width: 680px) {
-      .whatsnew-grid, .how-grid, .trust-grid, .other-builds-list, .faq-list { grid-template-columns: minmax(0, 1fr); }
-      .hero-desc, .section-head p { overflow-wrap: break-word; }
+      .footer-links { justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      html.js-anim .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -397,131 +421,157 @@
 
   <main id="main-content">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="eyebrow">جديد · إصدار v3.2.0 لـ Windows و macOS</span>
-          </div>
-          <h1 data-i18n="heroTitle">ونيس جنبك… عشان تركيزك يفضل هادي ويومك ماشي</h1>
-          <p class="hero-desc" data-i18n="heroDesc">رفيق صغير لطيف يعيش على سطح مكتبك: يركّز معاك بمؤقّت بومودورو، يرتّب مهامك وينبّهك للمتأخر منها، يفكّرك بالصلاة والأذكار، ويظبط أجواءك بأصوات تركيز وطقس على مزاجك — وكل ده بهدوء، من غير ما يشتّتك.</p>
-          <div class="hero-actions">
-            <a id="heroPrimaryCta" class="btn-primary" href="#downloads">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span id="heroPrimaryLabel" data-i18n="heroCtaDefault">تحميل ونيس v3.2.0</span>
-            </a>
-            <a class="btn-secondary" href="#whats-new" data-i18n="heroSecondary">شوف إيه الجديد</a>
-          </div>
-          <div class="hero-meta">
-            <span data-i18n="metaOffline">يعمل بدون إنترنت</span>
-            <span data-i18n="metaPrivacy">بياناتك محلية 100%</span>
-            <span data-i18n="metaLicense">مجاني (MIT)</span>
-          </div>
+      <div class="container hero-inner">
+        <div class="eyebrow reveal in">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrow">جديد · إصدار v3.2.0 لـ Windows و macOS</span>
         </div>
+        <h1><span data-i18n="heroTitleA">ونيس جنبك… عشان </span><span class="hl" data-i18n="heroTitleB">تركيزك يفضل هادي</span><span data-i18n="heroTitleC"> ويومك ماشي</span></h1>
+        <p class="hero-desc" data-i18n="heroDesc">رفيق صغير لطيف يعيش على سطح مكتبك: يركّز معاك بمؤقّت بومودورو، يرتّب مهامك وينبّهك للمتأخر منها، يفكّرك بالصلاة والأذكار، ويظبط أجواءك بأصوات تركيز وطقس على مزاجك — وكل ده بهدوء، من غير ما يشتّتك.</p>
+        <div class="hero-actions">
+          <a id="heroPrimaryCta" class="btn-primary" href="#downloads">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span id="heroPrimaryLabel" data-i18n="heroCtaDefault">تحميل ونيس v3.2.0</span>
+          </a>
+          <a class="btn-ghost" href="#whats-new" data-i18n="heroSecondary">شوف إيه الجديد</a>
+        </div>
+        <div class="hero-meta">
+          <span data-i18n="metaOffline">يعمل بدون إنترنت</span>
+          <span data-i18n="metaPrivacy">بياناتك محلية 100%</span>
+          <span data-i18n="metaLicense">مجاني (MIT)</span>
+        </div>
+      </div>
 
-        <div class="desktop-showcase" aria-label="Wanees desktop interface preview">
-          <div class="float-badge fb-prayer" aria-hidden="true">
-            <span class="fb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-            <span><span data-i18n="heroBadgePrayer">حان وقت الصلاة</span><small data-i18n="heroBadgePrayerSub">بطاقة أذان هادئة</small></span>
+      <div class="hero-stage">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <img class="hero-avatar start" src="assets/scene-coffee.webp" alt="" width="190" height="190" aria-hidden="true" />
+        <img class="hero-avatar end" src="assets/scene-study.webp" alt="" width="158" height="158" aria-hidden="true" />
+        <div class="float-badge fb-prayer" aria-hidden="true">
+          <span class="fb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span><span data-i18n="heroBadgePrayer">حان وقت الصلاة</span><small data-i18n="heroBadgePrayerSub">بطاقة أذان هادئة</small></span>
+        </div>
+        <button class="float-badge fb-timer" id="miniTimerBtn" type="button" aria-label="Start or pause the mini focus timer">
+          <span class="fb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+          <span><span data-i18n="heroBadgeFocus">جرّب جلسة تركيز</span><small><span class="timer-time" id="miniTimerTime">25:00</span> · <span data-i18n="heroBadgeTimerHint">دوس للبدء</span></small></span>
+        </button>
+        <div class="window-frame">
+          <div class="window-chrome" aria-hidden="true">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="window-title">Wanees — v3.2.0</span>
           </div>
-          <div class="float-badge fb-focus" aria-hidden="true">
-            <span class="fb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
-            <span><span data-i18n="heroBadgeFocus">جلسة تركيز</span><small>25:00 · Pomodoro</small></span>
+          <img id="heroAppShot" class="app-shot zoomable" src="assets/screens/home-light.png" data-light="assets/screens/home-light.png" data-dark="assets/screens/home-dark.png" alt="واجهة ونيس الرئيسية" width="1064" height="721" tabindex="0" role="button" />
+        </div>
+        <div class="companion-bar">
+          <div class="companion-thumb">
+            <img id="avatarPreview" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="82" height="82" />
           </div>
-          <div class="window-frame">
-            <div class="window-chrome" aria-hidden="true">
-              <span class="window-dots"><i></i><i></i><i></i></span>
-              <span class="window-title">Wanees — v3.2.0</span>
-            </div>
-            <img id="heroAppShot" class="app-shot zoomable" src="assets/screens/home-light.png" data-light="assets/screens/home-light.png" data-dark="assets/screens/home-dark.png" alt="واجهة ونيس الرئيسية" width="1064" height="721" tabindex="0" role="button" />
-          </div>
-          <div class="companion-strip">
-            <div class="companion-thumb">
-              <img id="avatarPreview" src="assets/scene-work.webp" alt="أفاتار ونيس المتحرك" width="96" height="96" />
-            </div>
-            <div class="companion-controls">
-              <span class="companion-label" data-i18n="companionStripLabel">جرّب حركات ونيس العائمة:</span>
-              <div class="scene-tabs" role="group" aria-label="Preview companion poses">
-                <button class="scene-tab" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
-                <button class="scene-tab" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
-                <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
-                <button class="scene-tab" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
-                <button class="scene-tab" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
-                <button class="scene-tab" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
-              </div>
+          <div class="companion-controls">
+            <span class="companion-label" data-i18n="companionStripLabel">جرّب حركات ونيس العائمة:</span>
+            <div class="scene-tabs" role="group" aria-label="Preview companion poses">
+              <button class="scene-tab" type="button" data-scene="work" aria-pressed="true" data-i18n="tabWork">عمل</button>
+              <button class="scene-tab" type="button" data-scene="study" aria-pressed="false" data-i18n="tabStudy">مذاكرة</button>
+              <button class="scene-tab" type="button" data-scene="coffee" aria-pressed="false" data-i18n="tabCoffee">قهوة</button>
+              <button class="scene-tab" type="button" data-scene="meeting" aria-pressed="false" data-i18n="tabMeeting">اجتماع</button>
+              <button class="scene-tab" type="button" data-scene="break" aria-pressed="false" data-i18n="tabBreak">استراحة</button>
+              <button class="scene-tab" type="button" data-scene="pushups" aria-pressed="false" data-i18n="tabPushups">تمرين</button>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" id="marqueeTrack"></div>
-      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0,42 C240,86 480,4 720,34 C960,64 1200,10 1440,44 L1440,74 L0,74 Z" fill="var(--bg)"></path></svg>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
 
     <section id="whats-new">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head center reveal">
           <span class="section-kicker" data-i18n="wnKicker">تحديث كبير</span>
           <h2 data-i18n="wnHeading">إيه الجديد في v3.2.0؟</h2>
           <p data-i18n="wnSub">تحديث كبير بيقرّب ونيس منك أكتر: صلاة أهدى، مهام ما بتقعش، وأجواء على مزاجك.</p>
         </div>
         <div class="whatsnew-grid">
-          <article class="wn-card wide">
+          <article class="wn-card wide reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
             <h3 data-i18n="wn1Title">بطاقة أذان تليق باللحظة</h3>
             <p data-i18n="wn1Desc">عند كل صلاة تظهر بطاقة مسجد هادئة تتكيّف مع وقتها — من الفجر للعشاء — بضغطة واحدة تنهي المشهد وترجع لشغلك.</p>
+            <img class="wn-shot" src="assets/screens/spirit-light.png" alt="" loading="lazy" aria-hidden="true" />
           </article>
-          <article class="wn-card">
+          <article class="wn-card has-art reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
             <h3 data-i18n="wn2Title">مهامك المتأخرة ما بتضيعش</h3>
             <p data-i18n="wn2Desc">فلتر وقسم خاص فوق مهام اليوم، تنبيه يومي صامت، وتأجيل لليوم بضغطة مع تراجع خلال 7 ثوانٍ.</p>
+            <img class="wn-art" src="assets/scene-meeting.webp" alt="" loading="lazy" aria-hidden="true" />
           </article>
-          <article class="wn-card">
+          <article class="wn-card mint has-art reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 19h10.5z"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span>
             <h3 data-i18n="wn3Title">بيئة وطقس على مزاجك</h3>
             <p data-i18n="wn3Desc">مطر، شمس، أو أجواء حسب الساعة — يدويًا أو مباشرةً لمدينتك، واكتشاف الموقع بموافقتك الصريحة بس.</p>
+            <img class="wn-art" src="assets/scene-break.webp" alt="" loading="lazy" aria-hidden="true" />
           </article>
-          <article class="wn-card warm">
+          <article class="wn-card warm has-art reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
             <h3 data-i18n="wn4Title">ونيس على ذوقك</h3>
             <p data-i18n="wn4Desc">ملفات شخصية متعددة للأفاتار بمعاينة حية قبل الحفظ، وإكسسوارات بتتعلّق تلقائيًا وقت الصلاة والتمرين.</p>
+            <img class="wn-art" src="assets/scene-study.webp" alt="" loading="lazy" aria-hidden="true" />
           </article>
-          <article class="wn-card">
+          <article class="wn-card has-art reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v2M11 2v2"/></svg></span>
             <h3 data-i18n="wn5Title">استراحات أذكى وألطف</h3>
             <p data-i18n="wn5Desc">مجموعة أنشطة استراحة بتدوير تلقائي من غير تكرار ممل، ومعاينة للمكتبة من غير ما تغيّر جلستك.</p>
+            <img class="wn-art" src="assets/scene-coffee.webp" alt="" loading="lazy" aria-hidden="true" />
           </article>
-          <article class="wn-card">
+          <article class="wn-card mint has-art reveal">
             <span class="wn-badge" data-i18n="wnBadge">جديد</span>
             <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
             <h3 data-i18n="wn6Title">قارئ أذكار عائم</h3>
             <p data-i18n="wn6Desc">أذكارك في نافذة صغيرة جنبك، تكمل من مكان ما وقفت، مع تأكيد لطيف قبل الإنهاء المبكر.</p>
+            <img class="wn-art" src="assets/scene-pushups.webp" alt="" loading="lazy" aria-hidden="true" />
           </article>
         </div>
       </div>
     </section>
 
-    <section id="downloads" class="band-alt">
+
+    <section id="day" class="band-alt">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head center reveal">
+          <span class="section-kicker" data-i18n="dayKicker">من الفجر للمساء</span>
+          <h2 data-i18n="dayTitle">يومك مع ونيس</h2>
+          <p data-i18n="daySub">رفيق واحد يمشي معاك طول اليوم — يفكّرك، يركّز معاك، ويخليك تاخد نفَس في وقته.</p>
+        </div>
+        <div class="day-track">
+          <div class="day-card reveal"><div class="day-art"><img src="assets/scene-study.webp" alt="" loading="lazy" /></div><span class="day-time" data-i18n="day1Time">الفجر</span><h3 data-i18n="day1Title">بداية هادية</h3><p data-i18n="day1Desc">بطاقة أذان وأذكار الصباح تفتح يومك على رواقة.</p></div>
+          <div class="day-card reveal d1"><div class="day-art"><img src="assets/scene-work.webp" alt="" loading="lazy" /></div><span class="day-time" data-i18n="day2Time">الصبح</span><h3 data-i18n="day2Title">تركيز عميق</h3><p data-i18n="day2Desc">جلسات بومودورو ومهام مرتبة، وونيس بيشتغل جنبك.</p></div>
+          <div class="day-card reveal d2"><div class="day-art"><img src="assets/scene-coffee.webp" alt="" loading="lazy" /></div><span class="day-time" data-i18n="day3Time">استراحة</span><h3 data-i18n="day3Title">نفَس وقهوة</h3><p data-i18n="day3Desc">استراحات ذكية بأنشطة خفيفة ترجعك فايق.</p></div>
+          <div class="day-card reveal d3"><div class="day-art"><img src="assets/scene-meeting.webp" alt="" loading="lazy" /></div><span class="day-time" data-i18n="day4Time">بعد الظهر</span><h3 data-i18n="day4Title">مهام تحت السيطرة</h3><p data-i18n="day4Desc">جدولك واضح، والمتأخر باين قدامك مش ضايع.</p></div>
+          <div class="day-card reveal"><div class="day-art"><img src="assets/scene-break.webp" alt="" loading="lazy" /></div><span class="day-time" data-i18n="day5Time">المساء</span><h3 data-i18n="day5Title">خاتمة مطمئنة</h3><p data-i18n="day5Desc">أذكار المساء وإحصائيات يومك، وتقفل على رضا.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="container">
+        <div class="section-head center reveal">
           <span class="section-kicker" data-i18n="dlKicker">ابدأ في دقيقة</span>
           <h2 data-i18n="dlHeading">حمّل ونيس v3.2.0</h2>
           <p data-i18n="dlSub">إصدار 26 ديسمبر 2026 — اختار نسختك وابدأ في دقيقة، ومعاك خطوات التشغيل لأول مرة وبصمات التحقق SHA-256 لو حبيت تطمّن.</p>
         </div>
 
-        <div class="how-grid">
+        <div class="how-grid reveal">
           <div class="how-card"><div class="how-num">1</div><h3 data-i18n="how1Title">حمّل نسختك</h3><p data-i18n="how1Desc">هنقترح عليك النسخة المناسبة لجهازك تلقائيًا — ويندوز أو ماك.</p></div>
           <div class="how-card"><div class="how-num">2</div><h3 data-i18n="how2Title">شغّلها على طول</h3><p data-i18n="how2Desc">من غير حسابات ولا إعدادات معقدة، وبياناتك بتفضل على جهازك.</p></div>
           <div class="how-card"><div class="how-num">3</div><h3 data-i18n="how3Title">ركّز… وونيس جنبك</h3><p data-i18n="how3Desc">ابدأ أول جلسة، وخلي رفيقك الصغير يظبط إيقاع يومك بهدوء.</p></div>
         </div>
 
-        <div id="primaryDlCard" class="primary-dl-card"></div>
+        <div id="primaryDlCard" class="primary-dl-card reveal"></div>
 
         <details class="other-builds">
           <summary>
@@ -580,14 +630,14 @@
 
     <section id="features">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head center reveal">
           <span class="section-kicker" data-i18n="featKicker">جولة سريعة</span>
           <h2 data-i18n="featHeading">شوف ونيس من جوّه</h2>
           <p data-i18n="featSub">لقطات حقيقية من التطبيق، بالوضعين الفاتح والداكن — دوس على أي لقطة عشان تكبّرها.</p>
         </div>
 
         <div class="showcase-list">
-          <div class="showcase-row">
+          <div class="showcase-row tint-a reveal">
             <div class="showcase-media">
               <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Focus Modes</span></div>
               <img class="zoomable" src="assets/screens/modes-light.png" data-light="assets/screens/modes-light.png" data-dark="assets/screens/modes-dark.png" alt="شاشة جلسات التركيز والحالات في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
@@ -603,7 +653,7 @@
             </div>
           </div>
 
-          <div class="showcase-row reverse">
+          <div class="showcase-row reverse tint-b reveal">
             <div class="showcase-media">
               <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Schedule</span></div>
               <img class="zoomable" src="assets/screens/schedule-light.png" data-light="assets/screens/schedule-light.png" data-dark="assets/screens/settings-schedule.png" alt="شاشة جدول اليوم والمهام المؤقتة في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
@@ -619,7 +669,7 @@
             </div>
           </div>
 
-          <div class="showcase-row">
+          <div class="showcase-row tint-c reveal">
             <div class="showcase-media">
               <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Prayer &amp; Adhkar</span></div>
               <img class="zoomable" src="assets/screens/spirit-light.png" data-light="assets/screens/spirit-light.png" data-dark="assets/screens/settings-spirit.png" alt="شاشة مواقيت الصلاة والأذكار في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
@@ -635,7 +685,7 @@
             </div>
           </div>
 
-          <div class="showcase-row reverse">
+          <div class="showcase-row reverse tint-a reveal">
             <div class="showcase-media">
               <div class="window-chrome" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Wanees · Stats</span></div>
               <img class="zoomable" src="assets/screens/stats-demo.png" data-light="assets/screens/stats-demo.png" data-dark="assets/screens/stats-dark.png" alt="شاشة الإحصائيات والهدف اليومي في ونيس" loading="lazy" width="1064" height="721" tabindex="0" role="button" />
@@ -652,7 +702,7 @@
           </div>
         </div>
 
-        <div class="shortcuts-wrap">
+        <div class="shortcuts-wrap reveal">
           <h3 class="shortcuts-heading" data-i18n="shortcutsHeading">اختصارات سريعة للتحكم بدون ماوس</h3>
           <div class="shortcuts-bar" aria-label="Keyboard shortcuts">
             <div class="shortcut-item"><kbd id="kbdToggle">Ctrl + Alt + W</kbd><span data-i18n="scToggle">إظهار أو إخفاء ونيس من أي مكان</span></div>
@@ -666,25 +716,25 @@
 
     <section id="faq" class="band-alt">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head center reveal">
           <span class="section-kicker" data-i18n="faqKicker">عندك سؤال؟</span>
           <h2 data-i18n="faqHeading">أسئلة شائعة</h2>
           <p data-i18n="faqSub">أكتر حاجات ممكن تخطر على بالك قبل ما تبدأ.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span data-i18n="faq1Q">لماذا قد يظهر تحذير أمان عند أول تشغيل على Windows أو macOS؟</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="faq-body" data-i18n="faq1A">لأن التطبيق مجاني ومستقل ولم يُوقَّع بشهادات توقيع تجارية مدفوعة (Microsoft EV / Apple Developer). يمكنك التحقق من سلامة الملف عبر بصمة SHA-256 في الأعلى ثم السماح بتشغيله مرة واحدة.</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span data-i18n="faq2Q">هل يحتاج ونيس إلى اتصال بالإنترنت؟</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="faq-body" data-i18n="faq2A">لا — الأساسيات كلها محلية وتعمل دون إنترنت (المؤقت، الجدول، الأصوات، الإحصائيات). الاتصال اختياري بس لتحديث مواقيت الصلاة، أو الطقس المباشر لو فعّلته بنفسك، وكل حاجة بتتحفظ محليًا.</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span data-i18n="faq3Q">ما متطلبات التشغيل المدعومة؟</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="faq-body" data-i18n="faq3A">يدعم Windows 10 و Windows 11 (64-bit) بدون صلاحيات مسؤول، و macOS 12 أو أحدث على معالجات Apple Silicon (M1–M4) و Intel.</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span data-i18n="faq4Q">هل بياناتي بتطلع بره جهازي؟</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="faq-body" data-i18n="faq4A">لا. مهامك وإحصائياتك وإعداداتك محفوظة محليًا على جهازك، ومفيش حسابات ولا تتبّع. اكتشاف الموقع للطقس بيحصل بس لو وافقت عليه صراحةً.</div>
           </details>
@@ -694,7 +744,7 @@
 
     <section>
       <div class="container">
-        <div class="bottom-cta-card">
+        <div class="bottom-cta-card reveal">
           <div class="bottom-cta-copy">
             <img src="assets/wanees-logo.png" alt="شعار ونيس" width="64" height="64" />
             <h2 data-i18n="bottomCtaTitle">جاهز تخلي يومك أهدى وأرتب؟</h2>
@@ -749,10 +799,22 @@
         brandName: 'ونيس · Wanees',
         navWhatsNew: 'إيه الجديد؟',
         navCta: 'حمّل مجانًا',
+        heroTitleA: 'ونيس جنبك… عشان ',
+        heroTitleB: 'تركيزك يفضل هادي',
+        heroTitleC: ' ويومك ماشي',
+        heroBadgeTimerHint: 'دوس للبدء',
+        dayKicker: 'من الفجر للمساء',
+        dayTitle: 'يومك مع ونيس',
+        daySub: 'رفيق واحد يمشي معاك طول اليوم — يفكّرك، يركّز معاك، ويخليك تاخد نفَس في وقته.',
+        day1Time: 'الفجر', day1Title: 'بداية هادية', day1Desc: 'بطاقة أذان وأذكار الصباح تفتح يومك على رواقة.',
+        day2Time: 'الصبح', day2Title: 'تركيز عميق', day2Desc: 'جلسات بومودورو ومهام مرتبة، وونيس بيشتغل جنبك.',
+        day3Time: 'استراحة', day3Title: 'نفَس وقهوة', day3Desc: 'استراحات ذكية بأنشطة خفيفة ترجعك فايق.',
+        day4Time: 'بعد الظهر', day4Title: 'مهام تحت السيطرة', day4Desc: 'جدولك واضح، والمتأخر باين قدامك مش ضايع.',
+        day5Time: 'المساء', day5Title: 'خاتمة مطمئنة', day5Desc: 'أذكار المساء وإحصائيات يومك، وتقفل على رضا.',
         heroSecondary: 'شوف إيه الجديد',
         heroBadgePrayer: 'حان وقت الصلاة',
         heroBadgePrayerSub: 'بطاقة أذان هادئة',
-        heroBadgeFocus: 'جلسة تركيز',
+        heroBadgeFocus: 'جرّب جلسة تركيز',
         wnKicker: 'تحديث كبير',
         dlKicker: 'ابدأ في دقيقة',
         how1Title: 'حمّل نسختك',
@@ -875,10 +937,22 @@
         brandName: 'Wanees · ونيس',
         navWhatsNew: "What's new?",
         navCta: 'Download free',
+        heroTitleA: 'Wanees by your side — ',
+        heroTitleB: 'calmer focus',
+        heroTitleC: ', a day that flows',
+        heroBadgeTimerHint: 'tap to start',
+        dayKicker: 'Fajr to evening',
+        dayTitle: 'Your day with Wanees',
+        daySub: 'One companion walking with you all day — reminding you, focusing with you, and helping you breathe on time.',
+        day1Time: 'Fajr', day1Title: 'A calm start', day1Desc: 'An adhan card and morning adhkar open your day gently.',
+        day2Time: 'Morning', day2Title: 'Deep focus', day2Desc: 'Pomodoro sessions and tidy tasks, with Wanees working beside you.',
+        day3Time: 'Break', day3Title: 'Breathe & coffee', day3Desc: 'Smart breaks with light activities that bring you back fresh.',
+        day4Time: 'Afternoon', day4Title: 'Tasks under control', day4Desc: 'Your schedule is clear, and overdue work is visible — never lost.',
+        day5Time: 'Evening', day5Title: 'A peaceful close', day5Desc: 'Evening adhkar and your day in stats, ending content.',
         heroSecondary: "See what's new",
         heroBadgePrayer: 'Time for prayer',
         heroBadgePrayerSub: 'A calm adhan card',
-        heroBadgeFocus: 'Focus session',
+        heroBadgeFocus: 'Try a focus session',
         wnKicker: 'Big update',
         dlKicker: 'Start in a minute',
         how1Title: 'Download your build',
@@ -1217,6 +1291,31 @@
         const img = new Image();
         img.src = src;
       });
+    });
+
+    // Scroll reveal
+    document.documentElement.classList.add('js-anim');
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal:not(.in)').forEach((el) => revealIO.observe(el));
+
+    // Mini focus timer in the hero badge (real, working)
+    let miniLeft = 25 * 60, miniTimer = null;
+    const miniBtn = document.getElementById('miniTimerBtn');
+    const miniTime = document.getElementById('miniTimerTime');
+    function paintMini() {
+      const m = String(Math.floor(miniLeft / 60)).padStart(2, '0');
+      const s = String(miniLeft % 60).padStart(2, '0');
+      miniTime.textContent = m + ':' + s;
+    }
+    if (miniBtn) miniBtn.addEventListener('click', () => {
+      if (miniTimer) { clearInterval(miniTimer); miniTimer = null; return; }
+      if (miniLeft <= 0) miniLeft = 25 * 60;
+      miniTimer = setInterval(() => {
+        miniLeft -= 1; paintMini();
+        if (miniLeft <= 0) { clearInterval(miniTimer); miniTimer = null; announce('25:00'); }
+      }, 1000);
     });
 
     applyTheme(currentTheme);
