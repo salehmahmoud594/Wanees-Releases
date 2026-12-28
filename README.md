@@ -29,9 +29,9 @@
 
 ## 🌅 يومك مع ونيس · Your day with Wanees
 
-| الفجر 🌙 | الصبح 🎯 | استراحة ☕ | بعد الظهر ✅ | المساء 🤲 |
-| :---: | :---: | :---: | :---: | :---: |
-| بداية هادية<br>أذان وأذكار الصباح | تركيز عميق<br>بومودورو ومهام مرتبة | نفَس وقهوة<br>استراحات ذكية | مهام تحت السيطرة<br>المتأخر باين مش ضايع | خاتمة مطمئنة<br>أذكار المساء وإحصائياتك |
+| الفجر 🌙 | أول الشغل 🗓️ | تركيز عميق 🎯 | استراحة ☕ | حركة وجو 🏃 | آخر الليل 🌌 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| أذان وأذكار الصباح | جدول يومك ومهامك | بومودورو وأصوات تركيز | نفَس وقهوة | حركة وطقس | أذكار المساء وإحصائياتك |
 
 ## ⬇️ التحميل المباشر · Direct Downloads (`v3.3.1`)
 
@@ -40,7 +40,7 @@
 <!-- AUTO:DOWNLOADS:START -->
 | **Windows (Installer)** | [`Wanees-Setup-3.3.1.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-Setup-3.3.1.exe) | 120 MB |
 | **Windows (Portable)** | [`Wanees-V3.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3.exe) | 110 MB |
-| **macOS Universal (Apple Silicon + Intel)** | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3-universal.dmg) | 218 MB |
+| **macOS 13+ Universal (Apple Silicon + Intel)** | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3-universal.dmg) | 218 MB |
 <!-- AUTO:DOWNLOADS:END -->
 
 > **التشغيل لأول مرة · First launch**
@@ -78,7 +78,7 @@
 
 بياناتك بتفضل على جهازك: المهام والإحصائيات والإعدادات محفوظة **محليًا 100%**، من غير حسابات ولا تتبّع.
 
-الأساسيات تعمل **بدون إنترنت**، والاتصال اختياري بس لتحديث مواقيت الصلاة أو الطقس المباشر لو فعّلته بنفسك.
+الأساسيات تعمل **بدون إنترنت**، والاتصال اختياري بس لمواقيت الصلاة (Aladhan) أو الطقس المباشر (Open-Meteo) أو اكتشاف المدينة من عنوان IP لما تطلب ده بنفسك.
 
 *Your data stays on your device — no accounts, no tracking, works offline. Internet is optional, only for prayer-time refresh or live weather you turn on.*
 
@@ -93,7 +93,8 @@
 
 ---
 
-## 🗂️ بنية الريبو · Repository layout
+<details>
+<summary>🗂️ بنية الريبو · Repository layout</summary>
 
 ```
 index.html                  صفحة الهبوط
@@ -109,3 +110,9 @@ assets/fonts/               خط IBM Plex Sans Arabic
 ```
 
 الموقع والـREADME بيتحدثوا تلقائيًا مع كل إصدار جديد: النسخة وروابط التحميل والأحجام وبصمات SHA-256 و«الجديد في الإصدار».
+
+</details>
+
+---
+
+🐛 [بلّغ عن مشكلة أو اقترح فكرة · Report a problem or suggest an idea](https://github.com/salehmahmoud594/Wanees-Releases/issues)
