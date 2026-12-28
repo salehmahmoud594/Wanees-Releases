@@ -156,149 +156,54 @@ def set_copy_values(text, pairs):
 
 
 def update_index(text, rel, assets, items, highlights):
+    """New landing page: markers in index.html + app.js (handled in main)."""
     tag = rel["tag_name"]
-    by_kind = {a["kind"]: a for a in assets}
-    win = by_kind.get("installer") or by_kind.get("portable")
-    mac = by_kind.get("mac_universal") or by_kind.get("mac_arm64") or by_kind.get("mac_x64")
-
-    # Every vX.Y.Z mention on the page is the release version.
     text = re.sub(r"\bv\d+\.\d+\.\d+\b", tag, text)
-
-    # What's-new cards (Arabic is the static default; JS swaps via COPY).
-    cards = []
-    for i, item in enumerate(items, 1):
-        wide = i == 1 and len(items) >= 5
-        cls = "wide" if wide else ["has-art", "mint has-art", "warm has-art"][(i - 1) % 3]
-        icon = ICONS[(i - 1) % len(ICONS)]
-        art_cls = "wn-shot" if wide else "wn-art"
-        desc = (f'\n            <p data-i18n="wn{i}Desc">{html.escape(item["ar_desc"])}</p>'
-                if item["ar_desc"] or item["en_desc"] else "")
-        cards.append(
-            f'          <article class="wn-card {cls} reveal tilt">\n'
-            f'            <span class="wn-badge" data-i18n="wnBadge">جديد</span>\n'
-            f'            <span class="wn-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg></span>\n'
-            f'            <h3 data-i18n="wn{i}Title">{html.escape(item["ar_title"])}</h3>{desc}\n'
-            f'            <img class="{art_cls}" data-pic-src="{ART[(i - 1) % len(ART)]}" alt="" loading="lazy" decoding="async" aria-hidden="true" />\n'
-            f'          </article>')
-    text, n = re.subn(r'<div class="whatsnew-grid[^"]*">',
-                      f'<div class="whatsnew-grid wn-count-{min(len(items), 6)}">', text, count=1)
-    if n != 1:
-        raise SystemExit("whatsnew-grid element not found")
+    by_kind = {a["kind"]: a for a in assets}
+    kind_map = {"installer": "installer", "portable": "portable",
+                "mac": "mac_universal"}
+    for dl, kind in kind_map.items():
+        a = by_kind.get(kind) or (by_kind.get("mac_arm64") if dl == "mac" else None) \
+            or (by_kind.get("mac_x64") if dl == "mac" else None)
+        if not a:
+            continue
+        text, n = re.subn(r'(data-dl="' + dl + r'" href=")[^"]*(")',
+                          lambda m: m.group(1) + a["browser_download_url"] + m.group(2),
+                          text)
+        if n == 0:
+            raise SystemExit(f"download link marker not found: {dl}")
+        text = re.sub(r'(<small data-size="' + dl + r'">)[^<]*(</small>)',
+                      lambda m: m.group(1) + size_mb(a["size"]) + m.group(2), text)
+    lis = []
+    for i, item in enumerate(items[:3], 1):
+        ar = item["ar_title"] + (f' — {item["ar_desc"]}' if item["ar_desc"] else "")
+        lis.append(f'        <li data-i18n="wn{i}">{html.escape(ar)}</li>')
     text = replace_between(text, "<!-- AUTO:WHATSNEW:START -->",
                            "<!-- AUTO:WHATSNEW:END -->",
-                           "\n" + "\n".join(cards) + "\n          ", "whatsnew cards")
-
-    for lang in ("ar", "en"):
-        entries = []
-        for i, item in enumerate(items, 1):
-            entries.append(
-                f'        wn{i}Title: {json.dumps(item[lang + "_title"], ensure_ascii=False)},')
-            entries.append(
-                f'        wn{i}Desc: {json.dumps(item[lang + "_desc"], ensure_ascii=False)},')
-        text = replace_between(text, f"// AUTO:WN:{lang.upper()}:START",
-                               f"// AUTO:WN:{lang.upper()}:END",
-                               "\n" + "\n".join(entries) + "\n        ",
-                               f"whatsnew copy {lang}")
-
-    # All-downloads list + SHA-256 list.
-    rows = []
-    for a in assets:
-        meta = KINDS[a["kind"]]
-        rows.append(
-            f'            <a class="mini-dl" href="{a["browser_download_url"]}">\n'
-            f'              <div><strong data-i18n="{meta["key"]}">{html.escape(meta["ar"])}</strong>'
-            f'<small>{html.escape(a["name"])}</small></div>\n'
-            f'              <span class="mini-dl-size">{size_mb(a["size"])}</span>\n'
-            f'            </a>')
-    text = replace_between(text, "<!-- AUTO:DOWNLOADS:START -->",
-                           "<!-- AUTO:DOWNLOADS:END -->",
-                           "\n" + "\n".join(rows) + "\n            ", "downloads list")
-
+                           "\n" + "\n".join(lis) + "\n        ", "whatsnew list")
     sha_rows = []
     for a in assets:
         digest = (a.get("digest") or "").removeprefix("sha256:")
         if not digest:
             continue
         sha_rows.append(
-            f'            <div class="sha-row"><div class="sha-meta">'
-            f'<span class="sha-name">{html.escape(a["name"])}</span>'
-            f'<span class="sha-hash">{digest}</span></div>'
-            f'<button class="copy-btn" type="button" data-copy="{digest}" '
+            f'      <div class="sha-row"><span class="sha-name">{html.escape(a["name"])}</span>'
+            f'<code>{digest}</code>'
+            f'<button type="button" class="copy-btn" data-copy="{digest}" '
             f'data-i18n="copyBtn">نسخ</button></div>')
-    text = replace_between(text, "<!-- AUTO:SHA:START -->", "<!-- AUTO:SHA:END -->",
-                           "\n" + "\n".join(sha_rows) + "\n            ", "sha list")
+    text = replace_between(text, "<!-- AUTO:SHA:START -->",
+                           "<!-- AUTO:SHA:END -->",
+                           "\n" + "\n".join(sha_rows) + "\n      ", "sha list")
+    return text
 
-    # Primary download assets used by renderPrimaryDownloadCard().
-    assets_js = json.dumps(
-        {"winPrimary": win["name"] if win else "",
-         "macPrimary": mac["name"] if mac else ""}, ensure_ascii=False)
-    text, n = re.subn(r"const RELEASE_ASSETS = \{[^}]*\}; // AUTO:ASSETS",
-                      f"const RELEASE_ASSETS = {assets_js}; // AUTO:ASSETS", text)
-    if n != 1:
-        raise SystemExit("RELEASE_ASSETS marker not found")
 
-    # Copy that depends on which assets exist.
-    ar_names = "، ".join(KINDS[a["kind"]]["short_ar"] for a in assets)
-    en_names = ", ".join(KINDS[a["kind"]]["short_en"] for a in assets)
-    pairs = {
-        "wnKicker": ((highlights or {}).get("kicker_ar", "أحدث إصدار"),
-                     (highlights or {}).get("kicker_en", "Latest release")),
-        "wnSub": ((highlights or {}).get(
-                      "sub_ar", " · ".join(i["ar_title"] for i in items[:3]) + "."),
-                  (highlights or {}).get(
-                      "sub_en", " · ".join(i["en_title"] for i in items[:3]) + ".")),
-        "dlSub": (f"اختار نسختك ({ar_names}) وابدأ في دقيقة — ومعاك خطوات التشغيل لأول مرة وبصمات التحقق SHA-256 لو حبيت تطمّن.",
-                  f"Pick your build ({en_names}) and start in a minute — with first-launch steps and SHA-256 hashes below whenever you want them."),
-    }
-    if win:
-        installer = win["kind"] == "installer"
-        pairs["heroCtaWin"] = (
-            f'تحميل لـ <bdi>Windows</bdi> (<bdi>{size_mb(win["size"])}</bdi>)',
-            f'Download for Windows ({size_mb(win["size"])})')
-        pairs["winCardSub"] = (
-            "مثبّت قياسي لـ Windows 10 و Windows 11 (64-bit) — تثبيت لكل مستخدم من غير صلاحيات مسؤول، والنسخة المحمولة موجودة في كل الملفات تحت."
-            if installer else
-            "نسخة محمولة لـ Windows 10 و Windows 11 (64-bit) — شغّلها على طول من غير تثبيت ولا صلاحيات مسؤول.",
-            "Standard per-user installer for Windows 10 & Windows 11 (64-bit) — no admin rights needed, with a portable build in all downloads below."
-            if installer else
-            "Portable build for Windows 10 & Windows 11 (64-bit) — run it directly, no installation or admin rights.")
-        pairs["winCardBtn1"] = (
-            f'<span>تحميل {"المثبّت" if installer else "النسخة المحمولة"} (<bdi>{size_mb(win["size"])}</bdi>)</span>',
-            f'Download {"Installer" if installer else "Portable"} ({size_mb(win["size"])})')
-        pairs["winCardHelper"] = (
-            f'ملف واحد {win["name"]} — نزّله وثبّته في دقيقة.' if installer else
-            f'ملف واحد {win["name"]} — نزّله وشغّله مباشرة.',
-            f'One file, {win["name"]} — download and install in a minute.' if installer else
-            f'One file, {win["name"]} — download and run it directly.')
-    if mac:
-        universal = mac["kind"] == "mac_universal"
-        pairs["heroCtaMac"] = (
-            f'تحميل لـ <bdi>macOS</bdi> (<bdi>{size_mb(mac["size"])}</bdi>)',
-            f'Download for macOS ({size_mb(mac["size"])})')
-        pairs["macCardTitle"] = (
-            "ونيس لنظام macOS (Universal)" if universal else "ونيس لنظام macOS",
-            "Wanees for macOS (Universal)" if universal else "Wanees for macOS")
-        pairs["macCardSub"] = (
-            "ملف واحد يعمل على Apple Silicon وIntel معًا." if universal else
-            "اسحب Wanees إلى Applications وشغّله.",
-            "One file that runs on both Apple Silicon and Intel." if universal else
-            "Drag Wanees to Applications and open it.")
-        pairs["macCardBtn1"] = (
-            f'<span>تحميل <bdi>{"Universal DMG" if universal else "DMG"}</bdi> (<bdi>{size_mb(mac["size"])}</bdi>)</span>',
-            f'Download {"Universal DMG" if universal else "DMG"} ({size_mb(mac["size"])})')
-        pairs["macCardHelper"] = (
-            f'مش محتاج تعرف نوع المعالج — نفس الملف {mac["name"]} بيشتغل على كل أجهزة Mac المدعومة.'
-            if universal else f'ملف واحد {mac["name"]} — اسحبه إلى Applications.',
-            f'No need to check your chip — the same {mac["name"]} works on every supported Mac.'
-            if universal else f'One file, {mac["name"]} — drag it to Applications.')
-    # Static Arabic defaults (shown before JS runs) match the COPY values.
-    for key in ("wnKicker", "wnSub", "dlSub"):
-        text, n = re.subn(r'(<[^>]*data-i18n="' + key + r'"[^>]*>).*?(</)',
-                          lambda m: m.group(1) + html.escape(pairs[key][0]) + m.group(2),
-                          text, count=1, flags=re.S)
-        if n != 1:
-            raise SystemExit(f"static {key} element not found")
-    return set_copy_values(text, pairs)
+def update_app_js(text, rel, items):
+    entries = []
+    for i, item in enumerate(items[:3], 1):
+        en = item["en_title"] + (f' — {item["en_desc"]}' if item["en_desc"] else "")
+        entries.append(f'  wn{i}: {json.dumps(en, ensure_ascii=False)},')
+    return replace_between(text, "/* AUTO:WN:START */", "/* AUTO:WN:END */",
+                           "\n" + "\n".join(entries) + "\n  ", "whatsnew en")
 
 
 def update_readme(text, rel, assets, items):
@@ -366,6 +271,7 @@ def main():
     items = highlights["items"] if highlights else parse_whats_new(rel.get("body"), rel["tag_name"])
 
     for name, fn in (("index.html", lambda t: update_index(t, rel, assets, items, highlights)),
+                     ("app.js", lambda t: update_app_js(t, rel, items)),
                      ("README.md", lambda t: update_readme(t, rel, assets, items))):
         path = ROOT / name
         old = path.read_text(encoding="utf-8")

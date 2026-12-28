@@ -21,9 +21,9 @@
 ## ✨ إيه الجديد في `v3.3.1`؟ · What's new
 
 <!-- AUTO:WHATSNEW:START -->
-- ✨ **خمس تشكيلات ملابس بمعاينة فورية** — Try the new clothing presets and see Wanees update live before you settle on a look.
-- 🎨 **مشاهد ومطر وسحب معاد تصميمها** — Refreshed scenes, rain, clouds, display and break controls for a calmer, prettier day.
-- 🛠️ **حفظ أثبت… واستعادة بعد السكون** — Your custom avatar persists reliably, and Wanees recovers its state after your device wakes.
+- ✨ **خمس تشكيلات ملابس بمعاينة فورية** — Five clothing presets and live previews
+- 🎨 **تحسين المشاهد والمطر والسحب والعرض والاستراحات** — Redesigned scenes, rain, clouds, display and break controls
+- 🛠️ **تحسين حفظ الصورة واستعادة الحالة بعد السكون** — Improved custom avatar persistence and wake recovery
 <!-- AUTO:WHATSNEW:END -->
 
 ## 🌅 يومك مع ونيس · Your day with Wanees
