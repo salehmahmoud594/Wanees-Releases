@@ -198,6 +198,7 @@ def update_index(text, rel, assets, items, highlights):
 
 
 def update_app_js(text, rel, items):
+    text = re.sub(r"\bv\d+\.\d+\.\d+\b", rel["tag_name"], text)
     entries = []
     for i, item in enumerate(items[:3], 1):
         en = item["en_title"] + (f' — {item["en_desc"]}' if item["en_desc"] else "")
@@ -218,13 +219,13 @@ def update_readme(text, rel, assets, items):
                            "<!-- AUTO:WHATSNEW:END -->",
                            "\n" + "\n".join(bullets) + "\n", "readme whatsnew")
 
-    rows = [f'| **{KINDS[a["kind"]]["readme"]}** | [`{a["name"]}`]({a["browser_download_url"]}) | {size_mb(a["size"])} |'
+    rows = ["| Platform | Download | Size |", "| :--- | :--- | ---: |"] + [f'| **{KINDS[a["kind"]]["readme"]}** | [`{a["name"]}`]({a["browser_download_url"]}) | {size_mb(a["size"])} |'
             for a in assets]
     text = replace_between(text, "<!-- AUTO:DOWNLOADS:START -->",
                            "<!-- AUTO:DOWNLOADS:END -->",
                            "\n" + "\n".join(rows) + "\n", "readme downloads")
 
-    sha_rows = []
+    sha_rows = ["| File | SHA-256 |", "| :--- | :--- |"]
     for a in assets:
         digest = (a.get("digest") or "").removeprefix("sha256:")
         if digest:
@@ -267,6 +268,15 @@ def main():
     if not assets:
         raise SystemExit(f'no downloadable assets on {rel["tag_name"]}; refusing to update')
 
+    tag = rel["tag_name"]
+    expected = {f"Wanees-Setup-{tag[1:]}.exe", "Wanees-V3.exe", "Wanees-V3-universal.dmg"}
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag) or {a["name"] for a in assets} != expected:
+        raise SystemExit("Incomplete or unsupported release. Keeping the previous site.")
+    for asset in assets:
+        url = f"https://github.com/{args.repo}/releases/download/{tag}/{asset['name']}"
+        if (asset["browser_download_url"] != url or asset["size"] <= 0
+                or not re.fullmatch(r"sha256:[a-f0-9]{64}", asset.get("digest") or "")):
+            raise SystemExit("Unverified asset. Keeping the previous site.")
     highlights = load_highlights(rel["tag_name"])
     items = highlights["items"] if highlights else parse_whats_new(rel.get("body"), rel["tag_name"])
 

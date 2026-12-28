@@ -1,1 +1,27 @@
-{"items":[{"ar_desc":"جرّب تشكيلات الملابس الجديدة وشوف شكل ونيس مباشرةً قبل ما تثبّت اختيارك.","ar_title":"خمس تشكيلات ملابس بمعاينة فورية","en_desc":"Try the new clothing presets and see Wanees update live before you settle on a look.","en_title":"Five clothing presets, live previews"},{"ar_desc":"تحسينات في المشاهد والمطر والسحب والعرض وأدوات التحكم في الاستراحات، عشان يومك يفضل هادي وجميل.","ar_title":"مشاهد ومطر وسحب معاد تصميمها","en_desc":"Refreshed scenes, rain, clouds, display and break controls for a calmer, prettier day.","en_title":"Redesigned scenes, rain and clouds"},{"ar_desc":"صورتك المخصصة بتفضل محفوظة، وونيس بيرجع لحالته بثبات بعد ما الجهاز يصحى من السكون.","ar_title":"حفظ أثبت… واستعادة بعد السكون","en_desc":"Your custom avatar persists reliably, and Wanees recovers its state after your device wakes.","en_title":"Avatar kept, wake recovery steadier"}],"kicker_ar":"ملابس ومشاهد أجمل","kicker_en":"New outfits, richer scenes","sub_ar":"خمس تشكيلات ملابس بمعاينة فورية، ومشاهد ومطر وسحب معاد تصميمها، وحفظ أثبت لصورتك وحالتك بعد سكون الجهاز.","sub_en":"Five clothing presets with live previews, redesigned scenes, rain and clouds, and steadier avatar persistence and wake recovery.","tag":"v3.3.1"}
+{
+  "items": [
+    {
+      "ar_desc": "جرّب تشكيلات الملابس الجديدة وشوف شكل ونيس مباشرةً قبل ما تثبّت اختيارك.",
+      "ar_title": "خمس تشكيلات ملابس بمعاينة فورية",
+      "en_desc": "Try the new clothing presets and see Wanees update live before you settle on a look.",
+      "en_title": "Five clothing presets, live previews"
+    },
+    {
+      "ar_desc": "اختار المشهد ونشاط الاستراحة من المعاينة الجديدة.",
+      "ar_title": "رسومات جديدة للسحب والمطر وتحسين اختيارات الاستراحة",
+      "en_desc": "Preview new rain and cloud artwork and choose your break activities.",
+      "en_title": "Redesigned scenes, rain and clouds"
+    },
+    {
+      "ar_desc": "صورتك المخصصة بتفضل محفوظة، وونيس بيرجع لحالته بثبات بعد ما الجهاز يصحى من السكون.",
+      "ar_title": "حفظ الصورة الشخصية واستعادة الحالة بعد السكون",
+      "en_desc": "Your custom photo stays in place after you change colors or wake your computer.",
+      "en_title": "Avatar kept, wake recovery steadier"
+    }
+  ],
+  "kicker_ar": "ملابس ومشاهد أجمل",
+  "kicker_en": "New outfits, richer scenes",
+  "sub_ar": "خمس تشكيلات ملابس بمعاينة فورية، ومشاهد ومطر وسحب معاد تصميمها، وحفظ أثبت لصورتك وحالتك بعد سكون الجهاز.",
+  "sub_en": "Five clothing presets with live previews, redesigned scenes, rain and clouds, and steadier avatar persistence and wake recovery.",
+  "tag": "v3.3.1"
+}
