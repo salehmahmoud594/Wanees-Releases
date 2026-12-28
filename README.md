@@ -1,62 +1,61 @@
-<p align="center"><img src="assets/wanees-logo.png" width="120" alt="Wanees Logo"></p>
+<p align="center"><img src="assets/wanees-logo.png" width="88" alt="ونيس"></p>
 
-# ونيس · Wanees
+<h1 align="center">ونيس · Wanees</h1>
+<p align="center">رفيق صغير لسطح مكتبك يركّز معاك ويفكّرك بالراحة والصلاة.</p>
+<p align="center">A desktop companion for focus, tasks, breaks and prayer reminders.</p>
+<p align="center"><a href="https://salehmahmoud594.github.io/Wanees-Releases/">جرّب دقيقة تركيز في المتصفح · Try the live demo</a> · <a href="https://github.com/salehmahmoud594/Wanees-Releases/releases">كل الإصدارات · Releases</a></p>
 
-### ونيس جنبك… عشان تركيزك يفضل هادي ويومك ماشي
+## التحميل · Download v3.3.1
 
-**A friendly desktop companion for calmer focus and a day that flows.**
+اختار **Installer** لو هتستخدم ونيس كل يوم على ويندوز، أو **Portable** للتشغيل من غير تثبيت. على ماك، ملف **Universal** مناسب لأجهزة Intel وApple Silicon بنظام macOS 13 أو أحدث.
 
-رفيق صغير لطيف يعيش على سطح مكتبك: يركّز معاك، يرتّب مهامك، ويفكّرك بالصلاة والأذكار — بهدوء، من غير ما يشتّتك.
-
-### 🌐 [افتح موقع ونيس · Open the Wanees Website →](https://salehmahmoud594.github.io/Wanees-Releases/)
-
-الموقع رحلة تفاعلية من الفجر لآخر الليل: جولة في شاشات التطبيق، تجارب حية للمؤقّت والأذكار والأصوات، وتخصيص ملابس ونيس بنفس كود التطبيق. عربي وإنجليزي، فاتح وداكن.
-
-[![Latest Release](https://img.shields.io/badge/Release-v3.3.1-d95d26?style=for-the-badge)](https://github.com/salehmahmoud594/Wanees-Releases/releases/latest)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS-17573f?style=for-the-badge)](https://salehmahmoud594.github.io/Wanees-Releases/)
-
-![واجهة ونيس الرئيسية](assets/screens/home-light.png)
-
----
-
-## ✨ إيه الجديد في `v3.3.1`؟ · What's new
-
-<!-- AUTO:WHATSNEW:START -->
-- ✨ **خمس تشكيلات ملابس بمعاينة فورية** — Five clothing presets and live previews
-- 🎨 **تحسين المشاهد والمطر والسحب والعرض والاستراحات** — Redesigned scenes, rain, clouds, display and break controls
-- 🛠️ **تحسين حفظ الصورة واستعادة الحالة بعد السكون** — Improved custom avatar persistence and wake recovery
-<!-- AUTO:WHATSNEW:END -->
-
-## 🌅 يومك مع ونيس · Your day with Wanees
-
-| الفجر 🌙 | أول الشغل 🗓️ | تركيز عميق 🎯 | استراحة ☕ | حركة وجو 🏃 | آخر الليل 🌌 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| أذان وأذكار الصباح | جدول يومك ومهامك | بومودورو وأصوات تركيز | نفَس وقهوة | حركة وطقس | أذكار المساء وإحصائياتك |
-
-## ⬇️ التحميل المباشر · Direct Downloads (`v3.3.1`)
-
-| Platform | File | Size |
-| :--- | :--- | :--- |
 <!-- AUTO:DOWNLOADS:START -->
+| Platform | Download | Size |
+| :--- | :--- | ---: |
 | **Windows (Installer)** | [`Wanees-Setup-3.3.1.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-Setup-3.3.1.exe) | 120 MB |
 | **Windows (Portable)** | [`Wanees-V3.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3.exe) | 110 MB |
-| **macOS 13+ Universal (Apple Silicon + Intel)** | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3-universal.dmg) | 218 MB |
+| **macOS Universal (Apple Silicon + Intel)** | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3-universal.dmg) | 218 MB |
 <!-- AUTO:DOWNLOADS:END -->
 
-> **التشغيل لأول مرة · First launch**
->
-> - **Windows:** نسخ Windows غير موقّعة بشهادة تجارية، فممكن SmartScreen يظهر — اختار **More info → Run anyway**.
-> - **macOS:** اسحب **Wanees** إلى **Applications** وافتحه مرة واحدة، وبعدين **System Settings ← Privacy & Security ← Open Anyway**. على macOS 13 و14: كليك يمين على التطبيق واختار **Open**.
+[افحص الملف محليًا في المتصفح · Verify your download](https://salehmahmoud594.github.io/Wanees-Releases/#verify)
 
-**🔐 التحقق من سلامة الملفات (SHA-256)**
+<details>
+<summary>بصمات الملفات وطريقة مقارنتها · SHA-256 checksums</summary>
 
+<!-- AUTO:SHA:START -->
 | File | SHA-256 |
 | :--- | :--- |
-<!-- AUTO:SHA:START -->
 | `Wanees-Setup-3.3.1.exe` | `0b3180249aa942b6ab600f908d57a8507daa3b0295a9b1b52e1186df0a1c6b82` |
 | `Wanees-V3.exe` | `bf2964fe11e1a9a35607ca2ebee11d2b14d6f3ef6d0ef3e9c1f9ac9f280fafde` |
 | `Wanees-V3-universal.dmg` | `c6a08aad35b12c468d3de6e41a1939d2479f939cae221bb791e308e267112769` |
 <!-- AUTO:SHA:END -->
+
+من مجلد التحميل شغّل `Get-FileHash .\Wanees-V3.exe` في PowerShell للنسخة المحمولة، أو `shasum -a 256 Wanees-V3-universal.dmg` في Terminal على ماك. قارن الناتج كاملًا بسطر الملف. لو مختلف، ما تفتحش الملف.
+
+</details>
+
+**أول تشغيل** على ماك اسحب ونيس إلى Applications وأخرج القرص قبل الفتح. راجع [ملاحظات التوقيع للإصدار الحالي](https://github.com/salehmahmoud594/Wanees-Releases/releases/latest) و[دليل Apple](https://support.apple.com/102445) لو ظهر تحذير. على ويندوز قد يظهر SmartScreen للملفات غير الموقّعة.
+
+**First launch** Drag the Mac app into Applications, eject the disk, then open it. Check the release notes for signing status. If the file or its source looks unfamiliar, stop before opening it.
+
+## الجديد · What’s new in v3.3.1
+
+<!-- AUTO:WHATSNEW:START -->
+- ✨ **خمس تشكيلات ملابس بمعاينة فورية** — Try the new clothing presets and see Wanees update live before you settle on a look.
+- 🎨 **رسومات جديدة للسحب والمطر وتحسين اختيارات الاستراحة** — Preview new rain and cloud artwork and choose your break activities.
+- 🛠️ **حفظ الصورة الشخصية واستعادة الحالة بعد السكون** — Your custom photo stays in place after you change colors or wake your computer.
+<!-- AUTO:WHATSNEW:END -->
+
+## أول جلسة مع ونيس · Your first session
+
+1. اكتب مهمة واحدة في جدول اليوم وحدّد وقتها.
+2. ابدأ جلسة تركيز، وجرّب صوت المطر لو بتحب تشتغل على صوت هادي.
+3. اختار نشاط للاستراحة، وراجع وقت التركيز في الإحصائيات بعد الجلسة.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/home-dark.png">
+  <img src="assets/screens/home-light.png" alt="شاشة ونيس الرئيسية · Wanees dashboard">
+</picture>
 
 ## 🖼️ شوف ونيس من جوّه · Take a look inside
 
@@ -66,53 +65,14 @@
 | **الصلاة والأذكار** | **الإحصائيات والهدف اليومي** |
 | ![الصلاة والأذكار في ونيس](assets/screens/spirit-light.png) | ![إحصائيات ونيس](assets/screens/stats-demo.png) |
 
-## 💚 ليه ونيس؟ · Why Wanees
+## الخصوصية · Privacy
 
-- 🎯 **تركيز من غير ضغط** — جلسات بومودورو مخصّصة، أصوات تركيز محلية، ووضع عدم إزعاج.
-- 🗓️ **يومك مرسوم قدامك** — جدول مهام بالسحب والإفلات، ومواقيت الصلاة جوه يومك.
-- 🤲 **روحانيات بهدوء** — أذان، أذكار صباح ومساء، ومسبحة تفاعلية بفقاعات هادئة.
-- 📊 **تقدمك باين** — هدف يومي، سلسلة التزام، ومقارنة أسبوعية محفوظة محليًا.
-- ⌨️ **اختصارات سريعة** — `Ctrl + Alt + W` إظهار/إخفاء، `Ctrl + Space` تشغيل/إيقاف المؤقت، `Ctrl + Enter` مهمة جديدة.
+مهامك وإعداداتك وإحصائياتك محفوظة على جهازك. المؤقّت والمهام بيشتغلوا من غير إنترنت. تحديث الطقس ومواقيت الصلاة وتحديد المدينة تلقائيًا بيستخدموا خدمات خارجية عند تشغيلهم.
 
-## 🔒 الخصوصية · Privacy
+Your tasks, preferences and statistics stay on your device. Focus sessions and tasks work offline. Optional weather, prayer-time updates and city detection use online services.
 
-بياناتك بتفضل على جهازك: المهام والإحصائيات والإعدادات محفوظة **محليًا 100%**، من غير حسابات ولا تتبّع.
+## محتاج مساعدة؟ · Support
 
-الأساسيات تعمل **بدون إنترنت**، والاتصال اختياري بس لمواقيت الصلاة (Aladhan) أو الطقس المباشر (Open-Meteo) أو اكتشاف المدينة من عنوان IP لما تطلب ده بنفسك.
+[بلّغ عن مشكلة أو اقترح ميزة](https://github.com/salehmahmoud594/Wanees-Releases/issues/new). اكتب إصدار ونيس ونظام التشغيل وخطوات تكرار المشكلة. اخفِ أي أسماء أو مهام خاصة قبل إرفاق صورة.
 
-*Your data stays on your device — no accounts, no tracking, works offline. Internet is optional, only for prayer-time refresh or live weather you turn on.*
-
----
-
-**جاهز تخلي يومك أهدى وأرتب؟**
-
-[حمّل ونيس v3.3.1 مجانًا →](https://salehmahmoud594.github.io/Wanees-Releases/)
-
-© 2026 ونيس (Wanees)
-
-
----
-
-<details>
-<summary>🗂️ بنية الريبو · Repository layout</summary>
-
-```
-index.html                  صفحة الهبوط
-assets/css/styles.css       تنسيقات الموقع
-assets/js/app.js            منطق الصفحة والتجارب التفاعلية
-assets/js/audio-v3.js       محرك أصوات التركيز (نفس كود التطبيق)
-assets/js/wardrobe.js       إكسسوارات ونيس (نفس كود التطبيق)
-assets/js/avatar-rig.js     تلوين الملابس (نفس كود التطبيق)
-assets/scene-*.webp         مشاهد ونيس المتحركة
-assets/screens/             لقطات التطبيق
-assets/fonts/               خط IBM Plex Sans Arabic
-.github/scripts/            تحديث الموقع والـREADME تلقائيًا مع كل إصدار
-```
-
-الموقع والـREADME بيتحدثوا تلقائيًا مع كل إصدار جديد: النسخة وروابط التحميل والأحجام وبصمات SHA-256 و«الجديد في الإصدار».
-
-</details>
-
----
-
-🐛 [بلّغ عن مشكلة أو اقترح فكرة · Report a problem or suggest an idea](https://github.com/salehmahmoud594/Wanees-Releases/issues)
+This repository hosts the download site and release files. GitHub’s automatic source archives contain the website. Choose an EXE or DMG above for the desktop app.
