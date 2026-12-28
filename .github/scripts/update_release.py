@@ -271,7 +271,7 @@ def main():
     items = highlights["items"] if highlights else parse_whats_new(rel.get("body"), rel["tag_name"])
 
     for name, fn in (("index.html", lambda t: update_index(t, rel, assets, items, highlights)),
-                     ("app.js", lambda t: update_app_js(t, rel, items)),
+                     ("assets/js/app.js", lambda t: update_app_js(t, rel, items)),
                      ("README.md", lambda t: update_readme(t, rel, assets, items))):
         path = ROOT / name
         old = path.read_text(encoding="utf-8")

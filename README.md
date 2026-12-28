@@ -8,11 +8,12 @@
 
 رفيق صغير لطيف يعيش على سطح مكتبك: يركّز معاك، يرتّب مهامك، ويفكّرك بالصلاة والأذكار — بهدوء، من غير ما يشتّتك.
 
-### 🌐 [افتح صفحة التحميل التفاعلية · Open the Download Page →](https://salehmahmoud594.github.io/Wanees-Releases/)
+### 🌐 [افتح موقع ونيس · Open the Wanees Website →](https://salehmahmoud594.github.io/Wanees-Releases/)
+
+الموقع رحلة تفاعلية من الفجر لآخر الليل: جولة في شاشات التطبيق، تجارب حية للمؤقّت والأذكار والأصوات، وتخصيص ملابس ونيس بنفس كود التطبيق. عربي وإنجليزي، فاتح وداكن.
 
 [![Latest Release](https://img.shields.io/badge/Release-v3.3.1-d95d26?style=for-the-badge)](https://github.com/salehmahmoud594/Wanees-Releases/releases/latest)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS-17573f?style=for-the-badge)](https://salehmahmoud594.github.io/Wanees-Releases/)
-[![License](https://img.shields.io/badge/License-MIT-e9b44c?style=for-the-badge)](#-الخصوصية--privacy)
 
 ![واجهة ونيس الرئيسية](assets/screens/home-light.png)
 
@@ -45,11 +46,7 @@
 > **التشغيل لأول مرة · First launch**
 >
 > - **Windows:** نسخ Windows غير موقّعة بشهادة تجارية، فممكن SmartScreen يظهر — اختار **More info → Run anyway**.
-> - **macOS:** اسحب **Wanees** إلى **Applications**، ثم كليك يمين → **Open**. ولو Gatekeeper منعه، نفّذ مرة واحدة في Terminal:
->
-> ```bash
-> xattr -cr /Applications/Wanees.app
-> ```
+> - **macOS:** اسحب **Wanees** إلى **Applications** وافتحه مرة واحدة، وبعدين **System Settings ← Privacy & Security ← Open Anyway**. على macOS 13 و14: كليك يمين على التطبيق واختار **Open**.
 
 **🔐 التحقق من سلامة الملفات (SHA-256)**
 
@@ -91,4 +88,24 @@
 
 [حمّل ونيس v3.3.1 مجانًا →](https://salehmahmoud594.github.io/Wanees-Releases/)
 
-© 2026 ونيس (Wanees) · ترخيص MIT
+© 2026 ونيس (Wanees)
+
+
+---
+
+## 🗂️ بنية الريبو · Repository layout
+
+```
+index.html                  صفحة الهبوط
+assets/css/styles.css       تنسيقات الموقع
+assets/js/app.js            منطق الصفحة والتجارب التفاعلية
+assets/js/audio-v3.js       محرك أصوات التركيز (نفس كود التطبيق)
+assets/js/wardrobe.js       إكسسوارات ونيس (نفس كود التطبيق)
+assets/js/avatar-rig.js     تلوين الملابس (نفس كود التطبيق)
+assets/scene-*.webp         مشاهد ونيس المتحركة
+assets/screens/             لقطات التطبيق
+assets/fonts/               خط IBM Plex Sans Arabic
+.github/scripts/            تحديث الموقع والـREADME تلقائيًا مع كل إصدار
+```
+
+الموقع والـREADME بيتحدثوا تلقائيًا مع كل إصدار جديد: النسخة وروابط التحميل والأحجام وبصمات SHA-256 و«الجديد في الإصدار».
