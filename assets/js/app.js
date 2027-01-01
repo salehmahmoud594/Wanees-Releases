@@ -25,7 +25,7 @@ const EN = {
   verifyBtn:'Choose an EXE or DMG',
   skip: 'Skip to content', navDay: 'Your day with Wanees', navShots: 'Screenshots',
   navLooks: 'Try outfits', navPrivacy: 'Privacy', navFaq: 'FAQ', download: 'Get Wanees',
-  eyebrow: 'A desktop focus companion · v3.3.1',
+  eyebrow: 'A desktop focus companion · v3.3.2',
   title: 'Your day has a companion.',
   pitch: "Pick a task and start the timer. Wanees sits beside your work and reminds you when it’s time for a break or prayer.",
   dlWin: 'Download for Windows', dlMac: 'Download for Mac',
@@ -110,7 +110,7 @@ const EN = {
   gHoodie: 'Hoodie', gPants: 'Pants', gShoes: 'Shoes',
   vmFull: 'Full scene', vmMinimal: 'Photo & counter', vmAvatar: 'Character only',
   lookOriginal: 'Original', lookCoast: 'Coast', lookForest: 'Forest', lookSunset: 'Sunset', lookLilac: 'Lilac',
-  wnTitle: "What's new in v3.3.1",
+  wnTitle: "What's new in v3.3.2",
   /* AUTO:WN:START */
   wn1: "Five clothing presets, live previews — Try the new clothing presets and see Wanees update live before you settle on a look.",
   wn2: "Redesigned scenes, rain and clouds — Preview new rain and cloud artwork and choose your break activities.",

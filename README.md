@@ -5,46 +5,44 @@
 <p align="center">A desktop companion for focus, tasks, breaks and prayer reminders.</p>
 <p align="center"><a href="https://salehmahmoud594.github.io/Wanees-Releases/">جرّب دقيقة تركيز في المتصفح · Try the live demo</a> · <a href="https://github.com/salehmahmoud594/Wanees-Releases/releases">كل الإصدارات · Releases</a></p>
 
-## التحميل · Download v3.3.1
+## التحميل · Download
 
-اختار **Installer** لو هتستخدم ونيس كل يوم على ويندوز، أو **Portable** للتشغيل من غير تثبيت. على ماك، ملف **Universal** مناسب لأجهزة Intel وApple Silicon بنظام macOS 13 أو أحدث.
+اختار المنتج والصيغة المناسبة. · Choose the product and format you use.
 
 <!-- AUTO:DOWNLOADS:START -->
-| Platform | Download | Size |
-| :--- | :--- | ---: |
-| **Windows (Installer)** | [`Wanees-Setup-3.3.1.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-Setup-3.3.1.exe) | 120 MB |
-| **Windows (Portable)** | [`Wanees-V3.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3.exe) | 110 MB |
-| **macOS Universal (Apple Silicon + Intel)** | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.1/Wanees-V3-universal.dmg) | 218 MB |
+| Product | Format | Download | Size |
+| :--- | :--- | :--- | :--- |
+| Wanees | Windows Setup | [`Wanees-Setup-3.3.2.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-Setup-3.3.2.exe) | 119.6 MiB |
+| Wanees | Windows Portable | [`Wanees-V3.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-V3.exe) | 109.9 MiB |
+| Wanees | macOS Universal | [`Wanees-V3-universal.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-V3-universal.dmg) | 218.4 MiB |
+| Wanees Mini | Windows Setup | [`Wanees-Mini-Setup-0.1.7.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-Mini-Setup-0.1.7.exe) | 118.2 MiB |
+| Wanees Mini | Windows Portable | [`Wanees-Mini-Portable-0.1.7.exe`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-Mini-Portable-0.1.7.exe) | 108.2 MiB |
+| Wanees Mini | macOS Universal | [`Wanees-Mini-Universal-0.1.7.dmg`](https://github.com/salehmahmoud594/Wanees-Releases/releases/download/v3.3.2/Wanees-Mini-Universal-0.1.7.dmg) | 217.4 MiB |
 <!-- AUTO:DOWNLOADS:END -->
 
-[افحص الملف محليًا في المتصفح · Verify your download](https://salehmahmoud594.github.io/Wanees-Releases/#verify)
-
 <details>
-<summary>بصمات الملفات وطريقة مقارنتها · SHA-256 checksums</summary>
+<summary>بصمات SHA-256 · Checksums</summary>
 
 <!-- AUTO:SHA:START -->
 | File | SHA-256 |
 | :--- | :--- |
-| `Wanees-Setup-3.3.1.exe` | `0b3180249aa942b6ab600f908d57a8507daa3b0295a9b1b52e1186df0a1c6b82` |
-| `Wanees-V3.exe` | `bf2964fe11e1a9a35607ca2ebee11d2b14d6f3ef6d0ef3e9c1f9ac9f280fafde` |
-| `Wanees-V3-universal.dmg` | `c6a08aad35b12c468d3de6e41a1939d2479f939cae221bb791e308e267112769` |
+| `Wanees-Setup-3.3.2.exe` | `6f0af73f2c8ec184bf2706052a77f640e5eecb4b590cf1f538d75268f765f9d1` |
+| `Wanees-V3.exe` | `700e799287a14f82f9ad3ad4bdde672f742e73d3cbc555ed93a4f9bbe33ee677` |
+| `Wanees-V3-universal.dmg` | `23af6729186946cf65c9cc1ec69818a0fb6148c829982682794d7684772d934e` |
+| `Wanees-Mini-Setup-0.1.7.exe` | `df931eee141e2404046579fedca5302f1af89c5900f2a5f537026fefb6d67acd` |
+| `Wanees-Mini-Portable-0.1.7.exe` | `5e567bc6f8a391f75e2c3b6076e1dad4c7945054aba80f32b329b7f6b8be3da2` |
+| `Wanees-Mini-Universal-0.1.7.dmg` | `5edefa5ffe12a9124db5c55b6c656acd2fb96f6c6e9c67d45a2bcf2b56726b43` |
 <!-- AUTO:SHA:END -->
 
-من مجلد التحميل شغّل `Get-FileHash .\Wanees-V3.exe` في PowerShell للنسخة المحمولة، أو `shasum -a 256 Wanees-V3-universal.dmg` في Terminal على ماك. قارن الناتج كاملًا بسطر الملف. لو مختلف، ما تفتحش الملف.
+قارن البصمة قبل الفتح. على ويندوز قد يظهر SmartScreen، وعلى ماك قد يظهر Gatekeeper. راجع [إرشادات Apple](https://support.apple.com/102445).
+
+Compare the SHA-256 before opening. Windows may show SmartScreen and macOS may show Gatekeeper. Mac builds lack Apple notarization.
 
 </details>
 
-**أول تشغيل** على ماك اسحب ونيس إلى Applications وأخرج القرص قبل الفتح. راجع [ملاحظات التوقيع للإصدار الحالي](https://github.com/salehmahmoud594/Wanees-Releases/releases/latest) و[دليل Apple](https://support.apple.com/102445) لو ظهر تحذير. على ويندوز قد يظهر SmartScreen للملفات غير الموقّعة.
+أغلق التطبيق وخذ نسخة احتياطية من بياناته. استخدم مثبّت نفس المنتج أو استبدل الملف المحمول في نفس المجلد. على ماك انقل التطبيق إلى Applications.
 
-**First launch** Drag the Mac app into Applications, eject the disk, then open it. Check the release notes for signing status. If the file or its source looks unfamiliar, stop before opening it.
-
-## الجديد · What’s new in v3.3.1
-
-<!-- AUTO:WHATSNEW:START -->
-- ✨ **خمس تشكيلات ملابس بمعاينة فورية** — Try the new clothing presets and see Wanees update live before you settle on a look.
-- 🎨 **رسومات جديدة للسحب والمطر وتحسين اختيارات الاستراحة** — Preview new rain and cloud artwork and choose your break activities.
-- 🛠️ **حفظ الصورة الشخصية واستعادة الحالة بعد السكون** — Your custom photo stays in place after you change colors or wake your computer.
-<!-- AUTO:WHATSNEW:END -->
+Close the app and back up its data. Run Setup for the same product or replace the portable file in the same folder. On Mac, move the app to Applications.
 
 ## أول جلسة مع ونيس · Your first session
 
