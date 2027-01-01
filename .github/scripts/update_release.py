@@ -247,6 +247,36 @@ def fetch_latest(repo):
         return json.load(resp)
 
 
+COMBINED_TAG = "v3.3.2"
+COMBINED_NAMES = (
+    "Wanees-Setup-3.3.2.exe", "Wanees-V3.exe", "Wanees-V3-universal.dmg",
+    "Wanees-Mini-Setup-0.1.7.exe", "Wanees-Mini-Portable-0.1.7.exe",
+    "Wanees-Mini-Universal-0.1.7.dmg",
+)
+
+
+def validate_combined_site(assets):
+    """Keep the curated combined release intact, and fail closed if it drifts."""
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', index, re.S)
+    rows = re.findall(r'<div class="sha-row">(.*?)</div>', index, re.S)
+    for a in assets:
+        name, url = a["name"], a["browser_download_url"]
+        digest = a["digest"].removeprefix("sha256:")
+        size = f'{a["size"] / 1048576:.1f} MiB'
+        if not any(href == url and f"<small>{size}</small>" in body for href, body in links):
+            raise SystemExit(f"Combined site download or size mismatch: {name}")
+        matching = [row for row in rows if f'<span class="sha-name">{name}</span>' in row]
+        if (len(matching) != 1 or f"<code>{digest}</code>" not in matching[0]
+                or f'data-copy="{digest}"' not in matching[0]):
+            raise SystemExit(f"Combined site checksum mismatch: {name}")
+        if not any(f"[`{name}`]({url})" in line and size in line for line in readme.splitlines()):
+            raise SystemExit(f"Combined README download or size mismatch: {name}")
+        if not any(f'| `{name}` | `{digest}` |' in line for line in readme.splitlines()):
+            raise SystemExit(f"Combined README checksum mismatch: {name}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY",
@@ -269,7 +299,8 @@ def main():
         raise SystemExit(f'no downloadable assets on {rel["tag_name"]}; refusing to update')
 
     tag = rel["tag_name"]
-    expected = {f"Wanees-Setup-{tag[1:]}.exe", "Wanees-V3.exe", "Wanees-V3-universal.dmg"}
+    expected = (set(COMBINED_NAMES) if tag == COMBINED_TAG else
+                {f"Wanees-Setup-{tag[1:]}.exe", "Wanees-V3.exe", "Wanees-V3-universal.dmg"})
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag) or {a["name"] for a in assets} != expected:
         raise SystemExit("Incomplete or unsupported release. Keeping the previous site.")
     for asset in assets:
@@ -277,6 +308,11 @@ def main():
         if (asset["browser_download_url"] != url or asset["size"] <= 0
                 or not re.fullmatch(r"sha256:[a-f0-9]{64}", asset.get("digest") or "")):
             raise SystemExit("Unverified asset. Keeping the previous site.")
+    if tag == COMBINED_TAG:
+        validate_combined_site(assets)
+        print(f"{tag}: verified curated Full and Mini downloads; preserving site and README.")
+        return
+
     highlights = load_highlights(rel["tag_name"])
     items = highlights["items"] if highlights else parse_whats_new(rel.get("body"), rel["tag_name"])
 
